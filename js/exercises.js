@@ -38,7 +38,11 @@ function isRight(it, typed) {
   );
 }
 
-export async function exercisesPage(app, c, seed) {
+// c: { id, title, base, exercises }. opts (for the content tree): crumbs (HTML),
+// href(seed) for a fresh set, and progress { get(), set(patch) }. Old courses use the defaults.
+export async function exercisesPage(app, c, seed, opts = {}) {
+  const href = opts.href || ((s) => `#/c/${c.id}/ex?s=${s}`);
+  const progress = opts.progress || { get: () => store.lesson(c.id, '__ex'), set: (p) => store.setLesson(c.id, '__ex', p) };
   const ex = await getJSON(c.base + c.exercises);
   const r = rng(seed);
   const sections = ex.sections.map((sec) => {
@@ -50,12 +54,12 @@ export async function exercisesPage(app, c, seed) {
   const total = sections.reduce((t, s) => t + s.items.length, 0);
 
   app.innerHTML = `
-    <nav class="crumbs"><a href="#/">כל הקורסים</a> › <a href="#/c/${c.id}">${esc(c.title)}</a> › תרגול</nav>
+    ${opts.crumbs || `<nav class="crumbs"><a href="#/">כל הקורסים</a> › <a href="#/c/${c.id}">${esc(c.title)}</a> › תרגול</nav>`}
     <section class="ex-head">
       <h1>✏️ תרגול: ${esc(c.title)}</h1>
       <p class="muted">${total} תרגילים. כתבו תשובה ולחצו "בדיקה". נתקעתם? יש רמז, ואפשר גם לראות פתרון.</p>
       <div class="toolbar">
-        <a class="btn ghost small" href="#/c/${c.id}/ex?s=${(Math.random() * 1e9) | 0}">🔄 תרגילים חדשים</a>
+        <a class="btn ghost small" href="${href((Math.random() * 1e9) | 0)}">🔄 תרגילים חדשים</a>
         <button class="btn ghost small" data-act="link">🔗 קישור לאותם תרגילים</button>
         <button class="btn ghost small" data-act="print">🖨 דף עבודה להדפסה</button>
       </div>
@@ -70,8 +74,8 @@ export async function exercisesPage(app, c, seed) {
   const upd = () => {
     sc.textContent = `פתרתם ${solved} מתוך ${total}`;
     bar.style.width = `${(solved / total) * 100}%`;
-    const best = store.lesson(c.id, '__ex').best || 0;
-    if (solved > best) store.setLesson(c.id, '__ex', { best: solved, total });
+    const best = progress.get().best || 0;
+    if (solved > best) progress.set({ best: solved, total });
   };
   upd();
 

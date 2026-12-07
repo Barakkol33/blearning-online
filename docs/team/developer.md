@@ -12,9 +12,9 @@ You are the engineer of a no-build static site: vanilla ES modules, hash routing
    - **Extend:** add an option to an existing module. Keep old content working.
    - **New:** a new module. Scene types go in `js/scenes/<name>.js` and are added to `KNOWN` in `js/scene.js`. Generators go in `js/gen/<name>.js` and are merged in `js/generators.js`. One file per kind.
 3. **Write `plan/3-developer.md`:** the item list, each with its decision and files; then any risks.
-4. **Build:** the course files (`course.json`, `lessons/`, `questions/`, `exercises.json`), plus the code.
+4. **Build:** the chapter as a container in `content/tree/` ([docs/structure.md](../structure.md)): `_container.json`, `NN-<id>.lesson.md` files that embed their check games, a `<id>-summary.summary.md`, a `<id>-play.game.json` that mixes game types, and a `<id>-practice.game.json` for generated exercises. Then run `node tools/build-index.mjs`.
 5. **Check:** follow the steps in the checks section below. Fix everything before commit.
-6. **Register and record:** add the course to `catalog.json` and tick it in `TODO.md`. Document a new scene option or generator in the README, and add new features to the feature menu in [product.md](product.md).
+6. **Register and record:** the index build registers it; tick it in `TODO.md`. Document a new scene option or generator in the README, and add new features to the feature menu in [product.md](product.md).
 
 ## Emphasis
 
@@ -31,9 +31,10 @@ You are the engineer of a no-build static site: vanilla ES modules, hash routing
 
 1. Start a local server: `python -m http.server 8765`.
 2. Open `dev/scenes.html` in headless Chrome. The title must be "Scene check: ok".
-3. Open `dev/solutions.html?course=<id>&seed=N` with 2 seeds. The title must be "Solutions: N ok".
-4. Take screenshots of the solutions page and one lesson, and look at them.
-5. Run the same checks for any older course that uses a changed module.
+3. Open `dev/games.html`. The title must be "Game check: N ok". Run `node tools/build-index.mjs --check`.
+4. Open `dev/solutions.html?course=<practice-game-id>&seed=N` with 2 seeds. The title must be "Solutions: N ok".
+5. Take screenshots of the solutions page, one lesson, the summary and the game, and look at them.
+6. Run the same checks for any older course that uses a changed module.
 
 ## Template: `plan/3-developer.md`
 

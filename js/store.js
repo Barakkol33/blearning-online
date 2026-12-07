@@ -30,6 +30,33 @@ export const store = {
   doneCount(course) {
     return course.lessons.filter((l) => this.lesson(course.id, l.id).done).length;
   },
+  // Content tree: progress per item id (lesson, summary or game), so moving an
+  // item to another container keeps it. { done, stars, best, plays, ... }
+  item(id) {
+    return load().items?.[id] || {};
+  },
+  setItem(id, patch) {
+    const s = load();
+    s.items ??= {};
+    s.items[id] = { ...s.items[id], ...patch };
+    save();
+  },
+  // Mistakes per question ("<game>/<question>"): right answers clear them.
+  recordAnswer(gid, qid, right, given) {
+    const s = load();
+    s.mistakes ??= {};
+    const k = `${gid}/${qid}`;
+    if (right) delete s.mistakes[k];
+    else s.mistakes[k] = { given: String(given ?? ''), at: Date.now() };
+    (s.seen ??= {})[k] = 1;
+    save();
+  },
+  mistakes() {
+    return load().mistakes || {};
+  },
+  seen(k) {
+    return !!load().seen?.[k];
+  },
   feedToday() {
     const s = load();
     const today = day();

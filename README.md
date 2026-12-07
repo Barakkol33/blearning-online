@@ -23,6 +23,10 @@ Opening `index.html` straight from disk won't work, because browsers block `fetc
 
 ## How content works
 
+**New structure (grade 1 so far):** one tree of containers, each holding lessons (🧭 learn from zero), summaries (📖 the material, organized) and games (🎯 play and practice), and other containers. Everything is linked by id. See [docs/structure.md](docs/structure.md). After any change under `content/tree/`, run `node tools/build-index.mjs`.
+
+**Old format (the other courses, until they move):**
+
 ```
 content/
   catalog.json                 # list of courses (+ "soon" placeholders)

@@ -4,29 +4,38 @@
 // a few cards later. A small daily goal gives a natural place to stop.
 import { h, esc, fmt, shuffle } from './util.js';
 import { getText, lessonQuestions, scenesIn } from './content.js';
+import { GAME_TYPES } from './play/games.js';
 import { makeScene, resolveSteps } from './scene.js';
 import { questionEl } from './quiz.js';
 import { store, FEED_GOAL } from './store.js';
 import { stuckButton } from './help.js';
 import { award } from './game.js';
 
+// An old-format course as a feed source.
+export const courseFeed = (c) => ({
+  ...c,
+  back: `#/c/${c.id}`,
+  lessons: c.lessons.map((L) => ({ ...L, load: async () => ({ md: await getText(c.base + L.file), questions: await lessonQuestions(c, L) }) })),
+});
+
+// src: { id, title, emoji, back (href), lessons: [{ id, title, load() → { md, questions } }] }
 export async function feedView(root, c) {
   const cards = [];
   for (const [n, L] of c.lessons.entries()) {
     cards.push({ kind: 'title', n, L });
-    const md = await getText(c.base + L.file);
+    const { md, questions } = await L.load();
     for (const spec of scenesIn(md)) {
       if (!makeScene(spec)) continue;
       const states = resolveSteps(spec);
       states.forEach((_, i) => cards.push({ kind: 'scene', spec, states, i }));
     }
-    for (const q of shuffle(await lessonQuestions(c, L)).slice(0, 4)) cards.push({ kind: 'q', q, L });
+    for (const q of shuffle(questions).slice(0, 4)) cards.push({ kind: 'q', q, L });
   }
   cards.push({ kind: 'end' });
 
   root.innerHTML = `
     <div class="feed-top">
-      <a class="x" href="#/c/${c.id}" aria-label="סגירה">✕</a>
+      <a class="x" href="${c.back}" aria-label="סגירה">✕</a>
       <div class="feed-prog"><i></i></div>
       <span class="goal g-light"></span>
     </div>
@@ -77,7 +86,7 @@ export async function feedView(root, c) {
       };
     } else if (cd.kind === 'q') {
       el.append(h('p', 'qtag', cd.again ? '🔁 עוד פעם' : '❓ שאלה'));
-      const qEl = questionEl(cd.q, (ok) => {
+      const qEl = cardQuestion(cd.q, (ok) => {
         const f = store.bumpFeed();
         updGoal();
         award('feed', { ok, goalReached: f.count === FEED_GOAL, streak: f.streak });
@@ -105,7 +114,7 @@ export async function feedView(root, c) {
     } else {
       el.innerHTML = `<div class="big">🎉</div><h2>סיימתם את הפיד!</h2>
         <p>רוצים להעמיק? בשיעור המלא יש עוד הסברים ותרגול.</p>
-        <div class="row"><a class="btn" href="#/c/${c.id}">לקורס המלא</a>
+        <div class="row"><a class="btn" href="${c.back}">לקורס המלא</a>
         <button class="btn ghost again">↺ שוב מההתחלה</button></div>`;
       el.querySelector('.again').onclick = () => feed.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -126,4 +135,23 @@ export async function feedView(root, c) {
   };
   addEventListener('keydown', onKey);
   return () => { removeEventListener('keydown', onKey); io.disconnect(); };
+}
+
+// mcq and true/false use the lesson quiz look (and swipe); other game types
+// (match, order, ...) use their game renderer.
+function cardQuestion(q, onAnswer) {
+  if (q.type === 'mcq' || q.type === 'truefalse') return questionEl(q, onAnswer);
+  const box = h('div', 'q play-body');
+  const type = GAME_TYPES[q.type];
+  if (!type) return box;
+  type.render(box, q, {
+    settings: {},
+    onKey: () => {},
+    done: (ok) => {
+      box.classList.add('locked', ok ? 'is-right' : 'is-wrong');
+      if (q.explanation) box.append(h('p', 'q-expl', (ok ? '<b>✔ נכון!</b> ' : '<b>✘ לא בדיוק.</b> ') + fmt(q.explanation)));
+      onAnswer(ok);
+    },
+  });
+  return box;
 }

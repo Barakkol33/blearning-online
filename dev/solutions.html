@@ -4,12 +4,15 @@
 <body><main id="app" style="max-width:1200px;margin:auto"></main>
 <script type="module">
 // Dev check: every animated solution of a course's exercises, as still frames.
-// ?course=<id>&seed=N
+// ?course=<id or practice-game id>&seed=N
 import { GENERATORS, rng, generateSection } from '../js/generators.js';
 import { sceneFrames } from '../js/scene.js';
 const q = new URLSearchParams(location.search);
 const id = q.get('course') || 'triangle-in-circle';
-const ex = await (await fetch(`../content/courses/${id}/exercises.json`)).json();
+// ?course= is an old course id, or a practice game id from the content tree.
+const tree = await (await fetch('../content/index.json')).json();
+const exPath = tree.nodes[id]?.kind === 'game' ? '../' + tree.nodes[id].path : `../content/courses/${id}/exercises.json`;
+const ex = await (await fetch(exPath)).json();
 const r = rng(Number(q.get('seed')) || 7);
 const app = document.getElementById('app');
 let n = 0, bad = 0;

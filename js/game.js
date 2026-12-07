@@ -24,10 +24,12 @@ const ACH = [
   { id: 'comeback', emoji: '💪', title: 'לא מוותרים', desc: 'פתרתם תרגיל אחרי שתי טעויות', test: (n) => n.comeback >= 1 },
   { id: 'help', emoji: '🙋', title: 'שואלים זה חכם', desc: 'ביקשתם עזרה כשנתקעתם', test: (n) => n.help >= 1 },
   { id: 'feed-goal', emoji: '📱', title: 'יעד יומי', desc: 'הגעתם ליעד היומי בפיד', test: (n) => n.goals >= 1 },
+  { id: 'first-game', emoji: '🎮', title: 'משחק ראשון', desc: 'סיימתם משחק', test: (n) => n.games >= 1 },
+  { id: 'three-stars', emoji: '🌟', title: 'שלושה כוכבים', desc: 'קיבלתם שלושה כוכבים במשחק', test: (n) => n.threeStars >= 1 },
   { id: 'streak-3', emoji: '📅', title: 'שלושה ימים', desc: 'למדתם שלושה ימים ברצף', test: (n) => n.bestStreak >= 3 },
 ];
 
-const XP = { lesson: 20, perfect: 10, exercise: 5, firstTry: 2, feedRight: 2, achievement: 25 };
+const XP = { star: 5, lesson: 20, perfect: 10, exercise: 5, firstTry: 2, feedRight: 2, achievement: 25 };
 export const level = (xp) => 1 + Math.floor(xp / 100);
 
 export const mode = () => store.game().mode;
@@ -70,6 +72,10 @@ export function award(event, data = {}) {
     if (data.ok) xp += XP.feedRight;
     if (data.goalReached) inc('goals');
     if (data.streak) n.bestStreak = Math.max(n.bestStreak || 0, data.streak);
+  } else if (event === 'game') {
+    if (data.first) inc('games');
+    if (data.stars === 3 && data.prevStars < 3) inc('threeStars');
+    xp += XP.star * Math.max(0, data.stars - (data.prevStars || 0));
   } else if (event === 'help') {
     inc('help');
   }
@@ -155,6 +161,7 @@ export function mePage(app) {
         <div><b>${n.lessons || 0}</b><span>שיעורים</span></div>
         <div><b>${n.ex || 0}</b><span>תרגילים</span></div>
         <div><b>${n.courses || 0}</b><span>קורסים</span></div>
+        <div><b>${n.games || 0}</b><span>משחקים</span></div>
         ${m === 'full' ? `<div><b>${g.xp}</b><span>⭐ נקודות · רמה ${level(g.xp)}</span></div>` : ''}
       </div>
     </section>

@@ -2,6 +2,17 @@
 
 Grouped by area. Rough order inside each group = priority. See [docs/team/](docs/team/README.md) for the why.
 
+## One site: lessons, summaries, games (user request 2026-12-08)
+Merge blearning-online, blearning (wiki) and quizplay into one site, blearning. Model: [docs/structure.md](docs/structure.md).
+- [x] Content tree: containers in containers; lessons, summaries and games as separate items linked by id; aliases for old links
+- [x] quizplay game types and round player in vanilla JS (`js/play/`); a game can mix types; mixed practice per container
+- [x] Grade 1 moved into the tree, with a summary and a mixed-type game per course
+- [ ] Move the remaining courses (grade 2, grade 7, high school) with `tools/migrate-course.mjs`; add a summary and a game to each
+- [ ] Home: drop the "more courses" section once everything is in the tree
+- [ ] Bring in quizplay's projects (java-basics, devops) as containers of games; port the `code` / `output` game types
+- [ ] Bring in blearning's wiki pages as summaries, with an alias for every link already shared
+- [ ] Move the merged site into the blearning repo and serve it at the blearning URL
+
 ## POC polish
 - [ ] Test on a real phone (Android Chrome, iPhone Safari): feed swipe, scroll snap, swipe-to-answer
 - [ ] Test dark mode across all pages

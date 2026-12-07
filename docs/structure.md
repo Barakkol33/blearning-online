@@ -1,0 +1,94 @@
+# Content structure: containers, lessons, summaries, games
+
+This site is moving toward one site, **blearning**, that combines three earlier ones:
+
+| Earlier site | Kind of learning | Here it became |
+|---|---|---|
+| blearning-online (this repo) | From zero, step by step | **Lesson** (🧭) |
+| blearning (wiki) | Organizing the material | **Summary** (📖) |
+| quizplay | Playing, practicing | **Game** (🎯) |
+
+Instead of three sites, there is one tree of **containers**. Any container can hold lessons, summaries, games and other containers. Grade 1 is built this way. The other courses still use the old format (`content/courses/`) until they move.
+
+## The tree
+
+```
+content/tree/                          the root container (id "home")
+  _container.json
+  elementary/                          a container
+    grade-1/                           a container inside a container
+      01-numbers-to-20/                a container with lessons: a "course"
+        _container.json                title, emoji, color, description, outcomes, aliases
+        01-count-to-10.lesson.md       a lesson
+        02-teens.lesson.md
+        numbers-to-20-summary.summary.md
+        numbers-to-20-play.game.json   a game
+        count-to-10-check.game.json    a game that a lesson embeds
+        numbers-to-20-practice.game.json   generated exercises ("type": "exercises")
+        plan/                          team handoff files; not content, not loaded
+```
+
+- **Every folder is a container.** `_container.json` is optional; without it the title is the folder name.
+- **The file suffix says the kind:** `.lesson.md`, `.summary.md`, `.game.json`.
+- **Order** comes from the file name: a leading number (`01-`) sorts, and is not part of the id.
+- **A container with lessons is a course:** its page shows "▶ start / continue", the lesson list with progress, and a feed.
+
+## Ids, not paths
+
+Every node has an **id**: `id` in its frontmatter or JSON, or else the file or folder name without the number and suffix. Ids are unique across the whole site (the build fails otherwise). URLs (`#/<id>`), links, embeds and saved progress all use the id. So:
+
+- **Adding a middle level is cheap.** Make a folder, move items into it, run the build. No link, URL or learner's progress changes.
+- **Old links keep working** through `aliases`: a list of old paths (`"c/numbers-to-20/l/count"`) that redirect to the node. Use the same for blearning's links when it moves in.
+
+## The three kinds
+
+**Lesson** (`.lesson.md`): Markdown with frontmatter (`title`, `minutes`, `aliases`), ```` ```scene ```` animations, and embedded games. A lesson is done when every game in it has been played, or, with no games, when the learner presses "done". Prev/next go through the lessons of the same container.
+
+**Summary** (`.summary.md`): the material organized, wiki style: tables, short rules, a scene where it helps. Link to lessons and to other summaries with `[[id]]` or `[[id|text]]`. The page shows "learn it from zero" (the container's lessons), "practice" (its games), and "links here" (backlinks from other containers).
+
+**Game** (`.game.json`): the quizplay format. Every question can carry its own `type`, so one game can mix types:
+
+```json
+{
+  "title": "משחק המספרים עד 20",
+  "emoji": "🐣",
+  "lives": 3,
+  "questions": [
+    { "type": "order", "id": "order-small", "prompt": "סדרו מהקטן לגדול", "items": ["3", "7", "11"] },
+    { "type": "match", "id": "m1", "pairs": [["13", "עשר ועוד 3"], ["20", "שתי עשרות"]] }
+  ]
+}
+```
+
+Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `cloze`, `flashcards` (see `js/play/games.js`), and `exercises` (the generated exercises page, `sections` like the old `exercises.json`). Settings: `lives` (0 = none; default 3 on a game page, 0 inside a lesson), `timeLimit` (seconds per question), `count`, `shuffle`, `shuffleOptions`. Every question needs an `id`: mistakes are saved by it.
+
+## Combining
+
+- **Embed a game** in a lesson or summary: a fenced block ```` ```game <id> ```` on its own line. The same game can be embedded in many places; its page shows where.
+- **Mixed practice** (`#/<container>/mix`): 10 questions from every game under the container: mistakes first, then unseen questions.
+- **Feed** (`#/<container>/feed`): every lesson under the container, as swipe cards.
+
+## Tools
+
+| Command | What it does |
+|---|---|
+| `node tools/build-index.mjs` | Builds `content/index.json` from the tree and checks it: unique ids, known types, question ids, embeds and links that point at real nodes. **Run it after every change to the tree.** |
+| `node tools/build-index.mjs --check` | Checks only, and fails if `index.json` is out of date. |
+| `node tools/migrate-course.mjs <id> <folder> [old=new ...]` | Moves an old course into the tree: `_container.json`, lessons with frontmatter, each lesson's questions as one embedded check game, exercises as a practice game, aliases for the old links. |
+| `dev/games.html` | Plays every question of every game, answering right by clicking. Title "Game check: N ok". |
+| `dev/scenes.html` | Every scene in old courses and in the tree. Title "Scene check: ok". |
+
+## Code
+
+| File | Job |
+|---|---|
+| `js/tree.js` | Loads the index; container, lesson, summary, game, mix and feed pages; Markdown with scenes, games and `[[links]]` |
+| `js/play/games.js` | The game types, ported from quizplay |
+| `js/play/round.js` | The round player: streak, score, hearts, timer, stars, result screen |
+| `js/store.js` | Progress per item id (`items`), mistakes per question (`mistakes`) |
+
+## Next steps
+
+1. Move the other courses into the tree with `tools/migrate-course.mjs`, and give each a summary and a game.
+2. Move blearning's wiki pages in as summaries, with `aliases` for every link already shared.
+3. Move quizplay projects in as containers of games.

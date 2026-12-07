@@ -1,0 +1,371 @@
+// The content tree: containers that hold lessons, summaries, games and other
+// containers. content/index.json (built by tools/build-index.mjs) lists every
+// node by id. Pages and links use ids only, never paths. See docs/structure.md.
+import { Marked } from 'https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.esm.js';
+import { h, esc, fmt, shuffle } from './util.js';
+import { getJSON, getText, parseScene } from './content.js';
+import { sceneWidget, sceneFrames } from './scene.js';
+import { store } from './store.js';
+import { award, celebrate } from './game.js';
+import { stuckButton } from './help.js';
+import { feedView } from './feed.js';
+import { exercisesPage } from './exercises.js';
+import { el, questionsOf, GAME_TYPES } from './play/games.js';
+import { playRound, resultView, sound } from './play/round.js';
+
+// ---------- the index ----------
+let IDX;
+export async function tree() {
+  IDX ??= await getJSON('content/index.json');
+  return IDX;
+}
+export const node = (id) => IDX.nodes[id];
+export const resolveAlias = (path) => IDX?.aliases[path];
+const kids = (n) => (n.children || []).map(node);
+const ancestors = (n) => {
+  const out = [];
+  for (let p = n.parent && node(n.parent); p; p = p.parent && node(p.parent)) out.unshift(p);
+  return out;
+};
+// Every item under a container, in tree order.
+const itemsUnder = (n) => kids(n).flatMap((k) => (k.kind === 'container' ? itemsUnder(k) : [k]));
+const lessonsUnder = (n) => itemsUnder(n).filter((k) => k.kind === 'lesson');
+const gamesUnder = (n) => itemsUnder(n).filter((k) => k.kind === 'game');
+const isDone = (n) => !!store.item(n.id).done;
+const ICON = { lesson: '🧭', summary: '📖', game: '🎯', container: '📁' };
+const gameIcon = (g) => g.emoji || (g.types.length === 1 ? (g.types[0] === 'exercises' ? '✏️' : GAME_TYPES[g.types[0]]?.icon) : '🎲') || '🎯';
+// Games first, then practice pages, then the checks that live inside lessons.
+const gameRank = (g) => (g.types.includes('exercises') ? 1 : g.usedIn?.some((id) => node(id).kind === 'lesson') ? 2 : 0);
+const starsText = (s) => '★'.repeat(s) + '☆'.repeat(3 - s);
+
+function crumbs(n, tail) {
+  const parts = ancestors(n).map((a) => `<a href="#/${a.id === IDX.root ? '' : a.id}">${a.id === IDX.root ? 'ראשי' : esc(a.title)}</a>`);
+  if (tail) parts.push(`<a href="#/${n.id}">${esc(n.title)}</a>`);
+  return `<nav class="crumbs">${parts.join(' › ')} ›</nav>`;
+}
+
+// ---------- Markdown: scenes, embedded games and [[wiki links]] ----------
+const md = new Marked({
+  renderer: {
+    code(code, info) {
+      const text = typeof code === 'object' ? code.text : code;
+      const lang = (typeof code === 'object' ? code.lang : info) || '';
+      if (lang === 'scene') return `<div class="scene-slot" data-src="${encodeURIComponent(text)}"></div>`;
+      const g = lang.match(/^game\s+([\w-]+)/);
+      if (g) return `<div class="game-slot" data-id="${g[1]}"></div>`;
+      return false;
+    },
+  },
+});
+// [[id]] and [[id|text]] become links with the target's title.
+const wiki = (src) =>
+  src.replace(/\[\[([\w-]+)(?:\|([^\]]*))?\]\]/g, (_, id, text) => {
+    const t = node(id);
+    return `[${text || t?.title || id}](#/${id})`;
+  });
+const stripFrontmatter = (s) => s.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+const render = (src) => md.parse(wiki(stripFrontmatter(src)));
+
+// Turns the slots in rendered Markdown into scenes and inline games.
+// onGameDone(id, result) is called when an embedded game round ends.
+function hydrate(root, n, onGameDone) {
+  const stuckCtx = (where, text) => ({ course: n.parent, lesson: n.id, lessonTitle: n.title, where, text });
+  for (const slot of root.querySelectorAll('.scene-slot')) {
+    try {
+      const spec = parseScene(decodeURIComponent(slot.dataset.src));
+      slot.append(sceneWidget(spec), sceneFrames(spec), stuckButton(stuckCtx('ההסבר המונפש', spec.steps?.[0]?.text || '')));
+    } catch (e) {
+      slot.append(h('div', 'notice', `שגיאה בסצנה: ${esc(e.message)}`));
+    }
+  }
+  const slots = [...root.querySelectorAll('.game-slot')];
+  for (const slot of slots) inlineGame(slot, node(slot.dataset.id), (r) => onGameDone?.(slot.dataset.id, r));
+  return slots.map((s) => s.dataset.id);
+}
+
+const loadGame = (g) => getJSON(g.path);
+
+// A game inside a lesson or summary: a start card, then the round in place.
+async function inlineGame(slot, g, onDone) {
+  if (!g) return;
+  const data = await loadGame(g);
+  slot.classList.add('panel');
+  const start = () => {
+    const items = shuffle(questionsOf(data)).map((q) => ({ gid: g.id, q }));
+    playRound(slot, items, {
+      title: data.title || g.title, lives: data.lives ?? 0, timeLimit: data.timeLimit, inline: true, settings: data,
+      onFinish: (r) => {
+        saveGame(g, r);
+        slot.replaceChildren(resultView(r, [el('button', { class: 'btn ghost', onclick: start }, '↺ שוב')]));
+        if (r.wrong.length) {
+          for (const w of r.wrong) slot.append(stuckButton({ course: g.parent, lesson: g.id, lessonTitle: g.title, where: 'שאלה', text: GAME_TYPES[w.q.type]?.prompt(w.q) || '' }));
+        }
+        onDone?.(r);
+      },
+    });
+  };
+  const best = store.item(g.id).stars;
+  slot.replaceChildren(el('div', { class: 'game-start' },
+    el('span', { class: 'big' }, gameIcon(g)),
+    el('div', {}, el('b', {}, data.title || g.title), el('br'), el('span', { class: 'muted small' }, `${data.questions.length} שאלות`, best != null ? ` · ${starsText(best)}` : '')),
+    el('button', { class: 'btn', onclick: start }, '▶ התחילו')));
+}
+
+function saveGame(g, r) {
+  const p = store.item(g.id);
+  store.setItem(g.id, { done: true, plays: (p.plays || 0) + 1, stars: Math.max(r.stars, p.stars || 0), best: Math.max(r.correct / (r.total || 1), p.best || 0) });
+  award('game', { first: !p.done, stars: r.stars, prevStars: p.stars || 0 });
+  if (r.stars === 3) { sound('win'); celebrate(); }
+}
+
+// ---------- container ----------
+export async function containerPage(app, n) {
+  const subs = kids(n).filter((k) => k.kind === 'container');
+  const lessons = kids(n).filter((k) => k.kind === 'lesson');
+  const summaries = kids(n).filter((k) => k.kind === 'summary');
+  const games = kids(n).filter((k) => k.kind === 'game').sort((a, b) => gameRank(a) - gameRank(b));
+  const allLessons = lessonsUnder(n);
+  const playable = gamesUnder(n).some((g) => !g.types.includes('exercises'));
+  const next = lessons.find((l) => !isDone(l)) || lessons[0];
+  const started = lessons.some(isDone);
+  const isRoot = n.id === IDX.root;
+
+  app.innerHTML = `
+    ${isRoot ? '' : crumbs(n)}
+    <section class="${isRoot ? 'hero' : 'course-hero'}" style="--c:${n.color || 'var(--accent)'}">
+      ${isRoot ? '' : `<div class="big">${n.emoji || '📁'}</div>`}
+      <div>
+        ${n.grade ? `<p class="meta">${esc(n.grade)}</p>` : ''}
+        <h1>${isRoot ? 'לומדים מתמטיקה, בקצב שלכם' : esc(n.title)}</h1>
+        ${n.description ? `<p>${esc(n.description)}</p>` : ''}
+        <div class="row">
+          ${next ? `<a class="btn" href="#/${next.id}">${started ? '▶ המשיכו' : '▶ התחילו'}</a>` : ''}
+          ${playable ? `<a class="btn ghost" href="#/${n.id}/mix">🎲 תרגול מעורב</a>` : ''}
+          ${allLessons.length && !isRoot ? `<a class="btn ghost" href="#/${n.id}/feed">📱 מצב פיד</a>` : ''}
+        </div>
+      </div>
+    </section>
+    ${n.outcomes ? `<section class="panel"><h2>מה תלמדו</h2><ul class="outcomes">${n.outcomes.map((o) => `<li>${fmt(o)}</li>`).join('')}</ul></section>` : ''}
+    ${subs.length ? `<section class="grid tree-grid">${subs.map(subCard).join('')}</section>` : ''}
+    ${lessons.length ? `<section class="panel"><h2>🧭 שיעורים <span class="muted small">· לומדים מאפס, לפי הסדר</span></h2>
+      <ol class="lessons">${lessons.map((l, i) => `<li><a href="#/${l.id}">
+        <span class="num ${isDone(l) ? 'done' : ''}">${isDone(l) ? '✔' : i + 1}</span>
+        <span class="lt">${esc(l.title)}</span><span class="muted">${l.minutes ? `${l.minutes} דק׳` : ''}</span></a></li>`).join('')}</ol></section>` : ''}
+    ${summaries.length ? `<section class="panel"><h2>📖 סיכומים <span class="muted small">· כל החומר, מסודר</span></h2>
+      <ul class="items">${summaries.map((s) => `<li><a href="#/${s.id}">📖 ${esc(s.title)}</a>${s.description ? ` <span class="muted small">${esc(s.description)}</span>` : ''}</li>`).join('')}</ul></section>` : ''}
+    ${games.length ? `<section class="panel"><h2>🎯 משחקים ותרגול</h2>
+      <div class="game-tiles">${games.map(gameTile).join('')}</div></section>` : ''}
+    ${n.author ? `<p class="muted small">נכתב על ידי ${esc(n.author)} · רישיון ${esc(n.license || '?')}</p>` : ''}`;
+}
+
+function subCard(c) {
+  const ls = lessonsUnder(c);
+  const gs = gamesUnder(c);
+  const done = ls.filter(isDone).length;
+  const counts = [ls.length && `${ls.length} שיעורים`, gs.length && `${gs.length} משחקים`].filter(Boolean).join(' · ');
+  return `<a class="card" href="#/${c.id}" style="--c:${c.color || 'var(--accent)'}">
+    <div class="cover"><span>${c.emoji || '📁'}</span></div>
+    <div class="card-body">
+      ${c.grade ? `<div class="meta">${esc(c.grade)}</div>` : ''}
+      <h3>${esc(c.title)}</h3>
+      <p>${esc(c.description || '')}</p>
+      <div class="card-foot"><span>${counts}</span>${done ? `<span>${done}/${ls.length} ✔</span>` : ''}</div>
+      ${ls.length ? `<div class="meter"><i style="width:${(done / ls.length) * 100}%"></i></div>` : ''}
+    </div></a>`;
+}
+
+function gameTile(g) {
+  const p = store.item(g.id);
+  const sub = g.types.includes('exercises') ? (p.best ? `${p.best} ✔` : 'תרגילים') : `${g.count} שאלות`;
+  return `<a class="game-tile" href="#/${g.id}"><span class="big">${gameIcon(g)}</span>
+    <b>${esc(g.title)}</b><span class="muted small">${sub}${p.stars != null ? ` · <span class="g-light">${starsText(p.stars)}</span>` : ''}</span></a>`;
+}
+
+// ---------- lesson ----------
+export async function lessonPage(app, n) {
+  const src = await getText(n.path);
+  const parent = node(n.parent);
+  const siblings = kids(parent).filter((k) => k.kind === 'lesson');
+  const i = siblings.indexOf(n);
+  const prev = siblings[i - 1], next = siblings[i + 1];
+  const practice = kids(parent).find((k) => k.kind === 'game' && k.types.includes('exercises'));
+  const summary = kids(parent).find((k) => k.kind === 'summary');
+
+  app.innerHTML = `
+    ${crumbs(n)}
+    <div class="toolbar">
+      <span class="muted small">🧭 שיעור ${i + 1} מתוך ${siblings.length}</span>
+      <button class="btn ghost small" data-act="static">📄 תצוגה סטטית</button>
+      <button class="btn ghost small" data-act="print">🖨 הדפסה</button>
+      <a class="btn ghost small" href="${n.path}" target="_blank" rel="noopener">📝 קובץ המקור</a>
+      ${summary ? `<a class="btn ghost small" href="#/${summary.id}">📖 לסיכום</a>` : ''}
+    </div>
+    <article class="lesson">${render(src)}</article>
+    <div class="lesson-stuck"></div>
+    <div class="lesson-done"></div>
+    <nav class="lesson-nav">
+      ${prev ? `<a class="btn ghost" href="#/${prev.id}">→ ${esc(prev.title)}</a>` : '<span></span>'}
+      ${next ? `<a class="btn" href="#/${next.id}">${esc(next.title)} ←</a>` : practice ? `<a class="btn" href="#/${practice.id}">✏️ לתרגול ←</a>` : `<a class="btn" href="#/${parent.id}">סיום 🎉</a>`}
+    </nav>`;
+
+  app.querySelector('.toolbar').onclick = (e) => {
+    const act = e.target.dataset.act;
+    if (act === 'static') {
+      const on = document.body.classList.toggle('static');
+      e.target.textContent = on ? '🎬 תצוגה מונפשת' : '📄 תצוגה סטטית';
+    } else if (act === 'print') window.print();
+  };
+  app.querySelector('.lesson-stuck').append(stuckButton({ course: parent.id, lesson: n.id, lessonTitle: n.title, where: 'השיעור כולו', text: '' }));
+
+  // The lesson is done when every game in it has been played, or, with no
+  // games, when the learner says so.
+  const finished = new Map();
+  const markDone = () => {
+    const p = store.item(n.id);
+    const scores = [...finished.values()];
+    const perfect = scores.length > 0 && scores.every((r) => r.correct === r.total);
+    store.setItem(n.id, { done: true, perfect: p.perfect || perfect });
+    const courseDone = !p.done && siblings.every((s) => s === n || isDone(s));
+    award('lesson', { first: !p.done, perfect: perfect && !p.perfect, courseDone });
+    if (courseDone) celebrate();
+  };
+  const embeds = hydrate(app.querySelector('.lesson'), n, (id, r) => {
+    finished.set(id, r);
+    if (finished.size === new Set(embeds).size) markDone();
+  });
+  if (!embeds.length) {
+    const box = app.querySelector('.lesson-done');
+    const btn = h('button', 'btn ghost', isDone(n) ? '✔ סיימתם את השיעור' : '✔ סיימתי את השיעור');
+    btn.disabled = isDone(n);
+    btn.onclick = () => { markDone(); btn.disabled = true; btn.textContent = '✔ סיימתם את השיעור'; };
+    box.append(btn);
+  }
+}
+
+// ---------- summary (wiki) ----------
+export async function summaryPage(app, n) {
+  const src = await getText(n.path);
+  const parent = node(n.parent);
+  const lessons = kids(parent).filter((k) => k.kind === 'lesson');
+  // Practice not already on this page, and not the checks inside lessons.
+  const games = kids(parent).filter((k) => k.kind === 'game' && gameRank(k) < 2 && !(n.embeds || []).includes(k.id)).sort((a, b) => gameRank(a) - gameRank(b));
+  const refs = (n.backlinks || []).map(node).filter((b) => b.parent !== n.parent);
+  store.setItem(n.id, { done: true });
+
+  app.innerHTML = `
+    ${crumbs(n)}
+    <div class="toolbar">
+      <span class="muted small">📖 סיכום</span>
+      <button class="btn ghost small" data-act="print">🖨 הדפסה</button>
+      <a class="btn ghost small" href="${n.path}" target="_blank" rel="noopener">📝 קובץ המקור</a>
+    </div>
+    <article class="lesson summary">${render(src)}</article>
+    <aside class="panel see-also">
+      ${lessons.length ? `<h3>🧭 ללמוד את זה מאפס</h3><ol>${lessons.map((l) => `<li><a href="#/${l.id}">${esc(l.title)}</a>${isDone(l) ? ' ✔' : ''}</li>`).join('')}</ol>` : ''}
+      ${games.length ? `<h3>🎯 לתרגל</h3><div class="game-tiles">${games.map(gameTile).join('')}</div>` : ''}
+      ${refs.length ? `<h3>🔗 מקשרים לכאן</h3><ul>${refs.map((r) => `<li>${ICON[r.kind]} <a href="#/${r.id}">${esc(r.title)}</a></li>`).join('')}</ul>` : ''}
+    </aside>`;
+  app.querySelector('.toolbar').onclick = (e) => e.target.dataset.act === 'print' && window.print();
+  hydrate(app.querySelector('.lesson'), n);
+}
+
+// ---------- game ----------
+let stopRound = null;
+export async function gamePage(app, n, seed) {
+  const data = await loadGame(n);
+  if (data.type === 'exercises') {
+    const parent = node(n.parent);
+    return exercisesPage(app, { id: n.id, title: parent.title, base: '', exercises: n.path }, seed, {
+      crumbs: crumbs(n),
+      href: (s) => `#/${n.id}?s=${s}`,
+      progress: { get: () => store.item(n.id), set: (p) => store.setItem(n.id, p) },
+    });
+  }
+  const qs = questionsOf(data);
+  const types = [...new Set(qs.map((q) => q.type))];
+  const intro = () => {
+    const p = store.item(n.id);
+    app.innerHTML = `
+      ${crumbs(n)}
+      <section class="game-intro panel">
+        <div class="big">${gameIcon(n)}</div>
+        <h1>${esc(data.title || n.title)}</h1>
+        ${data.instructions || data.description ? `<p>${fmt(data.instructions || data.description)}</p>` : ''}
+        <p class="muted">${qs.length} שאלות · ${types.map((t) => `${GAME_TYPES[t]?.icon || ''} ${GAME_TYPES[t]?.label || t}`).join(' · ')}
+          ${data.lives ? ` · ${'❤️'.repeat(data.lives)}` : ''}${data.timeLimit ? ` · ⏱ ${data.timeLimit} שנ׳ לשאלה` : ''}</p>
+        ${p.stars != null ? `<p class="g-light stars">${starsText(p.stars)}</p>` : ''}
+        <div class="row center"><button class="btn big-btn" data-act="play">▶ שחקו</button></div>
+        ${(n.usedIn || []).length ? `<p class="muted small">המשחק הזה מופיע גם ב: ${n.usedIn.map((id) => `<a href="#/${id}">${esc(node(id).title)}</a>`).join(', ')}</p>` : ''}
+      </section>`;
+    app.querySelector('[data-act=play]').onclick = () => play(qs);
+  };
+  const play = (list) => {
+    const items = (data.shuffle === false ? list : shuffle(list)).slice(0, data.count || list.length).map((q) => ({ gid: n.id, q }));
+    stopRound = playRound(app, items, {
+      title: data.title || n.title, lives: data.lives ?? 3, timeLimit: data.timeLimit, settings: data,
+      onFinish: (r) => {
+        saveGame(n, r);
+        const again = el('button', { class: 'btn', onclick: () => play(qs) }, '↺ שוב');
+        const fix = r.wrong.length ? el('button', { class: 'btn ghost', onclick: () => play(r.wrong.map((w) => w.q)) }, `🔁 רק הטעויות (${r.wrong.length})`) : null;
+        const back = el('a', { class: 'btn ghost', href: `#/${n.parent}` }, `→ ${node(n.parent).title}`);
+        app.replaceChildren(h('div', '', crumbs(n)), resultView(r, [again, fix, back]));
+      },
+    });
+  };
+  intro();
+  return () => stopRound?.();
+}
+
+// ---------- mixed practice over a whole container ----------
+// Mistakes first, then questions not seen yet, then the rest: up to 10.
+export async function mixPage(app, n) {
+  const games = gamesUnder(n).filter((g) => !g.types.includes('exercises'));
+  const all = (await Promise.all(games.map(async (g) => questionsOf(await loadGame(g)).map((q) => ({ gid: g.id, q }))))).flat();
+  const mistakes = store.mistakes();
+  const rank = (it) => (mistakes[`${it.gid}/${it.q.id}`] ? 0 : store.seen(`${it.gid}/${it.q.id}`) ? 2 : 1);
+  const pick = () => shuffle(all).sort((a, b) => rank(a) - rank(b)).slice(0, 10);
+  const nMist = all.filter((it) => rank(it) === 0).length;
+  const go = () => {
+    stopRound = playRound(app, pick(), {
+      title: `🎲 תרגול מעורב: ${n.id === IDX.root ? 'הכול' : n.title}`, lives: 0,
+      onFinish: (r) => {
+        award('game', { first: false, stars: 0, prevStars: 0 });
+        app.replaceChildren(h('div', '', crumbs(n, true)), resultView(r, [
+          el('button', { class: 'btn', onclick: go }, '↺ עוד סבב'),
+          el('a', { class: 'btn ghost', href: `#/${n.id === IDX.root ? '' : n.id}` }, `→ ${n.id === IDX.root ? 'ראשי' : n.title}`),
+        ]));
+      },
+    });
+  };
+  app.innerHTML = `${crumbs(n, true)}
+    <section class="game-intro panel"><div class="big">🎲</div><h1>תרגול מעורב</h1>
+      <p>10 שאלות מכל המשחקים ב"${esc(n.id === IDX.root ? 'לומדים' : n.title)}". קודם שאלות שטעיתם בהן, אחר כך שאלות שעוד לא ראיתם.</p>
+      <p class="muted">${all.length} שאלות ב־${games.length} משחקים${nMist ? ` · ${nMist} טעויות לתקן` : ''}</p>
+      <div class="row center"><button class="btn big-btn">▶ התחילו</button></div></section>`;
+  app.querySelector('.big-btn').onclick = go;
+  return () => stopRound?.();
+}
+
+// ---------- feed over a container ----------
+export async function treeFeed(app, n) {
+  const lessons = lessonsUnder(n);
+  return feedView(app, {
+    id: n.id, title: n.title, emoji: n.emoji, back: `#/${n.id}`,
+    lessons: lessons.map((L) => ({
+      id: L.id, title: L.title,
+      load: async () => {
+        const src = await getText(L.path);
+        const qs = (await Promise.all((L.embeds || []).map((id) => loadGame(node(id))))).flatMap(questionsOf);
+        return { md: src, questions: qs };
+      },
+    })),
+  });
+}
+
+export async function nodePage(app, id, seed) {
+  const n = node(id);
+  if (n.kind === 'container') return containerPage(app, n);
+  if (n.kind === 'lesson') return lessonPage(app, n);
+  if (n.kind === 'summary') return summaryPage(app, n);
+  return gamePage(app, n, seed);
+}

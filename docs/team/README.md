@@ -20,7 +20,7 @@ Every chapter (course) goes through a chain of roles, **one after the other**. E
 | Developer | [developer.md](developer.md) | **How** it's built: reuse, extend or new; then builds and checks | `plan/3-developer.md` + the course |
 | Researcher | [researcher.md](researcher.md) | **What's true** about learning. Challenges the teaching rules | The research findings section in `teacher.md` |
 
-The `plan/` files go in the course folder, `content/courses/<id>/plan/`. The site doesn't load them. Each role's job description ends with its template.
+A new chapter is a **container** in the content tree (see [docs/structure.md](../structure.md)): lessons, a summary and at least one game, not only lessons. The `plan/` files go in the chapter's folder, `content/tree/.../<id>/plan/` (old courses: `content/courses/<id>/plan/`). The site doesn't load them. Each role's job description ends with its template.
 
 ## Rules for every role
 

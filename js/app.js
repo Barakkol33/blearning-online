@@ -3,7 +3,8 @@ import { h, esc, fmt } from './util.js';
 import { catalog, loadCourse, getJSON, getText, lessonQuestions, parseScene } from './content.js';
 import { sceneWidget, sceneFrames } from './scene.js';
 import { questionEl } from './quiz.js';
-import { feedView } from './feed.js';
+import { feedView, courseFeed } from './feed.js';
+import { tree, node, resolveAlias, nodePage, containerPage, mixPage, treeFeed } from './tree.js';
 import { exercisesPage } from './exercises.js';
 import { award, celebrate, applyMode, mePage } from './game.js';
 import { store } from './store.js';
@@ -43,16 +44,14 @@ async function home() {
   const loose = courses.filter((c) => !stageOf.has(c.id));
   if (loose.length) groups.push({ st: { id: 'other', title: 'עוד' }, list: loose });
 
-  app.innerHTML = `
-    <section class="hero">
-      <h1>לומדים מתמטיקה, בקצב שלכם</h1>
-      <p>קורסים, הסברים מונפשים, תרגול ומשחקים. חינם, בעברית, בלי הרשמה.</p>
-    </section>
+  await containerPage(app, node('home'));
+  app.insertAdjacentHTML('beforeend', `
     <a class="map-banner" href="#/math">
       <span class="big">🗺️</span>
       <span><b>מפת המתמטיקה</b><br><span class="muted">כל הנושאים מכיתה א׳ ועד י״ב, במקום אחד</span></span>
       <span class="go">←</span>
     </a>
+    <h2 class="band">עוד קורסים <span class="muted small">· עוברים בהדרגה למבנה החדש</span></h2>
     <div class="jump">${groups.map((g) => `<a href="#/" data-jump="g-${g.st.id}">${esc(g.st.title)}</a>`).join('')}</div>
     ${groups
       .map((g) => `<section class="grade" id="g-${g.st.id}">
@@ -64,7 +63,7 @@ async function home() {
       <span>💾 ההתקדמות נשמרת בדפדפן הזה בלבד.</span>
       <button class="btn ghost small" data-act="export">ייצוא קוד התקדמות</button>
       <button class="btn ghost small" data-act="import">ייבוא</button>
-    </section>`;
+    </section>`);
 
   app.querySelector('.jump').onclick = (e) => {
     const a = e.target.closest('[data-jump]');
@@ -124,10 +123,15 @@ async function mathMap() {
   );
   const strands = Object.fromEntries(map.strands.map((s) => [s.id, s]));
   const all = map.stages.flatMap((s) => s.topics);
-  const liveN = all.filter((t) => live.has(t.id)).length;
+  const liveN = all.filter((t) => live.has(t.id) || resolveAlias(`c/${t.id}`)).length;
 
   const tile = (t) => {
     const s = strands[t.strand] || {};
+    const moved = resolveAlias(`c/${t.id}`);
+    if (moved) {
+      return `<a class="topic live" href="#/${moved}" style="--c:${s.color}" data-strand="${t.strand}">
+        <span class="te">${s.emoji || ''}</span><span>${esc(t.title)}</span><span class="ts">זמין ←</span></a>`;
+    }
     const c = live.get(t.id);
     if (!c) {
       return `<div class="topic" style="--c:${s.color}" data-strand="${t.strand}" title="בקרוב">
@@ -313,10 +317,33 @@ async function route() {
   const hash = location.hash || '#/';
   let m;
   try {
-    if ((m = hash.match(/^#\/c\/([\w-]+)\/feed$/))) {
+    await tree();
+    // Old links (and later, blearning's) land on the item they moved to.
+    const path = hash.slice(2).replace(/\?.*$/, '');
+    const feedOf = path.match(/^(.*)\/feed$/);
+    const moved = resolveAlias(path) || (feedOf && resolveAlias(feedOf[1]) && `${resolveAlias(feedOf[1])}/feed`);
+    if (moved) {
+      location.replace(`#/${moved}`);
+      return;
+    }
+    if ((m = hash.match(/^#\/([\w-]+)\/(feed|mix)$/)) && node(m[1])?.kind === 'container') {
+      if (m[2] === 'feed') {
+        document.body.classList.add('feed-mode');
+        app.innerHTML = '<p class="loading">טוען…</p>';
+        cleanup = await treeFeed(app, node(m[1]));
+      } else cleanup = await mixPage(app, node(m[1]));
+    } else if ((m = hash.match(/^#\/([\w-]+)(?:\?s=(\d+))?$/)) && node(m[1])) {
+      let seed = Number(m[2]);
+      const n = node(m[1]);
+      if (!seed && n.types?.includes('exercises')) {
+        seed = (Math.random() * 1e9) | 0;
+        history.replaceState(null, '', `#/${m[1]}?s=${seed}`);
+      }
+      cleanup = (await nodePage(app, m[1], seed)) || null;
+    } else if ((m = hash.match(/^#\/c\/([\w-]+)\/feed$/))) {
       document.body.classList.add('feed-mode');
       app.innerHTML = '<p class="loading">טוען…</p>';
-      cleanup = await feedView(app, await loadCourse(m[1]));
+      cleanup = await feedView(app, courseFeed(await loadCourse(m[1])));
     } else if ((m = hash.match(/^#\/c\/([\w-]+)\/ex(?:\?s=(\d+))?$/))) {
       const c = await loadCourse(m[1]);
       if (!c.exercises) throw new Error('לקורס הזה עוד אין דף תרגול');

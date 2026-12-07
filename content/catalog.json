@@ -8,25 +8,7 @@
   ],
   "courses": [
     {
-      "id": "numbers-to-20"
-    },
-    {
       "id": "negative-numbers"
-    },
-    {
-      "id": "add-sub-to-20"
-    },
-    {
-      "id": "numbers-to-100"
-    },
-    {
-      "id": "patterns"
-    },
-    {
-      "id": "shapes-basic"
-    },
-    {
-      "id": "compare-measure"
     },
     {
       "id": "triangle-in-circle"
