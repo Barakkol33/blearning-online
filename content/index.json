@@ -11,7 +11,8 @@
    "parent": null,
    "path": "content/tree/",
    "children": [
-    "elementary"
+    "elementary",
+    "middle"
    ]
   },
   "elementary": {
@@ -1613,6 +1614,557 @@
    "usedIn": [
     "times-sign"
    ]
+  },
+  "middle": {
+   "title": "חטיבת ביניים",
+   "emoji": "🧭",
+   "description": "מתמטיקה לכיתות ז׳ עד ט׳.",
+   "id": "middle",
+   "kind": "container",
+   "parent": "home",
+   "path": "content/tree/middle/",
+   "children": [
+    "grade-7"
+   ]
+  },
+  "grade-7": {
+   "title": "כיתה ז׳",
+   "emoji": "7️⃣",
+   "color": "#c2550c",
+   "description": "מספרים שליליים: חיבור, חיסור, כפל וחילוק, וחזקות.",
+   "id": "grade-7",
+   "kind": "container",
+   "parent": "middle",
+   "path": "content/tree/middle/grade-7/",
+   "children": [
+    "negative-numbers",
+    "negative-mul-div",
+    "powers"
+   ]
+  },
+  "negative-numbers": {
+   "id": "negative-numbers",
+   "title": "מספרים שליליים",
+   "subject": "math",
+   "grade": "כיתה ז׳",
+   "emoji": "🐸",
+   "color": "#2f7d6d",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "מה יש מתחת לאפס? לומדים לזהות, להשוות, לחבר ולחסר מספרים שליליים בעזרת ציר המספרים וצפרדע אחת קופצנית.",
+   "outcomes": [
+    "למקם מספרים שליליים על ציר המספרים",
+    "להשוות בין מספרים שליליים",
+    "לחבר מספרים שליליים",
+    "לחסר מספרים שליליים, כולל `2 - (-3)`"
+   ],
+   "kind": "container",
+   "parent": "grade-7",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/",
+   "children": [
+    "what-are-negatives",
+    "add-negatives",
+    "subtract-negatives",
+    "add-negatives-check",
+    "negative-numbers-play",
+    "negative-numbers-practice",
+    "negative-numbers-summary",
+    "subtract-negatives-check",
+    "what-are-negatives-check"
+   ]
+  },
+  "what-are-negatives": {
+   "id": "what-are-negatives",
+   "title": "מהם מספרים שליליים?",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/01-what-are-negatives.lesson.md",
+   "embeds": [
+    "what-are-negatives-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "negative-numbers-summary"
+   ]
+  },
+  "add-negatives": {
+   "id": "add-negatives",
+   "title": "חיבור על ציר המספרים",
+   "minutes": 10,
+   "kind": "lesson",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/02-add-negatives.lesson.md",
+   "embeds": [
+    "add-negatives-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "negative-numbers-summary"
+   ]
+  },
+  "subtract-negatives": {
+   "id": "subtract-negatives",
+   "title": "חיסור מספרים שליליים",
+   "minutes": 10,
+   "kind": "lesson",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/03-subtract-negatives.lesson.md",
+   "embeds": [
+    "subtract-negatives-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "negative-numbers-summary"
+   ]
+  },
+  "add-negatives-check": {
+   "id": "add-negatives-check",
+   "kind": "game",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/add-negatives-check.game.json",
+   "title": "בדקו את עצמכם: חיבור על ציר המספרים",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "add-negatives"
+   ]
+  },
+  "negative-numbers-play": {
+   "id": "negative-numbers-play",
+   "kind": "game",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/negative-numbers-play.game.json",
+   "title": "משחק המספרים השליליים",
+   "types": [
+    "order",
+    "match",
+    "categorize",
+    "typein",
+    "truefalse",
+    "multi"
+   ],
+   "count": 8,
+   "emoji": "🐸",
+   "description": "מסדרים על הציר, מתאימים תרגילים ומחליטים לאן קופצים.",
+   "usedIn": [
+    "negative-numbers-summary"
+   ]
+  },
+  "negative-numbers-practice": {
+   "id": "negative-numbers-practice",
+   "kind": "game",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/negative-numbers-practice.game.json",
+   "title": "תרגול: מספרים שליליים",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "negative-numbers-summary": {
+   "description": "ציר המספרים, השוואה, חיבור וחיסור עם שליליים",
+   "id": "negative-numbers-summary",
+   "kind": "summary",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/negative-numbers-summary.summary.md",
+   "title": "סיכום: מספרים שליליים",
+   "embeds": [
+    "negative-numbers-play"
+   ],
+   "links": [
+    "what-are-negatives",
+    "add-negatives",
+    "subtract-negatives",
+    "negative-mul-div-summary"
+   ],
+   "backlinks": [
+    "negative-mul-div-summary"
+   ]
+  },
+  "subtract-negatives-check": {
+   "id": "subtract-negatives-check",
+   "kind": "game",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/subtract-negatives-check.game.json",
+   "title": "בדקו את עצמכם: חיסור מספרים שליליים",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "subtract-negatives"
+   ]
+  },
+  "what-are-negatives-check": {
+   "id": "what-are-negatives-check",
+   "kind": "game",
+   "parent": "negative-numbers",
+   "path": "content/tree/middle/grade-7/01-negative-numbers/what-are-negatives-check.game.json",
+   "title": "בדקו את עצמכם: מהם מספרים שליליים?",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 8,
+   "usedIn": [
+    "what-are-negatives"
+   ]
+  },
+  "negative-mul-div": {
+   "id": "negative-mul-div",
+   "title": "כפל וחילוק מספרים מכוונים",
+   "subject": "math",
+   "grade": "כיתה ז׳",
+   "emoji": "✖️",
+   "color": "#7a4fb3",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "למה מינוס כפול מינוס הוא פלוס? קופצים על ציר המספרים, מגלים דפוס, ולומדים לכפול ולחלק מספרים חיוביים ושליליים בלי להתבלבל בסימן.",
+   "outcomes": [
+    "לכפול מספר חיובי במספר שלילי",
+    "להבין למה שלילי כפול שלילי הוא חיובי",
+    "לקבוע את הסימן של מכפלה עם כמה גורמים",
+    "לחלק מספרים מכוונים ולבדוק בכפל"
+   ],
+   "kind": "container",
+   "parent": "grade-7",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/",
+   "children": [
+    "mul-pos-neg",
+    "mul-neg-neg",
+    "divide-negatives",
+    "divide-negatives-check",
+    "mul-neg-neg-check",
+    "mul-pos-neg-check",
+    "negative-mul-div-play",
+    "negative-mul-div-practice",
+    "negative-mul-div-summary"
+   ]
+  },
+  "mul-pos-neg": {
+   "id": "mul-pos-neg",
+   "title": "כפל במספר שלילי",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/01-mul-pos-neg.lesson.md",
+   "embeds": [
+    "mul-pos-neg-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "negative-mul-div-summary"
+   ]
+  },
+  "mul-neg-neg": {
+   "id": "mul-neg-neg",
+   "title": "שלילי כפול שלילי",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/02-mul-neg-neg.lesson.md",
+   "embeds": [
+    "mul-neg-neg-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "negative-mul-div-summary"
+   ]
+  },
+  "divide-negatives": {
+   "id": "divide-negatives",
+   "title": "חילוק מספרים מכוונים",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/03-divide-negatives.lesson.md",
+   "embeds": [
+    "divide-negatives-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "negative-mul-div-summary"
+   ]
+  },
+  "divide-negatives-check": {
+   "id": "divide-negatives-check",
+   "kind": "game",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/divide-negatives-check.game.json",
+   "title": "בדקו את עצמכם: חילוק מספרים מכוונים",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "divide-negatives"
+   ]
+  },
+  "mul-neg-neg-check": {
+   "id": "mul-neg-neg-check",
+   "kind": "game",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/mul-neg-neg-check.game.json",
+   "title": "בדקו את עצמכם: שלילי כפול שלילי",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "mul-neg-neg"
+   ]
+  },
+  "mul-pos-neg-check": {
+   "id": "mul-pos-neg-check",
+   "kind": "game",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/mul-pos-neg-check.game.json",
+   "title": "בדקו את עצמכם: כפל במספר שלילי",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "mul-pos-neg"
+   ]
+  },
+  "negative-mul-div-play": {
+   "id": "negative-mul-div-play",
+   "kind": "game",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/negative-mul-div-play.game.json",
+   "title": "משחק הסימנים",
+   "types": [
+    "categorize",
+    "match",
+    "typein",
+    "truefalse",
+    "cloze",
+    "mcq"
+   ],
+   "count": 8,
+   "emoji": "➗",
+   "description": "חיובי או שלילי? כפל וחילוק במספרים מכוונים.",
+   "usedIn": [
+    "negative-mul-div-summary"
+   ]
+  },
+  "negative-mul-div-practice": {
+   "id": "negative-mul-div-practice",
+   "kind": "game",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/negative-mul-div-practice.game.json",
+   "title": "תרגול: כפל וחילוק מספרים מכוונים",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "negative-mul-div-summary": {
+   "description": "כללי הסימנים בכפל ובחילוק",
+   "id": "negative-mul-div-summary",
+   "kind": "summary",
+   "parent": "negative-mul-div",
+   "path": "content/tree/middle/grade-7/02-negative-mul-div/negative-mul-div-summary.summary.md",
+   "title": "סיכום: כפל וחילוק במספרים שליליים",
+   "embeds": [
+    "negative-mul-div-play"
+   ],
+   "links": [
+    "mul-pos-neg",
+    "mul-neg-neg",
+    "divide-negatives",
+    "negative-numbers-summary",
+    "powers-summary"
+   ],
+   "backlinks": [
+    "negative-numbers-summary",
+    "powers-summary"
+   ]
+  },
+  "powers": {
+   "id": "powers",
+   "title": "חזקות ושורש ריבועי",
+   "subject": "math",
+   "grade": "כיתה ז׳",
+   "emoji": "🔺",
+   "color": "#c0582b",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "כמה שכבות יש בדף שקופל 5 פעמים? לומדים מה זו חזקה, למה (-3)² ו־-3² הם לא אותו דבר, ואיך מוצאים את הצלע של ריבוע בעזרת שורש.",
+   "outcomes": [
+    "לחשב חזקה עם מעריך טבעי, ולזהות בסיס ומעריך",
+    "לקבוע את הסימן של חזקה עם בסיס שלילי",
+    "להבדיל בין (-3)² ל־-3²",
+    "למצוא שורש ריבועי של ריבוע שלם, ולהעריך שורש בין שני שלמים"
+   ],
+   "kind": "container",
+   "parent": "grade-7",
+   "path": "content/tree/middle/grade-7/03-powers/",
+   "children": [
+    "powers-intro",
+    "negative-base",
+    "square-root",
+    "negative-base-check",
+    "powers-intro-check",
+    "powers-play",
+    "powers-practice",
+    "powers-summary",
+    "square-root-check"
+   ]
+  },
+  "powers-intro": {
+   "id": "powers-intro",
+   "title": "מה זו חזקה",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/01-powers-intro.lesson.md",
+   "embeds": [
+    "powers-intro-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "powers-summary"
+   ]
+  },
+  "negative-base": {
+   "id": "negative-base",
+   "title": "חזקה של מספר שלילי",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/02-negative-base.lesson.md",
+   "embeds": [
+    "negative-base-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "powers-summary"
+   ]
+  },
+  "square-root": {
+   "id": "square-root",
+   "title": "השורש הריבועי",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/03-square-root.lesson.md",
+   "embeds": [
+    "square-root-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "powers-summary"
+   ]
+  },
+  "negative-base-check": {
+   "id": "negative-base-check",
+   "kind": "game",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/negative-base-check.game.json",
+   "title": "בדקו את עצמכם: חזקה של מספר שלילי",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "negative-base"
+   ]
+  },
+  "powers-intro-check": {
+   "id": "powers-intro-check",
+   "kind": "game",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/powers-intro-check.game.json",
+   "title": "בדקו את עצמכם: מה זו חזקה",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "powers-intro"
+   ]
+  },
+  "powers-play": {
+   "id": "powers-play",
+   "kind": "game",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/powers-play.game.json",
+   "title": "משחק החזקות",
+   "types": [
+    "match",
+    "order",
+    "categorize",
+    "typein",
+    "mcq",
+    "truefalse"
+   ],
+   "count": 8,
+   "emoji": "⚡",
+   "description": "ריבועים, חזקות של שליליים ושורשים.",
+   "usedIn": [
+    "powers-summary"
+   ]
+  },
+  "powers-practice": {
+   "id": "powers-practice",
+   "kind": "game",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/powers-practice.game.json",
+   "title": "תרגול: חזקות ושורש ריבועי",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "powers-summary": {
+   "description": "בסיס ומעריך, חזקה של שלילי, שורש ריבועי",
+   "id": "powers-summary",
+   "kind": "summary",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/powers-summary.summary.md",
+   "title": "סיכום: חזקות ושורשים",
+   "embeds": [
+    "powers-play"
+   ],
+   "links": [
+    "powers-intro",
+    "negative-mul-div-summary",
+    "negative-base",
+    "square-root"
+   ],
+   "backlinks": [
+    "negative-mul-div-summary"
+   ]
+  },
+  "square-root-check": {
+   "id": "square-root-check",
+   "kind": "game",
+   "parent": "powers",
+   "path": "content/tree/middle/grade-7/03-powers/square-root-check.game.json",
+   "title": "בדקו את עצמכם: השורש הריבועי",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "square-root"
+   ]
   }
  },
  "aliases": {
@@ -1660,6 +2212,21 @@
   "c/multiplication-intro/l/groups": "equal-groups",
   "c/multiplication-intro/l/times": "times-sign",
   "c/multiplication-intro/l/arrays": "arrays",
-  "c/multiplication-intro/ex": "multiplication-intro-practice"
+  "c/multiplication-intro/ex": "multiplication-intro-practice",
+  "c/negative-numbers": "negative-numbers",
+  "c/negative-numbers/l/what": "what-are-negatives",
+  "c/negative-numbers/l/add": "add-negatives",
+  "c/negative-numbers/l/subtract": "subtract-negatives",
+  "c/negative-numbers/ex": "negative-numbers-practice",
+  "c/negative-mul-div": "negative-mul-div",
+  "c/negative-mul-div/l/pos-neg": "mul-pos-neg",
+  "c/negative-mul-div/l/neg-neg": "mul-neg-neg",
+  "c/negative-mul-div/l/divide": "divide-negatives",
+  "c/negative-mul-div/ex": "negative-mul-div-practice",
+  "c/powers": "powers",
+  "c/powers/l/power": "powers-intro",
+  "c/powers/l/negative-base": "negative-base",
+  "c/powers/l/square-root": "square-root",
+  "c/powers/ex": "powers-practice"
  }
 }

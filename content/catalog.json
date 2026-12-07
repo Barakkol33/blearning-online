@@ -8,16 +8,7 @@
   ],
   "courses": [
     {
-      "id": "negative-numbers"
-    },
-    {
       "id": "triangle-in-circle"
-    },
-    {
-      "id": "negative-mul-div"
-    },
-    {
-      "id": "powers"
     },
     {
       "id": "analytic-points-segments"

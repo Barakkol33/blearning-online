@@ -8,7 +8,8 @@ Merge blearning-online, blearning (wiki) and quizplay into one site, blearning. 
 - [x] quizplay game types and round player in vanilla JS (`js/play/`); a game can mix types; mixed practice per container
 - [x] Grade 1 moved into the tree, with a summary and a mixed-type game per course
 - [x] Grade 2 moved, with a summary and a game per course
-- [ ] Move the remaining courses (grade 7, high school) with `tools/migrate-course.mjs`; add a summary and a game to each
+- [x] Grade 7 moved (middle/grade-7), with a summary and a game per course
+- [ ] Move the remaining courses (high school) with `tools/migrate-course.mjs`; add a summary and a game to each
 - [ ] Home: drop the "more courses" section once everything is in the tree
 - [ ] Bring in quizplay's projects (java-basics, devops) as containers of games; port the `code` / `output` game types
 - [ ] Bring in blearning's wiki pages as summaries, with an alias for every link already shared
