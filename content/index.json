@@ -23,7 +23,8 @@
    "parent": "home",
    "path": "content/tree/elementary/",
    "children": [
-    "grade-1"
+    "grade-1",
+    "grade-2"
    ]
   },
   "grade-1": {
@@ -342,6 +343,9 @@
     "sub-to-20",
     "make-ten",
     "numbers-to-20-summary"
+   ],
+   "backlinks": [
+    "add-sub-to-100-summary"
    ]
   },
   "add-to-20-check": {
@@ -531,7 +535,8 @@
    ],
    "backlinks": [
     "numbers-to-20-summary",
-    "patterns-summary"
+    "patterns-summary",
+    "numbers-to-1000-summary"
    ]
   },
   "place-value-100-check": {
@@ -718,6 +723,9 @@
     "growing-patterns",
     "numbers-to-100-summary",
     "pattern-rule"
+   ],
+   "backlinks": [
+    "multiplication-intro-summary"
    ]
   },
   "repeating-patterns-check": {
@@ -1076,6 +1084,535 @@
    "usedIn": [
     "measure-units"
    ]
+  },
+  "grade-2": {
+   "title": "כיתה ב׳",
+   "emoji": "2️⃣",
+   "color": "#5b4bb7",
+   "description": "חיבור וחיסור עד 100, מספרים עד 1,000, והצעד הראשון בכפל.",
+   "id": "grade-2",
+   "kind": "container",
+   "parent": "elementary",
+   "path": "content/tree/elementary/grade-2/",
+   "children": [
+    "add-sub-to-100",
+    "numbers-to-1000",
+    "multiplication-intro"
+   ]
+  },
+  "add-sub-to-100": {
+   "id": "add-sub-to-100",
+   "title": "חיבור וחיסור עד 100",
+   "subject": "math",
+   "grade": "כיתה ב׳",
+   "emoji": "🧱",
+   "color": "#7048e8",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "עשרות עם עשרות, יחידות עם יחידות. לומדים מה עושים כשיש יותר מ־10 יחידות, ואיך פורטים עשרת כשאין מספיק.",
+   "outcomes": [
+    "לחבר ולחסר עשרות שלמות",
+    "לחבר מספרים דו־ספרתיים, גם עם מעבר עשרת",
+    "לחסר מספרים דו־ספרתיים, גם עם פריטה",
+    "לבדוק חיסור בעזרת חיבור"
+   ],
+   "kind": "container",
+   "parent": "grade-2",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/",
+   "children": [
+    "add-to-100",
+    "carry-to-100",
+    "sub-to-100",
+    "add-sub-to-100-play",
+    "add-sub-to-100-practice",
+    "add-sub-to-100-summary",
+    "add-to-100-check",
+    "carry-to-100-check",
+    "sub-to-100-check"
+   ]
+  },
+  "add-to-100": {
+   "id": "add-to-100",
+   "title": "חיבור: עשרות עם עשרות",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/01-add-to-100.lesson.md",
+   "embeds": [
+    "add-to-100-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "add-sub-to-100-summary"
+   ]
+  },
+  "carry-to-100": {
+   "id": "carry-to-100",
+   "title": "חיבור עם מעבר עשרת",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/02-carry-to-100.lesson.md",
+   "embeds": [
+    "carry-to-100-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "add-sub-to-100-summary"
+   ]
+  },
+  "sub-to-100": {
+   "id": "sub-to-100",
+   "title": "חיסור ופריטה",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/03-sub-to-100.lesson.md",
+   "embeds": [
+    "sub-to-100-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "add-sub-to-100-summary"
+   ]
+  },
+  "add-sub-to-100-play": {
+   "id": "add-sub-to-100-play",
+   "kind": "game",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/add-sub-to-100-play.game.json",
+   "title": "משחק החיבור והחיסור עד 100",
+   "types": [
+    "match",
+    "categorize",
+    "typein",
+    "cloze",
+    "order",
+    "truefalse"
+   ],
+   "count": 8,
+   "emoji": "🧱",
+   "description": "תרגילים ותשובות, מעבר עשרת ופריטה.",
+   "usedIn": [
+    "add-sub-to-100-summary"
+   ]
+  },
+  "add-sub-to-100-practice": {
+   "id": "add-sub-to-100-practice",
+   "kind": "game",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/add-sub-to-100-practice.game.json",
+   "title": "תרגול: חיבור וחיסור עד 100",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "add-sub-to-100-summary": {
+   "description": "עשרות עם עשרות, מעבר עשרת ופריטה",
+   "id": "add-sub-to-100-summary",
+   "kind": "summary",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/add-sub-to-100-summary.summary.md",
+   "title": "סיכום: חיבור וחיסור עד 100",
+   "embeds": [
+    "add-sub-to-100-play"
+   ],
+   "links": [
+    "add-to-100",
+    "carry-to-100",
+    "add-sub-to-20-summary",
+    "sub-to-100"
+   ]
+  },
+  "add-to-100-check": {
+   "id": "add-to-100-check",
+   "kind": "game",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/add-to-100-check.game.json",
+   "title": "בדקו את עצמכם: חיבור: עשרות עם עשרות",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "add-to-100"
+   ]
+  },
+  "carry-to-100-check": {
+   "id": "carry-to-100-check",
+   "kind": "game",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/carry-to-100-check.game.json",
+   "title": "בדקו את עצמכם: חיבור עם מעבר עשרת",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "carry-to-100"
+   ]
+  },
+  "sub-to-100-check": {
+   "id": "sub-to-100-check",
+   "kind": "game",
+   "parent": "add-sub-to-100",
+   "path": "content/tree/elementary/grade-2/01-add-sub-to-100/sub-to-100-check.game.json",
+   "title": "בדקו את עצמכם: חיסור ופריטה",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "sub-to-100"
+   ]
+  },
+  "numbers-to-1000": {
+   "id": "numbers-to-1000",
+   "title": "מספרים עד 1,000",
+   "subject": "math",
+   "grade": "כיתה ב׳",
+   "emoji": "💯",
+   "color": "#5f3dc4",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "10 עשרות הן מאה. מאות, עשרות ויחידות, האפס ששומר מקום, ואיך משווים מספרים גדולים.",
+   "outcomes": [
+    "לדעת ש־10 עשרות הן מאה, ולספור במאות עד 1,000",
+    "לקרוא ולכתוב מספרים תלת־ספרתיים, גם עם אפס באמצע",
+    "לפרק מספר למאות, עשרות ויחידות (345 = 300 + 40 + 5)",
+    "למקם מספרים על הציר ולהשוות מספרים תלת־ספרתיים"
+   ],
+   "kind": "container",
+   "parent": "grade-2",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/",
+   "children": [
+    "hundreds",
+    "place-value-1000",
+    "compare-to-1000",
+    "compare-to-1000-check",
+    "hundreds-check",
+    "numbers-to-1000-play",
+    "numbers-to-1000-practice",
+    "numbers-to-1000-summary",
+    "place-value-1000-check"
+   ]
+  },
+  "hundreds": {
+   "id": "hundreds",
+   "title": "מאות",
+   "minutes": 6,
+   "kind": "lesson",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/01-hundreds.lesson.md",
+   "embeds": [
+    "hundreds-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "numbers-to-1000-summary"
+   ]
+  },
+  "place-value-1000": {
+   "id": "place-value-1000",
+   "title": "ערך המקום",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/02-place-value-1000.lesson.md",
+   "embeds": [
+    "place-value-1000-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "numbers-to-1000-summary"
+   ]
+  },
+  "compare-to-1000": {
+   "id": "compare-to-1000",
+   "title": "ציר המספרים עד 1,000 והשוואה",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/03-compare-to-1000.lesson.md",
+   "embeds": [
+    "compare-to-1000-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "numbers-to-1000-summary"
+   ]
+  },
+  "compare-to-1000-check": {
+   "id": "compare-to-1000-check",
+   "kind": "game",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/compare-to-1000-check.game.json",
+   "title": "בדקו את עצמכם: ציר המספרים עד 1,000 והשוואה",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "compare-to-1000"
+   ]
+  },
+  "hundreds-check": {
+   "id": "hundreds-check",
+   "kind": "game",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/hundreds-check.game.json",
+   "title": "בדקו את עצמכם: מאות",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "hundreds"
+   ]
+  },
+  "numbers-to-1000-play": {
+   "id": "numbers-to-1000-play",
+   "kind": "game",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/numbers-to-1000-play.game.json",
+   "title": "משחק המספרים עד 1,000",
+   "types": [
+    "match",
+    "order",
+    "categorize",
+    "typein",
+    "cloze",
+    "multi",
+    "mcq"
+   ],
+   "count": 8,
+   "emoji": "💯",
+   "description": "מאות, עשרות ויחידות, וסדר עד 1,000.",
+   "usedIn": [
+    "numbers-to-1000-summary"
+   ]
+  },
+  "numbers-to-1000-practice": {
+   "id": "numbers-to-1000-practice",
+   "kind": "game",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/numbers-to-1000-practice.game.json",
+   "title": "תרגול: מספרים עד 1,000",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "numbers-to-1000-summary": {
+   "description": "מאות, ערך המקום והשוואה עד 1,000",
+   "id": "numbers-to-1000-summary",
+   "kind": "summary",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/numbers-to-1000-summary.summary.md",
+   "title": "סיכום: מספרים עד 1,000",
+   "embeds": [
+    "numbers-to-1000-play"
+   ],
+   "links": [
+    "hundreds",
+    "numbers-to-100-summary",
+    "place-value-1000",
+    "compare-to-1000"
+   ]
+  },
+  "place-value-1000-check": {
+   "id": "place-value-1000-check",
+   "kind": "game",
+   "parent": "numbers-to-1000",
+   "path": "content/tree/elementary/grade-2/02-numbers-to-1000/place-value-1000-check.game.json",
+   "title": "בדקו את עצמכם: ערך המקום",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "place-value-1000"
+   ]
+  },
+  "multiplication-intro": {
+   "id": "multiplication-intro",
+   "title": "מה זה כפל?",
+   "subject": "math",
+   "grade": "כיתה ב׳",
+   "emoji": "✖️",
+   "color": "#e8590c",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "קבוצות שוות, הסימן ×, ומערכים. למה 3 קבוצות של 4 הן 12, ולמה 3 × 5 שווה ל־5 × 3.",
+   "outcomes": [
+    "לזהות קבוצות שוות ולומר כמה קבוצות יש וכמה בכל אחת",
+    "לכתוב חיבור חוזר כתרגיל כפל ולקרוא אותו: 2 + 2 + 2 = 3 × 2",
+    "לחשב כפל בספירה בקפיצות ועל ציר המספרים",
+    "לקרוא מערך ככפל, ולדעת שסדר המספרים בכפל לא משנה"
+   ],
+   "kind": "container",
+   "parent": "grade-2",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/",
+   "children": [
+    "equal-groups",
+    "times-sign",
+    "arrays",
+    "arrays-check",
+    "equal-groups-check",
+    "multiplication-intro-play",
+    "multiplication-intro-practice",
+    "multiplication-intro-summary",
+    "times-sign-check"
+   ]
+  },
+  "equal-groups": {
+   "id": "equal-groups",
+   "title": "קבוצות שוות",
+   "minutes": 6,
+   "kind": "lesson",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/01-equal-groups.lesson.md",
+   "embeds": [
+    "equal-groups-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "multiplication-intro-summary"
+   ]
+  },
+  "times-sign": {
+   "id": "times-sign",
+   "title": "הסימן ×",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/02-times-sign.lesson.md",
+   "embeds": [
+    "times-sign-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "multiplication-intro-summary"
+   ]
+  },
+  "arrays": {
+   "id": "arrays",
+   "title": "מערכים",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/03-arrays.lesson.md",
+   "embeds": [
+    "arrays-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "multiplication-intro-summary"
+   ]
+  },
+  "arrays-check": {
+   "id": "arrays-check",
+   "kind": "game",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/arrays-check.game.json",
+   "title": "בדקו את עצמכם: מערכים",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 9,
+   "usedIn": [
+    "arrays"
+   ]
+  },
+  "equal-groups-check": {
+   "id": "equal-groups-check",
+   "kind": "game",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/equal-groups-check.game.json",
+   "title": "בדקו את עצמכם: קבוצות שוות",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 6,
+   "usedIn": [
+    "equal-groups"
+   ]
+  },
+  "multiplication-intro-play": {
+   "id": "multiplication-intro-play",
+   "kind": "game",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/multiplication-intro-play.game.json",
+   "title": "משחק הכפל",
+   "types": [
+    "match",
+    "categorize",
+    "typein",
+    "cloze",
+    "truefalse",
+    "mcq"
+   ],
+   "count": 8,
+   "emoji": "✖️",
+   "description": "מחיבור חוזר לכפל, מערכים וטריקים.",
+   "usedIn": [
+    "multiplication-intro-summary"
+   ]
+  },
+  "multiplication-intro-practice": {
+   "id": "multiplication-intro-practice",
+   "kind": "game",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/multiplication-intro-practice.game.json",
+   "title": "תרגול: מה זה כפל?",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "multiplication-intro-summary": {
+   "description": "קבוצות שוות, הסימן × ומערכים",
+   "id": "multiplication-intro-summary",
+   "kind": "summary",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/multiplication-intro-summary.summary.md",
+   "title": "סיכום: מה זה כפל?",
+   "embeds": [
+    "multiplication-intro-play"
+   ],
+   "links": [
+    "equal-groups",
+    "times-sign",
+    "patterns-summary",
+    "arrays"
+   ]
+  },
+  "times-sign-check": {
+   "id": "times-sign-check",
+   "kind": "game",
+   "parent": "multiplication-intro",
+   "path": "content/tree/elementary/grade-2/03-multiplication-intro/times-sign-check.game.json",
+   "title": "בדקו את עצמכם: הסימן ×",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 8,
+   "usedIn": [
+    "times-sign"
+   ]
   }
  },
  "aliases": {
@@ -1108,6 +1645,21 @@
   "c/compare-measure/l/length": "compare-length",
   "c/compare-measure/l/units": "measure-units",
   "c/compare-measure/l/weight": "compare-weight",
-  "c/compare-measure/ex": "compare-measure-practice"
+  "c/compare-measure/ex": "compare-measure-practice",
+  "c/add-sub-to-100": "add-sub-to-100",
+  "c/add-sub-to-100/l/add": "add-to-100",
+  "c/add-sub-to-100/l/carry": "carry-to-100",
+  "c/add-sub-to-100/l/sub": "sub-to-100",
+  "c/add-sub-to-100/ex": "add-sub-to-100-practice",
+  "c/numbers-to-1000": "numbers-to-1000",
+  "c/numbers-to-1000/l/hundreds": "hundreds",
+  "c/numbers-to-1000/l/place-value": "place-value-1000",
+  "c/numbers-to-1000/l/compare": "compare-to-1000",
+  "c/numbers-to-1000/ex": "numbers-to-1000-practice",
+  "c/multiplication-intro": "multiplication-intro",
+  "c/multiplication-intro/l/groups": "equal-groups",
+  "c/multiplication-intro/l/times": "times-sign",
+  "c/multiplication-intro/l/arrays": "arrays",
+  "c/multiplication-intro/ex": "multiplication-intro-practice"
  }
 }
