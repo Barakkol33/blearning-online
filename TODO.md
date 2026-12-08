@@ -9,8 +9,8 @@ Merge blearning-online, blearning (wiki) and quizplay into one site, blearning. 
 - [x] Grade 1 moved into the tree, with a summary and a mixed-type game per course
 - [x] Grade 2 moved, with a summary and a game per course
 - [x] Grade 7 moved (middle/grade-7), with a summary and a game per course
-- [ ] Move the remaining courses (high school) with `tools/migrate-course.mjs`; add a summary and a game to each
-- [ ] Home: drop the "more courses" section once everything is in the tree
+- [x] High school moved (high/grade-10 for 4–5 units, high/math-3 for 3 units), with a summary and a game per course; `content/courses/` is gone and `catalog.json` is empty
+- [x] Home: the "more courses" section shows only while `catalog.json` lists a course
 - [ ] Bring in quizplay's projects (java-basics, devops) as containers of games; port the `code` / `output` game types
 - [ ] Bring in blearning's wiki pages as summaries, with an alias for every link already shared
 - [ ] Move the merged site into the blearning repo and serve it at the blearning URL
@@ -74,12 +74,12 @@ Goal: adding a scene type, a generator, an exercise kind or a course means addin
 
 ## Math courses — say "next" to build the next one
 
-One course per line, in order. **"next" (one chunk, about 10 minutes of work) = the first unchecked 4–5 units course and the first unchecked `hs3-*` course in the high-school section, built in parallel** (current focus since 2026-11-27, starting with grade 10 at 4–5 units; grades 1–9 only on request): build it in `content/courses/<id>/`, through the team pipeline in [docs/team/](docs/team/README.md): manager → teacher → product → developer, each writing its file in `plan/`:
+One course per line, in order. **"next" (one chunk, about 10 minutes of work) = the first unchecked 4–5 units course and the first unchecked `hs3-*` course in the high-school section, built in parallel** (current focus since 2026-11-27, starting with grade 10 at 4–5 units; grades 1–9 only on request): build it as a container under `content/tree/high/` (`grade-10/` for 4–5 units, `math-3/` for 3 units), through the team pipeline in [docs/team/](docs/team/README.md): manager → teacher → product → developer, each writing its file in `plan/`:
 - 2–4 short lessons: hook, scene, worked example, summary plus "where this leads"
 - at least one `> 📜 סיפור` (facts checked) and one `> 🛒 בחיים` box per course
 - quizplay-format questions: easy first, one ⭐ stretch, distractors from real misconceptions
-- `exercises.json`: a long checkable exercise page, with generated sections (add a generator to `js/generators.js` if needed) plus handwritten word problems with hint and solution
-- the course added to `content/catalog.json`, the box ticked here, the scene check page clean
+- `<id>-practice.game.json` (type `exercises`): a long checkable exercise page, with generated sections (add a generator to `js/generators.js` if needed) plus handwritten word problems with hint and solution
+- a `<id>-summary.summary.md` and a mixed-type `<id>-play.game.json`; `node tools/build-index.mjs` clean, the box ticked here, the scene and game check pages clean
 
 The ids match `content/math-map.json`, so a finished course lights up automatically on the map page (`#/math`).
 Strands: 🔢 numbers · 🍕 fractions, decimals and percent · 🧮 algebra · 📈 functions and calculus · 📐 geometry · 📏 measurement · 🎲 statistics and probability

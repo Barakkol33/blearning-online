@@ -6,15 +6,5 @@
       "emoji": "➗"
     }
   ],
-  "courses": [
-    {
-      "id": "triangle-in-circle"
-    },
-    {
-      "id": "analytic-points-segments"
-    },
-    {
-      "id": "hs3-data-functions"
-    }
-  ]
+  "courses": []
 }

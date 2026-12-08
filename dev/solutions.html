@@ -8,7 +8,7 @@
 import { GENERATORS, rng, generateSection } from '../js/generators.js';
 import { sceneFrames } from '../js/scene.js';
 const q = new URLSearchParams(location.search);
-const id = q.get('course') || 'triangle-in-circle';
+const id = q.get('course') || 'triangle-in-circle-practice';
 // ?course= is an old course id, or a practice game id from the content tree.
 const tree = await (await fetch('../content/index.json')).json();
 const exPath = tree.nodes[id]?.kind === 'game' ? '../' + tree.nodes[id].path : `../content/courses/${id}/exercises.json`;

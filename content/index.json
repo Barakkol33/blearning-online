@@ -12,6 +12,7 @@
    "path": "content/tree/",
    "children": [
     "elementary",
+    "high",
     "middle"
    ]
   },
@@ -1615,6 +1616,599 @@
     "times-sign"
    ]
   },
+  "high": {
+   "title": "תיכון",
+   "emoji": "🎓",
+   "description": "מתמטיקה לכיתות י׳ עד י״ב, לפי מספר היחידות.",
+   "id": "high",
+   "kind": "container",
+   "parent": "home",
+   "path": "content/tree/high/",
+   "children": [
+    "grade-10",
+    "math-3"
+   ]
+  },
+  "grade-10": {
+   "title": "כיתה י׳: 4–5 יח״ל",
+   "emoji": "🔟",
+   "color": "#2b6cb0",
+   "description": "גאומטריה אנליטית ומעגל: מרחק ואמצע קטע, זוויות במעגל והמעגל החוסם.",
+   "id": "grade-10",
+   "kind": "container",
+   "parent": "high",
+   "path": "content/tree/high/grade-10/",
+   "children": [
+    "analytic-points-segments",
+    "triangle-in-circle"
+   ]
+  },
+  "analytic-points-segments": {
+   "id": "analytic-points-segments",
+   "title": "נקודות וקטעים במערכת צירים",
+   "subject": "math",
+   "grade": "תיכון, כיתה י׳, 4–5 יח״ל",
+   "emoji": "📍",
+   "color": "#2b6cb0",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "כמה זה בקו אווירי? מוצאים אורך של קטע בעזרת פיתגורס, את האמצע שלו בעזרת ממוצע, ומשתמשים בהם כדי לקבוע סוג של משולש ולהוכיח שמרובע הוא מקבילית. הנושא הראשון בגאומטריה אנליטית, לשאלונים 35471 ו־35571.",
+   "outcomes": [
+    "למצוא אורך של קטע בנוסחת המרחק, ולהבין שהיא משפט פיתגורס",
+    "למצוא אמצע של קטע, ולמצוא קצה של קטע כשהאמצע נתון",
+    "לקבוע סוג של משולש ולחשב היקף של מצולע לפי שיעורי הקודקודים",
+    "להוכיח שמרובע הוא מקבילית או מעוין בעזרת אמצעים ואורכים, טענה ונימוק בכל צעד"
+   ],
+   "kind": "container",
+   "parent": "grade-10",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/",
+   "children": [
+    "segment-length",
+    "midpoint",
+    "analytic-shapes",
+    "analytic-points-segments-play",
+    "analytic-points-segments-practice",
+    "analytic-points-segments-summary",
+    "analytic-shapes-check",
+    "midpoint-check",
+    "segment-length-check"
+   ]
+  },
+  "segment-length": {
+   "id": "segment-length",
+   "title": "אורך קטע: מפיתגורס לנוסחה",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/01-segment-length.lesson.md",
+   "embeds": [
+    "segment-length-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "analytic-points-segments-summary"
+   ]
+  },
+  "midpoint": {
+   "id": "midpoint",
+   "title": "אמצע קטע",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/02-midpoint.lesson.md",
+   "embeds": [
+    "midpoint-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "analytic-points-segments-summary"
+   ]
+  },
+  "analytic-shapes": {
+   "id": "analytic-shapes",
+   "title": "משולשים ומרובעים: סוג, היקף והוכחה",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/03-analytic-shapes.lesson.md",
+   "embeds": [
+    "analytic-shapes-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "analytic-points-segments-summary"
+   ]
+  },
+  "analytic-points-segments-play": {
+   "id": "analytic-points-segments-play",
+   "kind": "game",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/analytic-points-segments-play.game.json",
+   "title": "משחק המרחקים והאמצעים",
+   "types": [
+    "match",
+    "typein",
+    "categorize",
+    "mcq",
+    "multi",
+    "truefalse",
+    "cloze"
+   ],
+   "count": 9,
+   "emoji": "📍",
+   "description": "מרחקים, אמצעים, ומה מספיק כדי להוכיח.",
+   "usedIn": [
+    "analytic-points-segments-summary"
+   ]
+  },
+  "analytic-points-segments-practice": {
+   "id": "analytic-points-segments-practice",
+   "kind": "game",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/analytic-points-segments-practice.game.json",
+   "title": "תרגול: נקודות וקטעים במערכת צירים",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "analytic-points-segments-summary": {
+   "description": "נוסחת המרחק, נוסחת האמצע, וסוג של משולש ומרובע לפי השיעורים",
+   "id": "analytic-points-segments-summary",
+   "kind": "summary",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/analytic-points-segments-summary.summary.md",
+   "title": "סיכום: נקודות וקטעים במערכת צירים",
+   "embeds": [
+    "analytic-points-segments-play"
+   ],
+   "links": [
+    "segment-length",
+    "midpoint",
+    "analytic-shapes",
+    "triangle-in-circle-summary"
+   ],
+   "backlinks": [
+    "triangle-in-circle-summary"
+   ]
+  },
+  "analytic-shapes-check": {
+   "id": "analytic-shapes-check",
+   "kind": "game",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/analytic-shapes-check.game.json",
+   "title": "בדקו את עצמכם: משולשים ומרובעים: סוג, היקף והוכחה",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "analytic-shapes"
+   ]
+  },
+  "midpoint-check": {
+   "id": "midpoint-check",
+   "kind": "game",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/midpoint-check.game.json",
+   "title": "בדקו את עצמכם: אמצע קטע",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "midpoint"
+   ]
+  },
+  "segment-length-check": {
+   "id": "segment-length-check",
+   "kind": "game",
+   "parent": "analytic-points-segments",
+   "path": "content/tree/high/grade-10/01-analytic-points-segments/segment-length-check.game.json",
+   "title": "בדקו את עצמכם: אורך קטע: מפיתגורס לנוסחה",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "segment-length"
+   ]
+  },
+  "triangle-in-circle": {
+   "id": "triangle-in-circle",
+   "title": "משולש חסום במעגל",
+   "subject": "math",
+   "grade": "תיכון, 4–5 יח״ל",
+   "emoji": "⭕",
+   "color": "#3b5bdb",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "זווית מרכזית וזווית היקפית, משולש על קוטר, ואיפה נמצא מרכז המעגל החוסם. עם הוכחות מונפשות שאפשר לעבור צעד אחרי צעד.",
+   "outcomes": [
+    "לזהות זווית מרכזית וזווית היקפית ואת הקשת שעליה הן נשענות",
+    "להשתמש בכלל: היקפית = חצי ממרכזית, ולהבין את ההוכחה שלו",
+    "לדעת שזווית היקפית שנשענת על קוטר היא ישרה, ולהשתמש בזה עם פיתגורס",
+    "למצוא את מרכז המעגל החוסם ולדעת איפה הוא נמצא לפי סוג המשולש"
+   ],
+   "kind": "container",
+   "parent": "grade-10",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/",
+   "children": [
+    "inscribed-angles",
+    "angle-on-diameter",
+    "circumcenter",
+    "angle-on-diameter-check",
+    "circumcenter-check",
+    "inscribed-angles-check",
+    "triangle-in-circle-play",
+    "triangle-in-circle-practice",
+    "triangle-in-circle-summary"
+   ]
+  },
+  "inscribed-angles": {
+   "id": "inscribed-angles",
+   "title": "זווית מרכזית וזווית היקפית",
+   "minutes": 9,
+   "kind": "lesson",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/01-inscribed-angles.lesson.md",
+   "embeds": [
+    "inscribed-angles-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "triangle-in-circle-summary"
+   ]
+  },
+  "angle-on-diameter": {
+   "id": "angle-on-diameter",
+   "title": "משולש על קוטר: זווית ישרה",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/02-angle-on-diameter.lesson.md",
+   "embeds": [
+    "angle-on-diameter-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "triangle-in-circle-summary"
+   ]
+  },
+  "circumcenter": {
+   "id": "circumcenter",
+   "title": "איפה נמצא מרכז המעגל?",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/03-circumcenter.lesson.md",
+   "embeds": [
+    "circumcenter-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "triangle-in-circle-summary"
+   ]
+  },
+  "angle-on-diameter-check": {
+   "id": "angle-on-diameter-check",
+   "kind": "game",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/angle-on-diameter-check.game.json",
+   "title": "בדקו את עצמכם: משולש על קוטר: זווית ישרה",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "angle-on-diameter"
+   ]
+  },
+  "circumcenter-check": {
+   "id": "circumcenter-check",
+   "kind": "game",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/circumcenter-check.game.json",
+   "title": "בדקו את עצמכם: איפה נמצא מרכז המעגל?",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "circumcenter"
+   ]
+  },
+  "inscribed-angles-check": {
+   "id": "inscribed-angles-check",
+   "kind": "game",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/inscribed-angles-check.game.json",
+   "title": "בדקו את עצמכם: זווית מרכזית וזווית היקפית",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 8,
+   "usedIn": [
+    "inscribed-angles"
+   ]
+  },
+  "triangle-in-circle-play": {
+   "id": "triangle-in-circle-play",
+   "kind": "game",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/triangle-in-circle-play.game.json",
+   "title": "משחק הזוויות במעגל",
+   "types": [
+    "categorize",
+    "typein",
+    "match",
+    "truefalse",
+    "cloze"
+   ],
+   "count": 8,
+   "emoji": "⭕",
+   "description": "מרכזית או היקפית, זווית על קוטר, ואיפה המרכז.",
+   "usedIn": [
+    "triangle-in-circle-summary"
+   ]
+  },
+  "triangle-in-circle-practice": {
+   "id": "triangle-in-circle-practice",
+   "kind": "game",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/triangle-in-circle-practice.game.json",
+   "title": "תרגול: משולש חסום במעגל",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "triangle-in-circle-summary": {
+   "description": "זווית מרכזית והיקפית, זווית על קוטר, ומרכז המעגל החוסם",
+   "id": "triangle-in-circle-summary",
+   "kind": "summary",
+   "parent": "triangle-in-circle",
+   "path": "content/tree/high/grade-10/02-triangle-in-circle/triangle-in-circle-summary.summary.md",
+   "title": "סיכום: משולש חסום במעגל",
+   "embeds": [
+    "triangle-in-circle-play"
+   ],
+   "links": [
+    "inscribed-angles",
+    "angle-on-diameter",
+    "analytic-points-segments-summary",
+    "circumcenter"
+   ],
+   "backlinks": [
+    "analytic-points-segments-summary"
+   ]
+  },
+  "math-3": {
+   "title": "3 יח״ל",
+   "emoji": "📊",
+   "color": "#2a78d6",
+   "description": "מסקנות מנתונים: דיאגרמות, גרפים ופונקציות.",
+   "id": "math-3",
+   "kind": "container",
+   "parent": "high",
+   "path": "content/tree/high/math-3/",
+   "children": [
+    "hs3-data-functions"
+   ]
+  },
+  "hs3-data-functions": {
+   "id": "hs3-data-functions",
+   "title": "מסקנות מנתונים: דיאגרמות, גרפים ופונקציות",
+   "subject": "math",
+   "grade": "תיכון, כיתה י׳, 3 יח״ל",
+   "emoji": "📊",
+   "color": "#2a78d6",
+   "author": "לומדים",
+   "license": "CC BY-SA 4.0",
+   "description": "האם רוב התלמידים מגיעים ברגל? לומדים לקרוא דיאגרמת עמודות, דיאגרמת עיגול וגרף קו, להסיק מהם מסקנות נכונות, ולעבור בין מילים, טבלה, גרף וכלל של פונקציה. אשכול \"מדע וחברה\".",
+   "outcomes": [
+    "לקרוא ערכים מדיאגרמת עמודות, ולהבדיל בין \"בכמה\" ל\"פי כמה\" ובין \"הכי הרבה\" ל\"רוב\"",
+    "לחשב גזרה חסרה בדיאגרמת עיגול, כמות מאחוז ואחוז מכמות",
+    "לחשב הפרש ושינוי באחוזים בגרף קו, ולזהות גרף מטעה",
+    "לעבור בין מילים, טבלה, גרף וכלל של פונקציה, להציב ולפתור משוואה ממעלה ראשונה ושנייה מתוך הקשר"
+   ],
+   "kind": "container",
+   "parent": "math-3",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/",
+   "children": [
+    "bar-chart",
+    "pie-chart",
+    "line-graph",
+    "function-representations",
+    "bar-chart-check",
+    "function-representations-check",
+    "hs3-data-functions-play",
+    "hs3-data-functions-practice",
+    "hs3-data-functions-summary",
+    "line-graph-check",
+    "pie-chart-check"
+   ]
+  },
+  "bar-chart": {
+   "id": "bar-chart",
+   "title": "דיאגרמת עמודות",
+   "minutes": 6,
+   "kind": "lesson",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/01-bar-chart.lesson.md",
+   "embeds": [
+    "bar-chart-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "hs3-data-functions-summary"
+   ]
+  },
+  "pie-chart": {
+   "id": "pie-chart",
+   "title": "דיאגרמת עיגול ואחוזים",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/02-pie-chart.lesson.md",
+   "embeds": [
+    "pie-chart-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "hs3-data-functions-summary"
+   ]
+  },
+  "line-graph": {
+   "id": "line-graph",
+   "title": "גרף קו: שינוי לאורך זמן",
+   "minutes": 7,
+   "kind": "lesson",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/03-line-graph.lesson.md",
+   "embeds": [
+    "line-graph-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "hs3-data-functions-summary"
+   ]
+  },
+  "function-representations": {
+   "id": "function-representations",
+   "title": "פונקציה במילים, בטבלה, בגרף ובכלל",
+   "minutes": 8,
+   "kind": "lesson",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/04-function-representations.lesson.md",
+   "embeds": [
+    "function-representations-check"
+   ],
+   "links": [],
+   "backlinks": [
+    "hs3-data-functions-summary"
+   ]
+  },
+  "bar-chart-check": {
+   "id": "bar-chart-check",
+   "kind": "game",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/bar-chart-check.game.json",
+   "title": "בדקו את עצמכם: דיאגרמת עמודות",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "bar-chart"
+   ]
+  },
+  "function-representations-check": {
+   "id": "function-representations-check",
+   "kind": "game",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/function-representations-check.game.json",
+   "title": "בדקו את עצמכם: פונקציה במילים, בטבלה, בגרף ובכלל",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "function-representations"
+   ]
+  },
+  "hs3-data-functions-play": {
+   "id": "hs3-data-functions-play",
+   "kind": "game",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/hs3-data-functions-play.game.json",
+   "title": "משחק הנתונים",
+   "types": [
+    "match",
+    "categorize",
+    "typein",
+    "mcq",
+    "truefalse",
+    "order",
+    "multi"
+   ],
+   "count": 9,
+   "emoji": "📊",
+   "description": "אחוזים, הפרשים, ומה באמת אפשר להסיק.",
+   "usedIn": [
+    "hs3-data-functions-summary"
+   ]
+  },
+  "hs3-data-functions-practice": {
+   "id": "hs3-data-functions-practice",
+   "kind": "game",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/hs3-data-functions-practice.game.json",
+   "title": "תרגול: מסקנות מנתונים",
+   "types": [
+    "exercises"
+   ],
+   "count": null,
+   "emoji": "✏️"
+  },
+  "hs3-data-functions-summary": {
+   "description": "דיאגרמת עמודות, עיגול וקו, אחוזים, ופונקציה בארבעה ייצוגים",
+   "id": "hs3-data-functions-summary",
+   "kind": "summary",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/hs3-data-functions-summary.summary.md",
+   "title": "סיכום: מסקנות מנתונים",
+   "embeds": [
+    "hs3-data-functions-play"
+   ],
+   "links": [
+    "bar-chart",
+    "pie-chart",
+    "line-graph",
+    "function-representations",
+    "negative-numbers-summary"
+   ]
+  },
+  "line-graph-check": {
+   "id": "line-graph-check",
+   "kind": "game",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/line-graph-check.game.json",
+   "title": "בדקו את עצמכם: גרף קו: שינוי לאורך זמן",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 6,
+   "usedIn": [
+    "line-graph"
+   ]
+  },
+  "pie-chart-check": {
+   "id": "pie-chart-check",
+   "kind": "game",
+   "parent": "hs3-data-functions",
+   "path": "content/tree/high/math-3/01-hs3-data-functions/pie-chart-check.game.json",
+   "title": "בדקו את עצמכם: דיאגרמת עיגול ואחוזים",
+   "types": [
+    "mcq",
+    "truefalse"
+   ],
+   "count": 7,
+   "usedIn": [
+    "pie-chart"
+   ]
+  },
   "middle": {
    "title": "חטיבת ביניים",
    "emoji": "🧭",
@@ -1783,6 +2377,7 @@
     "negative-mul-div-summary"
    ],
    "backlinks": [
+    "hs3-data-functions-summary",
     "negative-mul-div-summary"
    ]
   },
@@ -2213,6 +2808,22 @@
   "c/multiplication-intro/l/times": "times-sign",
   "c/multiplication-intro/l/arrays": "arrays",
   "c/multiplication-intro/ex": "multiplication-intro-practice",
+  "c/analytic-points-segments": "analytic-points-segments",
+  "c/analytic-points-segments/l/distance": "segment-length",
+  "c/analytic-points-segments/l/midpoint": "midpoint",
+  "c/analytic-points-segments/l/shapes": "analytic-shapes",
+  "c/analytic-points-segments/ex": "analytic-points-segments-practice",
+  "c/triangle-in-circle": "triangle-in-circle",
+  "c/triangle-in-circle/l/inscribed": "inscribed-angles",
+  "c/triangle-in-circle/l/diameter": "angle-on-diameter",
+  "c/triangle-in-circle/l/center": "circumcenter",
+  "c/triangle-in-circle/ex": "triangle-in-circle-practice",
+  "c/hs3-data-functions": "hs3-data-functions",
+  "c/hs3-data-functions/l/bar": "bar-chart",
+  "c/hs3-data-functions/l/pie": "pie-chart",
+  "c/hs3-data-functions/l/line": "line-graph",
+  "c/hs3-data-functions/l/function": "function-representations",
+  "c/hs3-data-functions/ex": "hs3-data-functions-practice",
   "c/negative-numbers": "negative-numbers",
   "c/negative-numbers/l/what": "what-are-negatives",
   "c/negative-numbers/l/add": "add-negatives",

@@ -89,6 +89,6 @@ Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `c
 
 ## Next steps
 
-1. Move the other courses into the tree with `tools/migrate-course.mjs`, and give each a summary and a game.
+1. Every course is in the tree (done 2026-12-08). New courses are built there directly.
 2. Move blearning's wiki pages in as summaries, with `aliases` for every link already shared.
 3. Move quizplay projects in as containers of games.

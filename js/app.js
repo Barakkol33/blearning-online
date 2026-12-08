@@ -51,21 +51,15 @@ async function home() {
       <span><b>מפת המתמטיקה</b><br><span class="muted">כל הנושאים מכיתה א׳ ועד י״ב, במקום אחד</span></span>
       <span class="go">←</span>
     </a>
-    <h2 class="band">עוד קורסים <span class="muted small">· עוברים בהדרגה למבנה החדש</span></h2>
-    <div class="jump">${groups.map((g) => `<a href="#/" data-jump="g-${g.st.id}">${esc(g.st.title)}</a>`).join('')}</div>
-    ${groups
-      .map((g) => `<section class="grade" id="g-${g.st.id}">
-        <h2>${esc(g.st.title)} <span class="muted small">· ${g.list.length} קורסים</span></h2>
-        <div class="grid">${g.list.map((c) => card(cat, c)).join('')}</div>
-      </section>`)
-      .join('')}
+    ${groups.length ? legacyCourses(cat, groups) : ''}
     <section class="backup">
       <span>💾 ההתקדמות נשמרת בדפדפן הזה בלבד.</span>
       <button class="btn ghost small" data-act="export">ייצוא קוד התקדמות</button>
       <button class="btn ghost small" data-act="import">ייבוא</button>
     </section>`);
 
-  app.querySelector('.jump').onclick = (e) => {
+  const jump = app.querySelector('.jump');
+  if (jump) jump.onclick = (e) => {
     const a = e.target.closest('[data-jump]');
     if (!a) return;
     e.preventDefault();
@@ -87,6 +81,17 @@ async function home() {
     }
   };
 }
+
+// Courses not yet moved into the content tree (none left; kept for new ones).
+const legacyCourses = (cat, groups) => `
+    <h2 class="band">עוד קורסים <span class="muted small">· עוברים בהדרגה למבנה החדש</span></h2>
+    <div class="jump">${groups.map((g) => `<a href="#/" data-jump="g-${g.st.id}">${esc(g.st.title)}</a>`).join('')}</div>
+    ${groups
+      .map((g) => `<section class="grade" id="g-${g.st.id}">
+        <h2>${esc(g.st.title)} <span class="muted small">· ${g.list.length} קורסים</span></h2>
+        <div class="grid">${g.list.map((c) => card(cat, c)).join('')}</div>
+      </section>`)
+      .join('')}`;
 
 function card(cat, c) {
   const s = subjectOf(cat, c.subject);
