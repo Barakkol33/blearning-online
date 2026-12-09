@@ -4,7 +4,7 @@ import { catalog, loadCourse, getJSON, getText, lessonQuestions, parseScene } fr
 import { sceneWidget, sceneFrames } from './scene.js';
 import { questionEl } from './quiz.js';
 import { feedView, courseFeed } from './feed.js';
-import { tree, node, resolveAlias, nodePage, containerPage, mixPage, treeFeed } from './tree.js';
+import { tree, node, resolveAlias, nodePage, containerPage, mixPage, treeFeed, settled } from './tree.js';
 import { exercisesPage } from './exercises.js';
 import { award, celebrate, applyMode, mePage } from './game.js';
 import { store } from './store.js';
@@ -310,7 +310,12 @@ function renderQuiz(sec, c, L, qs) {
 }
 
 // ---------- router ----------
+// Fonts the page uses: on the first visit, wait for them too (no jump when they swap in).
+const fonts = document.fonts?.ready ?? Promise.resolve();
+let routeNo = 0;
 async function route() {
+  const mine = ++routeNo; // a newer navigation takes over the reveal
+  app.classList.add('pending');
   cleanup?.();
   cleanup = null;
   document.body.classList.remove('feed-mode', 'static');
@@ -362,6 +367,11 @@ async function route() {
     console.error(err);
     app.innerHTML = `<div class="notice">משהו השתבש: ${esc(err.message)}<br><a href="#/">לדף הבית</a></div>`;
   }
+  // Show the page in one go: after what it loads (math, animations, games) and the fonts.
+  await Promise.race([Promise.all([settled(), fonts]), new Promise((r) => setTimeout(r, 2500))]);
+  if (mine !== routeNo) return;
+  app.classList.remove('pending');
+  document.documentElement.classList.remove('booting');
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);

@@ -25,6 +25,11 @@
     truefalse: (b, q) => b.querySelector(`.tf-${q.answer}`).click(),
     multi: (b, q) => { q.answers.forEach((i) => btnWith(b, '.option', q.options[i]).click()); b.querySelector('.actions .btn').click(); },
     typein: (b, q) => { b.querySelector('input').value = q.answers[0]; b.querySelector('.btn').click(); },
+    output: (b, q) => {
+      if (q.options) return [...b.querySelectorAll('.option')].find((o) => o.querySelector('pre').textContent === q.options[0]).click();
+      b.querySelector('textarea').value = q.output;
+      b.querySelector('.actions .btn').click();
+    },
     flashcards: (b) => { b.querySelector('.actions .btn').click(); b.querySelector('.tf-true').click(); },
     match: (b, q) => {
       const [L, R] = b.querySelectorAll('.match-col');
@@ -56,7 +61,7 @@
     },
   };
 
-  let bad = 0, ok = 0;
+  let bad = 0, ok = 0, code = 0;
   for (const g of Object.values(idx.nodes)) {
     if (g.kind !== 'game' || g.types.includes('exercises') || (only && g.id !== only)) continue;
     const data = await (await fetch(root + g.path)).json();
@@ -67,6 +72,14 @@
       out.append(box);
       let result = null;
       try {
+        if (q.type === 'code') {
+          // Running Java needs the CheerpJ runtime from its CDN: too slow here. quizplay's
+          // `npm run check-java` runs every solution with a real JDK. Here: it draws, with an editor.
+          GAME_TYPES.code.render(box, q, { settings: {}, onKey() {}, done() {} });
+          if (!box.querySelector('textarea.code-editor')) throw new Error('no editor');
+          box.remove(); code++;
+          continue;
+        }
         GAME_TYPES[q.type].render(box, q, { settings: { shuffleOptions: true }, onKey() {}, done: (r) => (result = r) });
         SOLVE[q.type](box, q);
         if (!GAME_TYPES[q.type].answer(q)) throw new Error('no answer text');
@@ -78,7 +91,7 @@
       }
     }
   }
-  document.title = bad ? `Game check: ${bad} broken` : `Game check: ${ok} ok`;
+  document.title = bad ? `Game check: ${bad} broken` : `Game check: ${ok} ok${code ? ` (+${code} code tasks drawn, not run)` : ''}`;
 </script>
 </body>
 </html>

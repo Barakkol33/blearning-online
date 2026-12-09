@@ -53,7 +53,9 @@ export function playRound(root, items, opts) {
   const scoreEl = el('span', { class: 'stat g-full' });
   const bar = el('div', { class: 'pbar' }, el('i'));
   const timeBar = el('div', { class: 'pbar time', hidden: !opts.timeLimit }, el('i'));
-  const body = el('div', { class: 'play-body' });
+  // Content in another language (the DevOps games are in English) reads left to right.
+  const lang = opts.settings?.lang;
+  const body = el('div', { class: 'play-body', ...(lang && lang !== 'he' && { lang, dir: 'ltr' }) });
   const feedback = el('div', { class: 'feedback', 'aria-live': 'polite' });
   const hud = () => {
     hearts.textContent = opts.lives ? '❤️'.repeat(lives) + '🤍'.repeat(opts.lives - lives) : '';
@@ -107,7 +109,7 @@ export function playRound(root, items, opts) {
       const ans = !right && type.answer(q);
       feedback.append(el('div', { class: 'feedback-box ' + (right ? 'ok' : 'bad') },
         el('b', {}, right ? '✔ נכון!' : given === '⏱' ? '⏱ נגמר הזמן' : '✘ לא בדיוק'),
-        ans ? el('p', {}, el('span', { class: 'muted' }, 'התשובה: '), rich(ans)) : null,
+        ans ? el('div', { class: 'answer' }, el('span', { class: 'muted' }, 'התשובה: '), type.answerView ? type.answerView(q) : rich(ans)) : null,
         q.explanation ? rich(q.explanation, 'p') : null,
         el('div', { class: 'actions' }, next)));
       next.focus({ preventScroll: opts.inline });

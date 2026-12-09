@@ -10,7 +10,7 @@ import { award, celebrate } from './game.js';
 import { stuckButton } from './help.js';
 import { feedView } from './feed.js';
 import { exercisesPage } from './exercises.js';
-import { el, questionsOf, GAME_TYPES } from './play/games.js';
+import { el, questionsOf, GAME_TYPES, highlight } from './play/games.js';
 import { playRound, resultView, sound } from './play/round.js';
 
 // ---------- the index ----------
@@ -50,6 +50,13 @@ function crumbs(n, tail) {
   return `<nav class="crumbs">${parts.join(' › ')} ›</nav>`;
 }
 
+// Code blocks get the games' highlighter (as HTML, since marked returns a string).
+const highlightHTML = (text, lang) => {
+  if (!lang || /^(text|txt|plain|output|console)$/.test(lang)) return esc(text);
+  const box = document.createElement('code');
+  box.append(...highlight(text, lang || 'text'));
+  return box.innerHTML;
+};
 // ---------- Markdown: scenes, embedded games, [[wiki links]], $math$ ----------
 // Heading ids as blearning's pages had them (GitHub style), so #anchors keep working.
 const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
@@ -84,7 +91,7 @@ const md = new Marked(mathExt, {
       if (lang === 'scene') return `<div class="scene-slot" data-src="${encodeURIComponent(text)}"></div>`;
       const g = lang.match(/^game\s+([\w-]+)/);
       if (g) return `<div class="game-slot" data-id="${g[1]}"></div>`;
-      return `<pre class="code" dir="ltr"><code${lang ? ` data-lang="${esc(lang)}"` : ''}>${esc(text)}</code></pre>`;
+      return `<pre class="code" dir="ltr"><code${lang ? ` data-lang="${esc(lang)}"` : ''}>${highlightHTML(text, lang)}</code></pre>`;
     },
     heading(text, level) {
       const t = typeof text === 'object' ? this.parser.parseInline(text.tokens) : text;
@@ -105,6 +112,14 @@ const render = (src) => md.parse(wiki(stripFrontmatter(src)));
 
 // Turns the slots in rendered Markdown into scenes and inline games.
 // onGameDone(id, result) is called when an embedded game round ends.
+// Things a page still waits for (KaTeX, animations, embedded games). The router shows
+// the page only when they are done, so it appears at once instead of in pieces.
+const pending = [];
+const wait = (p) => (pending.push(p), p);
+export async function settled(maxMs = 2500) {
+  const all = pending.splice(0);
+  await Promise.race([Promise.allSettled(all), new Promise((r) => setTimeout(r, maxMs))]);
+}
 // KaTeX and blearning's <bl-*> animations load only on pages that use them.
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 let katexReady = null;
@@ -112,15 +127,15 @@ function drawMath(root) {
   const els = root.querySelectorAll('.math[data-tex]');
   if (!els.length) return;
   katexReady ??= (() => {
-    document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: KATEX + 'katex.min.css' }));
-    return import(KATEX + 'katex.mjs').then((m) => m.default);
+    const css = new Promise((res) => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: KATEX + 'katex.min.css', onload: res, onerror: res })));
+    return Promise.all([import(KATEX + 'katex.mjs'), css]).then(([m]) => m.default);
   })();
-  katexReady.then((katex) => {
+  wait(katexReady.then((katex) => {
     for (const e of els) {
       try { katex.render(decodeURIComponent(e.dataset.tex), e, { displayMode: !!e.dataset.display, throwOnError: false }); }
       catch { e.textContent = decodeURIComponent(e.dataset.tex); }
     }
-  });
+  }));
 }
 // #anchor links scroll inside the page; the address bar belongs to the router.
 function anchors(root) {
@@ -135,7 +150,7 @@ function anchors(root) {
 function hydrate(root, n, onGameDone) {
   drawMath(root);
   anchors(root);
-  if (root.querySelector('*') && /<bl-/.test(root.innerHTML)) import('./bl/index.js');
+  if (root.querySelector('*') && /<bl-/.test(root.innerHTML)) wait(import('./bl/index.js'));
   const stuckCtx = (where, text) => ({ course: n.parent, lesson: n.id, lessonTitle: n.title, where, text });
   for (const slot of root.querySelectorAll('.scene-slot')) {
     try {
@@ -146,7 +161,7 @@ function hydrate(root, n, onGameDone) {
     }
   }
   const slots = [...root.querySelectorAll('.game-slot')];
-  for (const slot of slots) inlineGame(slot, node(slot.dataset.id), (r) => onGameDone?.(slot.dataset.id, r));
+  for (const slot of slots) wait(inlineGame(slot, node(slot.dataset.id), (r) => onGameDone?.(slot.dataset.id, r)));
   return slots.map((s) => s.dataset.id);
 }
 
@@ -187,6 +202,7 @@ function saveGame(g, r) {
 
 // ---------- container ----------
 export async function containerPage(app, n) {
+  const intro = n.intro ? getText(n.intro) : null; // fetched alongside, drawn with the page
   const subs = kids(n).filter((k) => k.kind === 'container');
   const lessons = kids(n).filter((k) => k.kind === 'lesson');
   const summaries = kids(n).filter((k) => k.kind === 'summary' && !k.play);
@@ -226,7 +242,7 @@ export async function containerPage(app, n) {
     ${n.author ? `<p class="muted small">נכתב על ידי ${esc(n.author)} · רישיון ${esc(n.license || '?')}</p>` : ''}`;
   if (n.intro) {
     const box = app.querySelector('.intro');
-    box.innerHTML = render(await getText(n.intro));
+    box.innerHTML = render(await intro);
     hydrate(box, n);
   }
 }

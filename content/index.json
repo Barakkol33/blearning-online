@@ -4425,7 +4425,14 @@
     "intro",
     "linux",
     "networking",
-    "linux-internals"
+    "linux-internals",
+    "devops-linux-terms",
+    "devops-linux-commands",
+    "devops-linux-match",
+    "devops-net-terms",
+    "devops-net-tf",
+    "devops-net-order",
+    "devops-net-categorize"
    ],
    "intro": "content/tree/05-tech/01-software-development/02-devops/01-get-started/_intro.md",
    "links": [
@@ -4556,6 +4563,83 @@
     "topics"
    ]
   },
+  "devops-linux-terms": {
+   "id": "devops-linux-terms",
+   "kind": "game",
+   "parent": "get-started",
+   "path": "content/tree/05-tech/01-software-development/02-devops/01-get-started/70-devops-linux-terms.game.json",
+   "title": "Linux terms",
+   "types": [
+    "mcq"
+   ],
+   "count": 9
+  },
+  "devops-linux-commands": {
+   "id": "devops-linux-commands",
+   "kind": "game",
+   "parent": "get-started",
+   "path": "content/tree/05-tech/01-software-development/02-devops/01-get-started/71-devops-linux-commands.game.json",
+   "title": "Which command?",
+   "types": [
+    "typein"
+   ],
+   "count": 8
+  },
+  "devops-linux-match": {
+   "id": "devops-linux-match",
+   "kind": "game",
+   "parent": "get-started",
+   "path": "content/tree/05-tech/01-software-development/02-devops/01-get-started/72-devops-linux-match.game.json",
+   "title": "Commands and what they do",
+   "types": [
+    "match"
+   ],
+   "count": 2
+  },
+  "devops-net-terms": {
+   "id": "devops-net-terms",
+   "kind": "game",
+   "parent": "get-started",
+   "path": "content/tree/05-tech/01-software-development/02-devops/01-get-started/73-devops-net-terms.game.json",
+   "title": "Networking terms",
+   "types": [
+    "mcq"
+   ],
+   "count": 9
+  },
+  "devops-net-tf": {
+   "id": "devops-net-tf",
+   "kind": "game",
+   "parent": "get-started",
+   "path": "content/tree/05-tech/01-software-development/02-devops/01-get-started/74-devops-net-tf.game.json",
+   "title": "True or false",
+   "types": [
+    "truefalse"
+   ],
+   "count": 7
+  },
+  "devops-net-order": {
+   "id": "devops-net-order",
+   "kind": "game",
+   "parent": "get-started",
+   "path": "content/tree/05-tech/01-software-development/02-devops/01-get-started/75-devops-net-order.game.json",
+   "title": "Debug a request, step by step",
+   "types": [
+    "order"
+   ],
+   "count": 2
+  },
+  "devops-net-categorize": {
+   "id": "devops-net-categorize",
+   "kind": "game",
+   "parent": "get-started",
+   "path": "content/tree/05-tech/01-software-development/02-devops/01-get-started/76-devops-net-categorize.game.json",
+   "title": "Which step failed?",
+   "types": [
+    "categorize"
+   ],
+   "count": 2
+  },
   "containers": {
    "id": "containers",
    "title": "Containers",
@@ -4568,7 +4652,17 @@
    "children": [
     "docker",
     "kubernetes",
-    "kubernetes-production"
+    "kubernetes-production",
+    "devops-docker-lesson",
+    "devops-docker-quiz",
+    "devops-docker-tf",
+    "devops-docker-cards",
+    "devops-docker-cloze",
+    "devops-k8s-lesson",
+    "devops-k8s-quiz",
+    "devops-k8s-match",
+    "devops-k8s-order",
+    "devops-k8s-multi"
    ],
    "intro": "content/tree/05-tech/01-software-development/02-devops/02-containers/_intro.md",
    "links": [],
@@ -4663,6 +4757,116 @@
     "roadmap",
     "topics"
    ]
+  },
+  "devops-docker-lesson": {
+   "id": "devops-docker-lesson",
+   "title": "Docker in 5 minutes",
+   "lang": "en",
+   "source": "quizplay/devops/subjects/docker/lesson.json",
+   "kind": "lesson",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/70-devops-docker-lesson.lesson.md",
+   "embeds": [],
+   "links": []
+  },
+  "devops-docker-quiz": {
+   "id": "devops-docker-quiz",
+   "kind": "game",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/71-devops-docker-quiz.game.json",
+   "title": "Docker quiz",
+   "types": [
+    "mcq"
+   ],
+   "count": 9
+  },
+  "devops-docker-tf": {
+   "id": "devops-docker-tf",
+   "kind": "game",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/72-devops-docker-tf.game.json",
+   "title": "Container myths",
+   "types": [
+    "truefalse"
+   ],
+   "count": 7
+  },
+  "devops-docker-cards": {
+   "id": "devops-docker-cards",
+   "kind": "game",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/73-devops-docker-cards.game.json",
+   "title": "Docker commands",
+   "types": [
+    "flashcards"
+   ],
+   "count": 8
+  },
+  "devops-docker-cloze": {
+   "id": "devops-docker-cloze",
+   "kind": "game",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/74-devops-docker-cloze.game.json",
+   "title": "Fill the blanks",
+   "types": [
+    "cloze"
+   ],
+   "count": 6
+  },
+  "devops-k8s-lesson": {
+   "id": "devops-k8s-lesson",
+   "title": "How Kubernetes works",
+   "lang": "en",
+   "source": "quizplay/devops/subjects/kubernetes/lesson.json",
+   "kind": "lesson",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/75-devops-k8s-lesson.lesson.md",
+   "embeds": [],
+   "links": []
+  },
+  "devops-k8s-quiz": {
+   "id": "devops-k8s-quiz",
+   "kind": "game",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/76-devops-k8s-quiz.game.json",
+   "title": "Architecture quiz",
+   "types": [
+    "mcq"
+   ],
+   "count": 9
+  },
+  "devops-k8s-match": {
+   "id": "devops-k8s-match",
+   "kind": "game",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/77-devops-k8s-match.game.json",
+   "title": "Components",
+   "types": [
+    "match"
+   ],
+   "count": 2
+  },
+  "devops-k8s-order": {
+   "id": "devops-k8s-order",
+   "kind": "game",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/78-devops-k8s-order.game.json",
+   "title": "From kubectl to a running container",
+   "types": [
+    "order"
+   ],
+   "count": 2
+  },
+  "devops-k8s-multi": {
+   "id": "devops-k8s-multi",
+   "kind": "game",
+   "parent": "containers",
+   "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/79-devops-k8s-multi.game.json",
+   "title": "Select all that apply",
+   "types": [
+    "multi"
+   ],
+   "count": 4
   },
   "devops-cloud": {
    "id": "devops-cloud",
@@ -5019,7 +5223,11 @@
     "ci-cd",
     "artifacts",
     "deployment-strategies",
-    "gitops"
+    "gitops",
+    "devops-delivery-quiz",
+    "devops-delivery-match",
+    "devops-delivery-speed",
+    "devops-delivery-cloze"
    ],
    "intro": "content/tree/05-tech/01-software-development/02-devops/06-delivery/_intro.md",
    "links": [],
@@ -5162,6 +5370,50 @@
     "roadmap",
     "topics"
    ]
+  },
+  "devops-delivery-quiz": {
+   "id": "devops-delivery-quiz",
+   "kind": "game",
+   "parent": "delivery",
+   "path": "content/tree/05-tech/01-software-development/02-devops/06-delivery/70-devops-delivery-quiz.game.json",
+   "title": "Delivery quiz",
+   "types": [
+    "mcq"
+   ],
+   "count": 9
+  },
+  "devops-delivery-match": {
+   "id": "devops-delivery-match",
+   "kind": "game",
+   "parent": "delivery",
+   "path": "content/tree/05-tech/01-software-development/02-devops/06-delivery/71-devops-delivery-match.game.json",
+   "title": "Deployment strategies",
+   "types": [
+    "match"
+   ],
+   "count": 3
+  },
+  "devops-delivery-speed": {
+   "id": "devops-delivery-speed",
+   "kind": "game",
+   "parent": "delivery",
+   "path": "content/tree/05-tech/01-software-development/02-devops/06-delivery/72-devops-delivery-speed.game.json",
+   "title": "Speed round",
+   "types": [
+    "truefalse"
+   ],
+   "count": 7
+  },
+  "devops-delivery-cloze": {
+   "id": "devops-delivery-cloze",
+   "kind": "game",
+   "parent": "delivery",
+   "path": "content/tree/05-tech/01-software-development/02-devops/06-delivery/73-devops-delivery-cloze.game.json",
+   "title": "Fill the blanks",
+   "types": [
+    "cloze"
+   ],
+   "count": 6
   },
   "databases": {
    "id": "databases",
@@ -6460,7 +6712,8 @@
    "parent": "java",
    "path": "content/tree/05-tech/01-software-development/03-java/01-basics/",
    "children": [
-    "test-material"
+    "test-material",
+    "java-games"
    ],
    "intro": "content/tree/05-tech/01-software-development/03-java/01-basics/_intro.md",
    "links": [
@@ -6482,6 +6735,310 @@
    "backlinks": [
     "java-basics"
    ]
+  },
+  "java-games": {
+   "id": "java-games",
+   "title": "Java בסיסי: חשבון, אקראיות והדפסות",
+   "emoji": "☕",
+   "description": "הדפסות, פעולות חשבון, Math, מספרים אקראיים ותוכניות קטנות. כולל כתיבת קוד והרצה אמיתית בדפדפן.",
+   "source": "quizplay/java-basics",
+   "kind": "container",
+   "parent": "java-basics",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/",
+   "children": [
+    "java-printing",
+    "java-arithmetic",
+    "java-random",
+    "java-programs",
+    "java-coding"
+   ],
+   "intro": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/_intro.md",
+   "links": []
+  },
+  "java-printing": {
+   "id": "java-printing",
+   "title": "הדפסות",
+   "emoji": "🖨️",
+   "description": "println, print, שרשור מחרוזות ו-printf",
+   "source": "quizplay/java-basics/printing",
+   "kind": "container",
+   "parent": "java-games",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/01-printing/",
+   "children": [
+    "java-print-lesson",
+    "java-print-output",
+    "java-print-quiz",
+    "java-print-cloze"
+   ]
+  },
+  "java-print-lesson": {
+   "id": "java-print-lesson",
+   "title": "שיעור: הדפסות",
+   "source": "quizplay/java-basics/subjects/printing/lesson.json",
+   "kind": "lesson",
+   "parent": "java-printing",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/01-printing/01-java-print-lesson.lesson.md",
+   "embeds": [],
+   "links": []
+  },
+  "java-print-output": {
+   "id": "java-print-output",
+   "kind": "game",
+   "parent": "java-printing",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/01-printing/02-java-print-output.game.json",
+   "title": "מה יודפס? הדפסות",
+   "types": [
+    "output"
+   ],
+   "count": 14
+  },
+  "java-print-quiz": {
+   "id": "java-print-quiz",
+   "kind": "game",
+   "parent": "java-printing",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/01-printing/03-java-print-quiz.game.json",
+   "title": "הדפסות: שאלות",
+   "types": [
+    "mcq"
+   ],
+   "count": 7
+  },
+  "java-print-cloze": {
+   "id": "java-print-cloze",
+   "kind": "game",
+   "parent": "java-printing",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/01-printing/04-java-print-cloze.game.json",
+   "title": "השלימו את הקוד",
+   "types": [
+    "cloze"
+   ],
+   "count": 4
+  },
+  "java-arithmetic": {
+   "id": "java-arithmetic",
+   "title": "פעולות חשבון",
+   "emoji": "➗",
+   "description": "int ו-double, חילוק ושארית, סדר פעולות, המרות ו-Math",
+   "source": "quizplay/java-basics/arithmetic",
+   "kind": "container",
+   "parent": "java-games",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/02-arithmetic/",
+   "children": [
+    "java-math-lesson",
+    "java-math-output",
+    "java-math-tf",
+    "java-math-types",
+    "java-math-match"
+   ]
+  },
+  "java-math-lesson": {
+   "id": "java-math-lesson",
+   "title": "שיעור: פעולות חשבון",
+   "source": "quizplay/java-basics/subjects/arithmetic/lesson.json",
+   "kind": "lesson",
+   "parent": "java-arithmetic",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/02-arithmetic/01-java-math-lesson.lesson.md",
+   "embeds": [],
+   "links": []
+  },
+  "java-math-output": {
+   "id": "java-math-output",
+   "kind": "game",
+   "parent": "java-arithmetic",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/02-arithmetic/02-java-math-output.game.json",
+   "title": "מה יודפס? חשבון",
+   "types": [
+    "output"
+   ],
+   "count": 18
+  },
+  "java-math-tf": {
+   "id": "java-math-tf",
+   "kind": "game",
+   "parent": "java-arithmetic",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/02-arithmetic/03-java-math-tf.game.json",
+   "title": "נכון או לא נכון",
+   "types": [
+    "truefalse"
+   ],
+   "count": 8
+  },
+  "java-math-types": {
+   "id": "java-math-types",
+   "kind": "game",
+   "parent": "java-arithmetic",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/02-arithmetic/04-java-math-types.game.json",
+   "title": "מה הטיפוס של התוצאה?",
+   "types": [
+    "categorize"
+   ],
+   "count": 1
+  },
+  "java-math-match": {
+   "id": "java-math-match",
+   "kind": "game",
+   "parent": "java-arithmetic",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/02-arithmetic/05-java-math-match.game.json",
+   "title": "Math: מה התוצאה?",
+   "types": [
+    "match"
+   ],
+   "count": 2
+  },
+  "java-random": {
+   "id": "java-random",
+   "title": "מספרים אקראיים",
+   "emoji": "🎲",
+   "description": "Math.random, המחלקה Random, טווחים ומלכודות",
+   "source": "quizplay/java-basics/random",
+   "kind": "container",
+   "parent": "java-games",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/03-random/",
+   "children": [
+    "java-rnd-lesson",
+    "java-rnd-ranges",
+    "java-rnd-multi",
+    "java-rnd-match",
+    "java-rnd-cloze",
+    "java-rnd-output"
+   ]
+  },
+  "java-rnd-lesson": {
+   "id": "java-rnd-lesson",
+   "title": "שיעור: מספרים אקראיים",
+   "source": "quizplay/java-basics/subjects/random/lesson.json",
+   "kind": "lesson",
+   "parent": "java-random",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/03-random/01-java-rnd-lesson.lesson.md",
+   "embeds": [],
+   "links": []
+  },
+  "java-rnd-ranges": {
+   "id": "java-rnd-ranges",
+   "kind": "game",
+   "parent": "java-random",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/03-random/02-java-rnd-ranges.game.json",
+   "title": "טווחים: מה יכול לצאת?",
+   "types": [
+    "mcq"
+   ],
+   "count": 11
+  },
+  "java-rnd-multi": {
+   "id": "java-rnd-multi",
+   "kind": "game",
+   "parent": "java-random",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/03-random/03-java-rnd-multi.game.json",
+   "title": "אילו ערכים אפשריים?",
+   "types": [
+    "multi"
+   ],
+   "count": 4
+  },
+  "java-rnd-match": {
+   "id": "java-rnd-match",
+   "kind": "game",
+   "parent": "java-random",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/03-random/04-java-rnd-match.game.json",
+   "title": "ביטוי וטווח",
+   "types": [
+    "match"
+   ],
+   "count": 1
+  },
+  "java-rnd-cloze": {
+   "id": "java-rnd-cloze",
+   "kind": "game",
+   "parent": "java-random",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/03-random/05-java-rnd-cloze.game.json",
+   "title": "השלימו את הקוד",
+   "types": [
+    "cloze"
+   ],
+   "count": 3
+  },
+  "java-rnd-output": {
+   "id": "java-rnd-output",
+   "kind": "game",
+   "parent": "java-random",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/03-random/06-java-rnd-output.game.json",
+   "title": "מה יודפס?",
+   "types": [
+    "output"
+   ],
+   "count": 4
+  },
+  "java-programs": {
+   "id": "java-programs",
+   "title": "תוכניות קטנות",
+   "emoji": "🧩",
+   "description": "לולאות ותנאים עם חשבון: מעקב אחרי קוד וסידור שורות",
+   "source": "quizplay/java-basics/programs",
+   "kind": "container",
+   "parent": "java-games",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/04-programs/",
+   "children": [
+    "java-prog-output",
+    "java-prog-order"
+   ]
+  },
+  "java-prog-output": {
+   "id": "java-prog-output",
+   "kind": "game",
+   "parent": "java-programs",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/04-programs/01-java-prog-output.game.json",
+   "title": "מעקב אחרי תוכנית",
+   "types": [
+    "output"
+   ],
+   "count": 10
+  },
+  "java-prog-order": {
+   "id": "java-prog-order",
+   "kind": "game",
+   "parent": "java-programs",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/04-programs/02-java-prog-order.game.json",
+   "title": "סדרו את שורות התוכנית",
+   "types": [
+    "order"
+   ],
+   "count": 3
+  },
+  "java-coding": {
+   "id": "java-coding",
+   "title": "כתיבת קוד והרצה",
+   "emoji": "💻",
+   "description": "כותבים Java ומריצים בדפדפן. ההרצה הראשונה טוענת את Java (כ-20MB).",
+   "source": "quizplay/java-basics/coding",
+   "kind": "container",
+   "parent": "java-games",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/05-coding/",
+   "children": [
+    "java-code-exercises",
+    "java-code-sandbox"
+   ]
+  },
+  "java-code-exercises": {
+   "id": "java-code-exercises",
+   "kind": "game",
+   "parent": "java-coding",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/05-coding/01-java-code-exercises.game.json",
+   "title": "תרגילי קוד",
+   "types": [
+    "code"
+   ],
+   "count": 15
+  },
+  "java-code-sandbox": {
+   "id": "java-code-sandbox",
+   "kind": "game",
+   "parent": "java-coding",
+   "path": "content/tree/05-tech/01-software-development/03-java/01-basics/50-java-games/05-coding/02-java-code-sandbox.game.json",
+   "title": "ארגז חול",
+   "types": [
+    "code"
+   ],
+   "count": 1
   },
   "claude-guide": {
    "id": "claude-guide",

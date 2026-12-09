@@ -30,7 +30,7 @@ const checkOnly = process.argv.includes('--check');
 // Routes the app already uses: no id may take them.
 const RESERVED = new Set(['me', 'math', 'content', 'dev', 'js', 'c', 'courses', 'feed', 'mix', 'mistakes']);
 const KINDS = { '.lesson.md': 'lesson', '.summary.md': 'summary', '.game.json': 'game' };
-const GAME_TYPES = new Set(['mcq', 'multi', 'truefalse', 'typein', 'cloze', 'match', 'categorize', 'order', 'flashcards', 'exercises']);
+const GAME_TYPES = new Set(['mcq', 'multi', 'truefalse', 'typein', 'cloze', 'match', 'categorize', 'order', 'flashcards', 'exercises', 'output', 'code']);
 
 const errors = [];
 const nodes = {};

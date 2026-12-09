@@ -3,6 +3,9 @@
 // ctx: { done(right, given), onKey(fn), settings }. Call ctx.done once per question.
 // Question texts go through fmt: `math` stays left-to-right, **bold** is bold.
 import { fmt, fmtOpt, shuffle } from '../util.js';
+// Code in questions and the code game types (code.js imports el/rich from here; import it only here).
+import { codeBlock, highlight, output, code } from './code.js';
+export { codeBlock, highlight };
 
 // el('button', { class: 'x', onclick }, 'text', child) — strings are text, never HTML.
 export function el(tag, attrs = {}, ...kids) {
@@ -27,7 +30,8 @@ const opt = (s) => {
   e.innerHTML = fmtOpt(s);
   return e;
 };
-const question = (text) => el('div', { class: 'pq' }, rich(text, 'p'));
+// The question text, plus an optional code block (`code`) as in quizplay.
+const question = (text, q) => el('div', { class: 'pq' }, rich(text, 'p'), typeof q?.code === 'string' ? codeBlock(q.code) : null);
 
 // Lowercase, no niqqud or punctuation, one space; "−" and "–" are minus signs.
 export const normalize = (s) =>
@@ -66,7 +70,7 @@ const mcq = {
     };
     order.forEach((o, j) => btns.push(el('button', { class: 'option', onclick: () => pick(j) }, el('span', { class: 'key' }, j + 1), opt(o.text))));
     keyPick(ctx, btns.length, pick);
-    root.append(question(q.question), el('div', { class: 'options' }, btns));
+    root.append(question(q.question, q), el('div', { class: 'options' }, btns));
   },
 };
 
@@ -86,7 +90,7 @@ const truefalse = {
     };
     keyPick(ctx, 2, (i) => pick(i === 0));
     root.answer = pick; // swipe gestures in the feed
-    root.append(question(q.statement), el('div', { class: 'options two' }, yes, no));
+    root.append(question(q.statement, q), el('div', { class: 'options two' }, yes, no));
   },
 };
 
@@ -122,7 +126,7 @@ const multi = {
       },
     }, 'בדיקה');
     keyPick(ctx, btns.length, toggle);
-    root.append(question(q.question), el('p', { class: 'muted small' }, 'בחרו את כל התשובות הנכונות'), el('div', { class: 'options' }, btns), el('div', { class: 'actions' }, check));
+    root.append(question(q.question, q), el('p', { class: 'muted small' }, 'בחרו את כל התשובות הנכונות'), el('div', { class: 'options' }, btns), el('div', { class: 'actions' }, check));
   },
 };
 
@@ -144,7 +148,7 @@ const typein = {
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); submit(); }
     });
-    root.append(question(q.question), el('div', { class: 'typein-row' }, input, btn));
+    root.append(question(q.question, q), el('div', { class: 'typein-row' }, input, btn));
     setTimeout(() => input.focus({ preventScroll: true }), 0);
   },
 };
@@ -182,7 +186,7 @@ const order = {
       },
     }, 'בדיקה');
     draw();
-    root.append(question(q.prompt || 'סדרו לפי הסדר הנכון'), list, el('div', { class: 'actions' }, check));
+    root.append(question(q.prompt || 'סדרו לפי הסדר הנכון', q), list, el('div', { class: 'actions' }, check));
   },
 };
 
@@ -227,7 +231,7 @@ const match = {
         (side ? R : L).set(i, b);
         return b;
       }));
-    root.append(question(q.prompt || 'התאימו כל אחד מימין לבן הזוג שלו משמאל'), el('div', { class: 'match' }, col(0), col(1)));
+    root.append(question(q.prompt || 'התאימו כל אחד מימין לבן הזוג שלו משמאל', q), el('div', { class: 'match' }, col(0), col(1)));
   },
 };
 
@@ -263,7 +267,7 @@ const categorize = {
     };
     keyPick(ctx, btns.length, pick);
     root.append(
-      question(q.prompt || 'לאיזו קבוצה זה שייך?'),
+      question(q.prompt || 'לאיזו קבוצה זה שייך?', q),
       el('div', { class: 'cat-stage' }, counter, current),
       el('div', { class: 'cat-groups' }, q.groups.map((_, gi) => el('div', { class: 'cat-bucket' }, btns[gi], buckets[gi]))),
     );
@@ -293,7 +297,7 @@ const cloze = {
       for (const [id, b] of tiles) b.hidden = filled.includes(id);
       check.disabled = filled.includes(null);
     };
-    const sentence = el('p', { class: 'cloze-text' });
+    const sentence = el('p', { class: q.code === true ? 'cloze-text mono' : 'cloze-text', dir: q.code === true ? 'ltr' : null });
     parts(q.text).forEach((p, i) => {
       if (i % 2 === 0) sentence.append(rich(p));
       else {
@@ -322,7 +326,7 @@ const cloze = {
         ctx.done(ok, parts(q.text).map((p, i) => (i % 2 ? wordOf(filled[(i - 1) / 2]) : p)).join(''));
       },
     }, 'בדיקה');
-    root.append(q.prompt ? question(q.prompt) : '', el('p', { class: 'muted small' }, 'לחצו על מילה כדי לשים אותה במקום הריק'), sentence, bank, el('div', { class: 'actions' }, check));
+    root.append(q.prompt || typeof q.code === 'string' ? question(q.prompt || '', q) : '', el('p', { class: 'muted small' }, 'לחצו על מילה כדי לשים אותה במקום הריק'), sentence, bank, el('div', { class: 'actions' }, check));
     draw();
   },
 };
@@ -357,7 +361,7 @@ const flashcards = {
   },
 };
 
-export const GAME_TYPES = Object.fromEntries([mcq, truefalse, multi, typein, order, match, categorize, cloze, flashcards].map((g) => [g.type, g]));
+export const GAME_TYPES = Object.fromEntries([mcq, truefalse, multi, typein, order, match, categorize, cloze, flashcards, output, code].map((g) => [g.type, g]));
 
 // Every question of a game, with its type filled in (a game may mix types).
 export const questionsOf = (game) => (game.questions || []).map((q) => ({ ...q, type: q.type || game.type }));

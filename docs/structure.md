@@ -101,7 +101,16 @@ Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `c
 - What the pages need: `$…$` math (KaTeX, loaded only on pages that use it), the `<bl-*>` animations (copied to `js/bl/`, loaded only where used), code blocks, `#anchor` links inside a page, and `lang: en` pages laid out left to right.
 - Not imported: `openu-cs` (generated from the openu repo), and drafts.
 
+## quizplay's projects
+
+`node tools/import-quizplay.mjs` (after `import-wiki.mjs`), settings in `tools/quizplay-import.json`. Re-runnable the same way (`source: quizplay/...`).
+
+- A `lesson` game becomes a lesson; every other game becomes a game, with `settings` moved to the top level. Ids get the project's prefix (`devops-docker-quiz`, `java-print-output`).
+- **DevOps** goes straight into the matching chapters of the DevOps guide (Linux and networking in Get Started, Docker and Kubernetes in Containers, Delivery), so a chapter holds the guide's pages and its games side by side.
+- **Java basics** becomes a container inside the Java guide's basics, one sub-container per subject.
+- New game types for them (`js/play/code.js`): `output` ("what does it print?") and `code` (write Java and run it in the browser: CheerpJ from its CDN, the ECJ compiler in `vendor/java/`). Any question can show code with `code`.
+- Not imported: `sample-he` (a demo of the game types).
+
 ## Next steps
 
-1. Move quizplay projects in as containers of games, and port the `code` / `output` game types.
-2. Move the site into the blearning repo and serve it at the blearning URL; then blearning's `content/` stops being the source, and the `source` marks are dropped.
+1. Move the site into the blearning repo and serve it at the blearning URL; then blearning's `content/` stops being the source, and the `source` marks are dropped.

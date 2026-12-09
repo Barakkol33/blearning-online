@@ -19,7 +19,7 @@
 // is already there, the import adds its pages into it (and the old URL as an alias)
 // without touching the container's own files.
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, rmSync, cpSync } from 'node:fs';
-import { join, dirname, basename, posix } from 'node:path';
+import { join, dirname, basename, posix, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -94,15 +94,20 @@ const root = readNode(SRC, '');
 // ---------- what is already in the tree (hand-made) ----------
 const handIds = new Set();
 const generated = []; // paths written by an earlier run
-function scan(dir) {
+const wasImported = new Set(); // folders it wrote: decided before cleaning removes the marks
+// Only what this import wrote is removed: other files (games from quizplay, say)
+// may sit inside an imported folder and must survive the next run.
+function scan(dir, imported = false) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, e.name);
     if (e.isDirectory()) {
-      if (e.name === '_files' || e.name === 'plan') continue;
+      if (e.name === 'plan') continue;
+      if (e.name === '_files') { if (imported) generated.push(full); continue; }
       const meta = existsSync(join(full, '_container.json')) ? JSON.parse(readFileSync(join(full, '_container.json'), 'utf8')) : {};
-      if (meta.source?.startsWith('blearning/')) { generated.push(full); continue; }
-      handIds.add(meta.id || slugOf(e.name));
-      scan(full);
+      const mine = String(meta.source || '').startsWith('blearning/');
+      if (mine) { generated.push(join(full, '_container.json'), full + sep); wasImported.add(full); } // the folder itself, if left empty
+      else handIds.add(meta.id || slugOf(e.name));
+      scan(full, mine);
     } else if (/\.(summary|lesson)\.md$/.test(e.name)) {
       const { fm } = frontmatter(readFileSync(full, 'utf8'));
       if (String(fm.source || '').startsWith('blearning/')) generated.push(full);
@@ -144,12 +149,17 @@ function handId(dir) {
   return (existsSync(f) && JSON.parse(readFileSync(f, 'utf8')).id) || slugOf(basename(dir));
 }
 function isGeneratedDir(dir) {
+  if (wasImported.has(dir)) return true;
   const f = join(dir, '_container.json');
   return existsSync(f) && String(JSON.parse(readFileSync(f, 'utf8')).source || '').startsWith('blearning/');
 }
 
 // ---------- clean the previous run ----------
-for (const p of generated) rmSync(p, { recursive: true, force: true });
+// Files first, then folders (deepest first) that are left empty.
+for (const p of generated.filter((p) => !p.endsWith(sep))) rmSync(p, { recursive: true, force: true });
+for (const d of generated.filter((p) => p.endsWith(sep)).reverse()) {
+  try { if (!readdirSync(d).length) rmSync(d, { recursive: true }); } catch { /* gone */ }
+}
 
 // ---------- write ----------
 const destOf = new Map(); // blearning folder rel → tree folder (absolute)

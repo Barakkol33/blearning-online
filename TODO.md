@@ -11,7 +11,7 @@ Merge blearning-online, blearning (wiki) and quizplay into one site, blearning. 
 - [x] Grade 7 moved (middle/grade-7), with a summary and a game per course
 - [x] High school moved (high/grade-10 for 4–5 units, high/math-3 for 3 units), with a summary and a game per course; `content/courses/` is gone and `catalog.json` is empty
 - [x] Home: the "more courses" section shows only while `catalog.json` lists a course
-- [ ] Bring in quizplay's projects (java-basics, devops) as containers of games; port the `code` / `output` game types
+- [x] Bring in quizplay's projects (java-basics, devops) as containers of games; port the `code` / `output` game types (`tools/import-quizplay.mjs`)
 - [x] Bring in blearning's wiki pages as summaries, with an alias for every link already shared (`tools/import-wiki.mjs`, re-runnable; 121 pages, KaTeX, `<bl-*>` animations, `404.html` for old paths)
 - [ ] Bring in `openu-cs` (generated from the openu repo) once the openu generator can write here
 - [ ] Code highlighting for the DevOps guide's code blocks
