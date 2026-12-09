@@ -107,7 +107,9 @@ function containerPage(n) {
   const parts = [];
   if (n.intro) parts.push(convert(read(n.intro)));
   if (n.outcomes?.length) parts.push(`## מה לומדים כאן\n\n${n.outcomes.map((o) => `- ${o}`).join('\n')}`);
-  if (pages.length) parts.push(cards(pages));
+  const isHome = n === (N[index.root] || N.home);
+  if (!isHome && list.some((k) => k.kind === 'container')) parts.push(`## 🗂️ מה יש כאן\n\n${overview(pages)}`);
+  else if (pages.length) parts.push(cards(pages));
   if (app.length) {
     const lessons = app.filter((k) => k.kind === 'lesson');
     const games = app.filter((k) => k.kind !== 'lesson');
@@ -116,6 +118,25 @@ function containerPage(n) {
     if (games.length) parts.push(cards(games));
   }
   return parts.join('\n\n');
+}
+
+// A page of topics (a container holding containers): what's inside as a list, one level deep,
+// like the app's overview() in js/tree.js. Lessons and games are counted, not listed.
+const OV_MAX = 12;
+function overview(list) {
+  const row = (c) => {
+    if (c.kind !== 'container') return `<li class="ov-item ov-page"><a class="ov-head" href="${href(c.id)}"><span class="ov-ic">${isPlay(c) ? '🎯' : '📖'}</span><b>${esc(plain(c.title))}</b></a>${c.description ? `<p class="ov-desc">${esc(c.description)}</p>` : ''}</li>`;
+    const inner = kids(c).filter(hasPage);
+    const shown = inner.slice(0, OV_MAX);
+    const count = countLine(counts(c));
+    const sub = shown.map((k) => `<li><a href="${href(k.id)}">${k.kind === 'container' ? k.emoji || '📁' : isPlay(k) ? '🎯' : '📖'} ${esc(plain(k.title))}</a></li>`).join('')
+      + (inner.length > OV_MAX ? `<li><a class="ov-more" href="${href(c.id)}">ועוד ${inner.length - OV_MAX}…</a></li>` : '');
+    return `<li class="ov-item"${c.color ? ` style="--c:${esc(c.color)}"` : ''}><a class="ov-head" href="${href(c.id)}"><span class="ov-ic">${c.emoji || '📁'}</span><b>${esc(plain(c.title))}</b></a>`
+      + (c.description ? `<p class="ov-desc">${esc(c.description)}</p>` : '')
+      + (count ? `<p class="ov-count">${esc(count)}</p>` : '')
+      + (sub ? `<ul class="ov-sub">${sub}</ul>` : '') + '</li>';
+  };
+  return `<ul class="ov-list">\n${list.map(row).join('\n')}\n</ul>`;
 }
 
 function summaryPage(n) {

@@ -642,6 +642,23 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); bor
 .topic { border-radius: 12px; }
 .chip.on { background: var(--accent); color: #fff; }
 
+/* a page of topics: "מה יש כאן" list instead of cards (overview() in js/tree.js) */
+.overview { margin-top: 22px; padding-bottom: 8px; }
+.ov-list { list-style: none; margin: 0; padding: 0; }
+.ov-item { padding: 16px 0; border-top: 1px solid var(--line); }
+.ov-item:first-child { border-top: 0; padding-top: 6px; }
+.ov-head { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 1.12em; }
+.ov-head:hover b { color: var(--accent); }
+.ov-ic { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; font-size: 18px;
+  background: color-mix(in srgb, var(--c) 14%, var(--panel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent); }
+.ov-desc { margin: 4px 0 0; margin-inline-start: 44px; color: var(--muted); font-size: .93em; }
+.ov-count { margin: 2px 0 0; margin-inline-start: 44px; color: var(--muted); font-size: .8em; }
+.ov-sub { margin: 8px 0 0; margin-inline-start: 44px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.ov-sub a { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: .88em; color: var(--ink); text-decoration: none;
+  background: color-mix(in srgb, var(--ink) 4%, var(--panel)); border: 1px solid var(--line); transition: border-color .12s, color .12s; }
+.ov-sub a:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
+.ov-sub .ov-more { color: var(--muted); }
+
 /* reading pages */
 .lesson { font-size: 1.02em; }
 .lesson h1 { font-weight: 800; font-size: clamp(1.7em, 4vw, 2.3em); }

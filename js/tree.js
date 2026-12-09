@@ -233,7 +233,7 @@ export async function containerPage(app, n) {
     </section>
     ${n.intro ? `<article class="lesson summary intro"${langAttr(n)}></article>` : ''}
     ${n.outcomes ? `<section class="panel"><h2>מה תלמדו</h2><ul class="outcomes">${n.outcomes.map((o) => `<li>${fmt(o)}</li>`).join('')}</ul></section>` : ''}
-    ${subs.length ? `<section class="grid tree-grid">${subs.map(subCard).join('')}</section>` : ''}
+    ${subs.length ? (isRoot ? `<section class="grid tree-grid">${subs.map(subCard).join('')}</section>` : overview(subs)) : ''}
     ${lessons.length ? `<section class="panel"><h2>🧭 שיעורים <span class="muted small">· לומדים מאפס, לפי הסדר</span></h2>
       <ol class="lessons">${lessons.map((l, i) => `<li><a href="#/${l.id}">
         <span class="num ${isDone(l) ? 'done' : ''}">${isDone(l) ? '✔' : i + 1}</span>
@@ -250,12 +250,38 @@ export async function containerPage(app, n) {
   }
 }
 
-function subCard(c) {
+// "6 שיעורים · 2 סיכומים · 10 משחקים" for everything under a container.
+function countsLine(c) {
   const ls = lessonsUnder(c);
   const gs = itemsUnder(c).filter(isPlay);
-  const done = ls.filter(isDone).length;
   const ss = itemsUnder(c).filter((k) => k.kind === 'summary' && !k.play);
-  const counts = [ls.length && many(ls.length, 'שיעור אחד', 'שיעורים'), ss.length && many(ss.length, 'סיכום אחד', 'סיכומים'), gs.length && many(gs.length, 'משחק אחד', 'משחקים')].filter(Boolean).join(' · ');
+  return [ls.length && many(ls.length, 'שיעור אחד', 'שיעורים'), ss.length && many(ss.length, 'סיכום אחד', 'סיכומים'), gs.length && many(gs.length, 'משחק אחד', 'משחקים')].filter(Boolean).join(' · ');
+}
+
+// A page of topics (a container holding containers): a list of what's inside, one level deep,
+// instead of cards. Lessons and games are counted, and listed on the topic's own page.
+const OV_MAX = 12;
+function overview(subs) {
+  const row = (c) => {
+    const ls = lessonsUnder(c);
+    const done = ls.filter(isDone).length;
+    const inner = kids(c).filter((k) => k.kind === 'container' || (k.kind === 'summary' && !k.play));
+    const shown = inner.slice(0, OV_MAX);
+    const counts = countsLine(c);
+    return `<li class="ov-item" style="--c:${c.color || 'var(--accent)'}">
+      <a class="ov-head" href="#/${c.id}"><span class="ov-ic">${c.emoji || '📁'}</span><b>${esc(c.title)}</b></a>
+      ${c.description ? `<p class="ov-desc">${esc(c.description)}</p>` : ''}
+      ${counts || done ? `<p class="ov-count">${counts}${done ? ` · ${done}/${ls.length} ✔` : ''}</p>` : ''}
+      ${shown.length ? `<ul class="ov-sub">${shown.map((k) => `<li><a href="#/${k.id}">${k.kind === 'container' ? k.emoji || '📁' : '📖'} ${esc(k.title)}</a></li>`).join('')}${inner.length > OV_MAX ? `<li><a class="ov-more" href="#/${c.id}">ועוד ${inner.length - OV_MAX}…</a></li>` : ''}</ul>` : ''}
+    </li>`;
+  };
+  return `<section class="panel overview"><h2>🗂️ מה יש כאן</h2><ul class="ov-list">${subs.map(row).join('')}</ul></section>`;
+}
+
+function subCard(c) {
+  const ls = lessonsUnder(c);
+  const done = ls.filter(isDone).length;
+  const counts = countsLine(c);
   return `<a class="card" href="#/${c.id}" style="--c:${c.color || 'var(--accent)'}">
     <div class="cover"><span>${c.emoji || '📁'}</span></div>
     <div class="card-body">

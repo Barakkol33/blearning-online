@@ -128,3 +128,5 @@ Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `c
    - put `tools/quizplay-redirect.html` in quizplay as `index.html` and `404.html`;
    - from then on, edit pages here: blearning's `content/` and quizplay's projects stop being sources, and the `source` marks are dropped.
 2. Not carried over: quizplay's 👍/👎 ratings and export, several players per device, loading a project from a link or zip.
+
+**Pages of topics** (a container holding containers, except home): both views list what's inside ("🗂️ מה יש כאן", one level deep, with counts) instead of cards: `overview()` in js/tree.js and in simple/scripts/gen.mjs.

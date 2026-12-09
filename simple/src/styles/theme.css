@@ -152,3 +152,25 @@ nav.sidebar a[aria-current='page'] {
 
 /* code: the app's console blocks */
 .expressive-code .frame pre { background: var(--bl-console) !important; }
+
+/* a page of topics: "מה יש כאן" list instead of cards (overview() in scripts/gen.mjs) */
+.sl-markdown-content .ov-list { list-style: none; padding: 0 20px; margin: 1rem 0 !important; border: 1px solid var(--bl-line); border-radius: 16px; background: var(--bl-panel); }
+.sl-markdown-content .ov-list > li { margin: 0; padding: 16px 0; border-top: 1px solid var(--bl-line); }
+.sl-markdown-content .ov-list > li:first-child { border-top: 0; }
+.sl-markdown-content .ov-head { display: inline-flex; align-items: center; gap: 10px; color: var(--sl-color-white); text-decoration: none; font-size: 1.08rem; }
+.sl-markdown-content .ov-head:hover b { color: var(--bl-accent); }
+.ov-ic {
+	width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; font-size: 18px;
+	background: color-mix(in srgb, var(--c, var(--bl-accent)) 14%, var(--bl-panel));
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--bl-accent)) 25%, transparent);
+}
+.sl-markdown-content .ov-desc { margin: 4px 0 0; margin-inline-start: 44px; color: var(--sl-color-gray-3); font-size: 0.92rem; }
+.sl-markdown-content .ov-count { margin: 2px 0 0; margin-inline-start: 44px; color: var(--sl-color-gray-3); font-size: 0.8rem; }
+.sl-markdown-content .ov-sub { list-style: none; padding: 0; margin: 8px 0 0; margin-inline-start: 44px; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.sl-markdown-content .ov-sub li { margin: 0; }
+.sl-markdown-content .ov-sub a {
+	display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.86rem; color: var(--sl-color-white); text-decoration: none;
+	background: color-mix(in srgb, var(--sl-color-white) 4%, var(--bl-panel)); border: 1px solid var(--bl-line); transition: border-color 0.12s, color 0.12s;
+}
+.sl-markdown-content .ov-sub a:hover { border-color: color-mix(in srgb, var(--bl-accent) 50%, var(--bl-line)); color: var(--bl-accent); }
+.sl-markdown-content .ov-sub .ov-more { color: var(--sl-color-gray-3); }
