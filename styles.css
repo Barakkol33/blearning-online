@@ -92,7 +92,6 @@ a.card:hover { transform: translateY(-3px); }
 .my-q ul { padding: 0; list-style: none; margin: 0; }
 .my-q li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
 
-.topbar .nav { margin-inline-start: auto; color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95em; }
 .map-banner { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 18px; border-radius: var(--radius);
   background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); color: inherit; text-decoration: none; }
 .map-banner .big { font-size: 34px; }
@@ -563,9 +562,7 @@ h1, h2, h3 { font-weight: 700; }
 .brand .logo { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 15px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 4px 14px -4px var(--accent); }
 .tag { font-size: .85em; }
-.topbar .nav { padding: 6px 12px; border-radius: 999px; font-size: .9em; color: var(--muted); transition: background .15s, color .15s; }
-.topbar .nav:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
-.chip-game { border-radius: 999px; }
+.chip-game { border-radius: 999px; margin-inline-start: auto; }
 
 /* buttons */
 .btn { border-radius: 10px; font-weight: 600; padding: 9px 16px; transition: transform .12s, box-shadow .15s, background .15s; }
