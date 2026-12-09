@@ -8,15 +8,17 @@ This site is moving toward one site, **blearning**, that combines three earlier 
 | blearning (wiki) | Organizing the material | **Summary** (📖) |
 | quizplay | Playing, practicing | **Game** (🎯) |
 
-Instead of three sites, there is one tree of **containers**. Any container can hold lessons, summaries, games and other containers. Grade 1 is built this way. The other courses still use the old format (`content/courses/`) until they move.
+Instead of three sites, there is one tree of **containers**. Any container can hold lessons, summaries, games and other containers. Every course is built this way, and blearning's wiki pages are brought in as summaries (see "blearning's pages" below).
 
 ## The tree
 
 ```
 content/tree/                          the root container (id "home")
   _container.json
-  elementary/                          a container
-    grade-1/                           a container inside a container
+  02-elementary/                       a container (id "elementary")
+    _intro.md                          optional text at the top of the container page
+    01-math/                           a container inside a container (id "elementary-math")
+      01-grade-1/
       01-numbers-to-20/                a container with lessons: a "course"
         _container.json                title, emoji, color, description, outcomes, aliases
         01-count-to-10.lesson.md       a lesson
@@ -28,7 +30,7 @@ content/tree/                          the root container (id "home")
         plan/                          team handoff files; not content, not loaded
 ```
 
-- **Every folder is a container.** `_container.json` is optional; without it the title is the folder name.
+- **Every folder is a container.** `_container.json` is optional; without it the title is the folder name. Folders starting with `_` (like `_files/` for images and PDFs) are not containers.
 - **The file suffix says the kind:** `.lesson.md`, `.summary.md`, `.game.json`.
 - **Order** comes from the file name: a leading number (`01-`) sorts, and is not part of the id.
 - **A container with lessons is a course:** its page shows "▶ start / continue", the lesson list with progress, and a feed.
@@ -87,8 +89,19 @@ Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `c
 | `js/play/round.js` | The round player: streak, score, hearts, timer, stars, result screen |
 | `js/store.js` | Progress per item id (`items`), mistakes per question (`mistakes`) |
 
+## blearning's pages
+
+`node tools/import-wiki.mjs` brings in blearning's `content/` (the Astro site, `../blearning`), with settings in `tools/wiki-import.json`:
+
+- Each blearning folder becomes a container, its `_index.md` text becomes `_intro.md`, and each page becomes a summary. `_files/` are copied, and links between pages become `[[id|text]]`.
+- **Old links:** every page's old URL (`high-school/math/5-units/581/algebra`) and every entry of blearning's `site/src/redirects.json` is an alias. `404.html` turns an old path (`/blearning/high-school/...`) into `#/high-school/...`, so once this site is served at the blearning URL, links already shared land on the right page.
+- **Where things go:** `map` places blearning's areas in the tree. Where a hand-made container is already there (elementary, middle and high school, and math in each), the pages are added into it, numbered from 50, after its own courses.
+- **Ids** are the page's slug, with parent slugs in front when the slug is used twice (`581-calculus`, `582-calculus`) or is a route (`math`). `ids` in the settings can fix one by hand.
+- **Re-runnable:** everything the import writes carries `source: blearning/<path>` and is rebuilt on each run, so blearning can stay the place these pages are edited until the sites merge. Files without the mark are never touched. Don't edit imported files here: the next run overwrites them.
+- What the pages need: `$…$` math (KaTeX, loaded only on pages that use it), the `<bl-*>` animations (copied to `js/bl/`, loaded only where used), code blocks, `#anchor` links inside a page, and `lang: en` pages laid out left to right.
+- Not imported: `openu-cs` (generated from the openu repo), and drafts.
+
 ## Next steps
 
-1. Every course is in the tree (done 2026-12-08). New courses are built there directly.
-2. Move blearning's wiki pages in as summaries, with `aliases` for every link already shared.
-3. Move quizplay projects in as containers of games.
+1. Move quizplay projects in as containers of games, and port the `code` / `output` game types.
+2. Move the site into the blearning repo and serve it at the blearning URL; then blearning's `content/` stops being the source, and the `source` marks are dropped.

@@ -8,6 +8,8 @@
 //   content/tree/                 the root container
 //     <folder>/                   every folder is a container
 //       _container.json           optional: title, emoji, description, ...
+//       _intro.md                 optional: text shown at the top of the container page
+//       _files/                   attachments (images, PDFs), linked from the pages
 //       01-name.lesson.md         a lesson   (learning from zero)
 //       name.summary.md           a summary  (the material, organized)
 //       name.game.json            a game     (practice and play)
@@ -26,7 +28,7 @@ const OUT = join(ROOT, 'content', 'index.json');
 const checkOnly = process.argv.includes('--check');
 
 // Routes the app already uses: no id may take them.
-const RESERVED = new Set(['me', 'math', 'c', 'courses', 'feed', 'mix', 'mistakes']);
+const RESERVED = new Set(['me', 'math', 'content', 'dev', 'js', 'c', 'courses', 'feed', 'mix', 'mistakes']);
 const KINDS = { '.lesson.md': 'lesson', '.summary.md': 'summary', '.game.json': 'game' };
 const GAME_TYPES = new Set(['mcq', 'multi', 'truefalse', 'typein', 'cloze', 'match', 'categorize', 'order', 'flashcards', 'exercises']);
 
@@ -78,8 +80,14 @@ function walk(dir, parent) {
   for (const name of readdirSync(dir).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) {
-      if (name === 'plan') continue; // the team's handoff files (docs/team), not content
+      if (name === 'plan' || name.startsWith('_')) continue; // team handoff files (docs/team); _files attachments
       node.children.push(walk(full, id));
+      continue;
+    }
+    if (name === '_intro.md') {
+      const { body } = frontmatter(readFileSync(full, 'utf8'));
+      node.intro = rel(full);
+      node.links = refs(body);
       continue;
     }
     if (name === '_container.json' || name.startsWith('.')) continue;
@@ -124,9 +132,10 @@ function readItem(file, kind, defaultId, parent) {
   return {
     ...meta, id: meta.id || defaultId, kind, parent, path: rel(file), title,
     embeds: [...body.matchAll(/^```game[ \t]+([\w-]+)[ \t]*$/gm)].map((m) => m[1]),
-    links: [...new Set([...body.matchAll(/\[\[([\w-]+)(?:\|[^\]]*)?\]\]/g)].map((m) => m[1]))],
+    links: refs(body),
   };
 }
+const refs = (body) => [...new Set([...body.matchAll(/\[\[([\w-]+)(?:\|[^\]]*)?\]\]/g)].map((m) => m[1]))];
 
 walk(TREE, null);
 

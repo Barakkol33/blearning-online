@@ -27,7 +27,7 @@ Opening `index.html` straight from disk won't work, because browsers block `fetc
 
 ```
 content/
-  tree/                        # yesodi, middle, high: containers in containers
+  tree/                        # kindergarten to high school, tech, Claude guide: containers in containers
     <container>/_container.json
     NN-<id>.lesson.md          # lesson text (Markdown) with ```scene and ```game blocks
     <id>-summary.summary.md
@@ -37,9 +37,11 @@ content/
   catalog.json                 # old-format courses still to move (empty now)
 ```
 
+blearning's wiki pages come in with `node tools/import-wiki.mjs` (re-runnable; see [docs/structure.md](docs/structure.md)). Don't edit the imported files here.
+
 ### Add a course
 
-Make a folder for it under the right container, for example `content/tree/high/grade-10/03-<id>/`, with lessons, a summary and a game (copy a nearby course), then run `node tools/build-index.mjs`. An old-format course moves in with `tools/migrate-course.mjs`.
+Make a folder for it under the right container, for example `content/tree/04-high/01-math/01-grade-10/03-<id>/`, with lessons, a summary and a game (copy a nearby course), then run `node tools/build-index.mjs`. An old-format course moves in with `tools/migrate-course.mjs`.
 
 ### Questions
 

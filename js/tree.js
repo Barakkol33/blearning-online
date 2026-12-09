@@ -36,6 +36,10 @@ const ICON = { lesson: '🧭', summary: '📖', game: '🎯', container: '📁' 
 const gameIcon = (g) => g.emoji || (g.types.length === 1 ? (g.types[0] === 'exercises' ? '✏️' : GAME_TYPES[g.types[0]]?.icon) : '🎲') || '🎯';
 // Games first, then practice pages, then the checks that live inside lessons.
 const gameRank = (g) => (g.types.includes('exercises') ? 1 : g.usedIn?.some((id) => node(id).kind === 'lesson') ? 2 : 0);
+// Pages in another language (blearning's DevOps guide is in English) read left to right.
+const langAttr = (n) => (n.lang && n.lang !== 'he' ? ` lang="${n.lang}" dir="ltr"` : '');
+// "1 סיכומים" reads wrong: one of a kind gets its own word.
+const many = (k, one, several) => (k === 1 ? one : `${k} ${several}`);
 const starsText = (s) => '★'.repeat(s) + '☆'.repeat(3 - s);
 
 function crumbs(n, tail) {
@@ -44,8 +48,33 @@ function crumbs(n, tail) {
   return `<nav class="crumbs">${parts.join(' › ')} ›</nav>`;
 }
 
-// ---------- Markdown: scenes, embedded games and [[wiki links]] ----------
-const md = new Marked({
+// ---------- Markdown: scenes, embedded games, [[wiki links]], $math$ ----------
+// Heading ids as blearning's pages had them (GitHub style), so #anchors keep working.
+const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+// $…$ and $$…$$ are kept away from Markdown and drawn with KaTeX after parsing.
+const mathExt = {
+  extensions: [
+    {
+      name: 'mathBlock', level: 'block',
+      start: (src) => src.match(/^\s*\$\$/m)?.index,
+      tokenizer(src) {
+        const m = src.match(/^\s*\$\$([\s\S]+?)\$\$[^\n]*(?:\n|$)/);
+        if (m) return { type: 'mathBlock', raw: m[0], text: m[1] };
+      },
+      renderer: (t) => `<div class="math" data-tex="${encodeURIComponent(t.text)}" data-display="1"></div>`,
+    },
+    {
+      name: 'mathInline', level: 'inline',
+      start: (src) => src.indexOf('$'),
+      tokenizer(src) {
+        const m = src.match(/^\$\$([^$]+?)\$\$/) || src.match(/^\$(?!\s)((?:\\\$|[^$\n])+?)(?<!\s)\$(?!\d)/);
+        if (m) return { type: 'mathInline', raw: m[0], text: m[1], display: m[0].startsWith('$$') };
+      },
+      renderer: (t) => `<span class="math" data-tex="${encodeURIComponent(t.text)}"${t.display ? ' data-display="1"' : ''}></span>`,
+    },
+  ],
+};
+const md = new Marked(mathExt, {
   renderer: {
     code(code, info) {
       const text = typeof code === 'object' ? code.text : code;
@@ -53,7 +82,13 @@ const md = new Marked({
       if (lang === 'scene') return `<div class="scene-slot" data-src="${encodeURIComponent(text)}"></div>`;
       const g = lang.match(/^game\s+([\w-]+)/);
       if (g) return `<div class="game-slot" data-id="${g[1]}"></div>`;
-      return false;
+      return `<pre class="code" dir="ltr"><code${lang ? ` data-lang="${esc(lang)}"` : ''}>${esc(text)}</code></pre>`;
+    },
+    heading(text, level) {
+      const t = typeof text === 'object' ? this.parser.parseInline(text.tokens) : text;
+      const d = typeof text === 'object' ? text.depth : level;
+      return `<h${d} id="${esc(slug(t))}">${t}</h${d}>
+`;
     },
   },
 });
@@ -68,7 +103,37 @@ const render = (src) => md.parse(wiki(stripFrontmatter(src)));
 
 // Turns the slots in rendered Markdown into scenes and inline games.
 // onGameDone(id, result) is called when an embedded game round ends.
+// KaTeX and blearning's <bl-*> animations load only on pages that use them.
+const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+let katexReady = null;
+function drawMath(root) {
+  const els = root.querySelectorAll('.math[data-tex]');
+  if (!els.length) return;
+  katexReady ??= (() => {
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: KATEX + 'katex.min.css' }));
+    return import(KATEX + 'katex.mjs').then((m) => m.default);
+  })();
+  katexReady.then((katex) => {
+    for (const e of els) {
+      try { katex.render(decodeURIComponent(e.dataset.tex), e, { displayMode: !!e.dataset.display, throwOnError: false }); }
+      catch { e.textContent = decodeURIComponent(e.dataset.tex); }
+    }
+  });
+}
+// #anchor links scroll inside the page; the address bar belongs to the router.
+function anchors(root) {
+  root.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').startsWith('#/')) return;
+    e.preventDefault();
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
 function hydrate(root, n, onGameDone) {
+  drawMath(root);
+  anchors(root);
+  if (root.querySelector('*') && /<bl-/.test(root.innerHTML)) import('./bl/index.js');
   const stuckCtx = (where, text) => ({ course: n.parent, lesson: n.id, lessonTitle: n.title, where, text });
   for (const slot of root.querySelectorAll('.scene-slot')) {
     try {
@@ -136,7 +201,7 @@ export async function containerPage(app, n) {
       ${isRoot ? '' : `<div class="big">${n.emoji || '📁'}</div>`}
       <div>
         ${n.grade ? `<p class="meta">${esc(n.grade)}</p>` : ''}
-        <h1>${isRoot ? 'לומדים מתמטיקה, בקצב שלכם' : esc(n.title)}</h1>
+        <h1>${isRoot ? 'לומדים, בקצב שלכם' : esc(n.title)}</h1>
         ${n.description ? `<p>${esc(n.description)}</p>` : ''}
         <div class="row">
           ${next ? `<a class="btn" href="#/${next.id}">${started ? '▶ המשיכו' : '▶ התחילו'}</a>` : ''}
@@ -145,6 +210,7 @@ export async function containerPage(app, n) {
         </div>
       </div>
     </section>
+    ${n.intro ? `<article class="lesson summary intro"${langAttr(n)}></article>` : ''}
     ${n.outcomes ? `<section class="panel"><h2>מה תלמדו</h2><ul class="outcomes">${n.outcomes.map((o) => `<li>${fmt(o)}</li>`).join('')}</ul></section>` : ''}
     ${subs.length ? `<section class="grid tree-grid">${subs.map(subCard).join('')}</section>` : ''}
     ${lessons.length ? `<section class="panel"><h2>🧭 שיעורים <span class="muted small">· לומדים מאפס, לפי הסדר</span></h2>
@@ -156,13 +222,19 @@ export async function containerPage(app, n) {
     ${games.length ? `<section class="panel"><h2>🎯 משחקים ותרגול</h2>
       <div class="game-tiles">${games.map(gameTile).join('')}</div></section>` : ''}
     ${n.author ? `<p class="muted small">נכתב על ידי ${esc(n.author)} · רישיון ${esc(n.license || '?')}</p>` : ''}`;
+  if (n.intro) {
+    const box = app.querySelector('.intro');
+    box.innerHTML = render(await getText(n.intro));
+    hydrate(box, n);
+  }
 }
 
 function subCard(c) {
   const ls = lessonsUnder(c);
   const gs = gamesUnder(c);
   const done = ls.filter(isDone).length;
-  const counts = [ls.length && `${ls.length} שיעורים`, gs.length && `${gs.length} משחקים`].filter(Boolean).join(' · ');
+  const ss = itemsUnder(c).filter((k) => k.kind === 'summary');
+  const counts = [ls.length && many(ls.length, 'שיעור אחד', 'שיעורים'), ss.length && many(ss.length, 'סיכום אחד', 'סיכומים'), gs.length && many(gs.length, 'משחק אחד', 'משחקים')].filter(Boolean).join(' · ');
   return `<a class="card" href="#/${c.id}" style="--c:${c.color || 'var(--accent)'}">
     <div class="cover"><span>${c.emoji || '📁'}</span></div>
     <div class="card-body">
@@ -259,7 +331,7 @@ export async function summaryPage(app, n) {
       <button class="btn ghost small" data-act="print">🖨 הדפסה</button>
       <a class="btn ghost small" href="${n.path}" target="_blank" rel="noopener">📝 קובץ המקור</a>
     </div>
-    <article class="lesson summary">${render(src)}</article>
+    <article class="lesson summary"${langAttr(n)}>${render(src)}</article>
     <aside class="panel see-also">
       ${lessons.length ? `<h3>🧭 ללמוד את זה מאפס</h3><ol>${lessons.map((l) => `<li><a href="#/${l.id}">${esc(l.title)}</a>${isDone(l) ? ' ✔' : ''}</li>`).join('')}</ol>` : ''}
       ${games.length ? `<h3>🎯 לתרגל</h3><div class="game-tiles">${games.map(gameTile).join('')}</div>` : ''}

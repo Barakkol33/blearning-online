@@ -488,3 +488,24 @@ body.feed-mode #app { max-width: none; padding: 0; }
 .mistakes li { margin: 6px 0; }
 body.game-off .stars { display: none; }
 @media (max-width: 520px) { .match { gap: 8px; } .options.two { grid-template-columns: 1fr; } }
+
+/* ---------- blearning's wiki pages: math, code, attachments, <bl-*> animations ---------- */
+:root {
+  /* The animations were written for Starlight; its names, on this site's colors. */
+  --sl-color-white: var(--ink); --sl-color-text: var(--ink); --sl-color-black: var(--panel);
+  --sl-color-gray-3: var(--muted); --sl-color-gray-5: var(--line); --sl-color-gray-7: var(--bg);
+  --sl-color-accent: var(--accent); --sl-color-accent-high: color-mix(in srgb, var(--accent) 55%, var(--ink));
+  --sl-color-accent-low: color-mix(in srgb, var(--accent) 15%, transparent); --sl-color-orange-high: #e8590c;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.lesson .math[data-display] { display: block; overflow-x: auto; overflow-y: hidden; padding: 4px 0; text-align: center; }
+.lesson .math { direction: ltr; unicode-bidi: isolate; }
+.lesson .katex { font-size: 1.08em; }
+.lesson pre.code { direction: ltr; text-align: left; background: color-mix(in srgb, var(--ink) 6%, var(--panel)); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 14px; overflow-x: auto; font: .88em/1.5 var(--sl-font-mono); }
+.lesson pre.code code { background: none; padding: 0; white-space: pre; color: inherit; }
+.lesson pre.code code[data-lang]::before { content: attr(data-lang); display: block; color: var(--muted); font-size: .8em; margin-bottom: 4px; }
+.lesson table { display: block; overflow-x: auto; max-width: 100%; }
+.lesson img { max-width: 100%; height: auto; }
+.lesson h2[id], .lesson h3[id] { scroll-margin-top: 16px; }
+.intro { margin-bottom: 18px; }

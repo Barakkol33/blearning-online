@@ -12,7 +12,9 @@ Merge blearning-online, blearning (wiki) and quizplay into one site, blearning. 
 - [x] High school moved (high/grade-10 for 4–5 units, high/math-3 for 3 units), with a summary and a game per course; `content/courses/` is gone and `catalog.json` is empty
 - [x] Home: the "more courses" section shows only while `catalog.json` lists a course
 - [ ] Bring in quizplay's projects (java-basics, devops) as containers of games; port the `code` / `output` game types
-- [ ] Bring in blearning's wiki pages as summaries, with an alias for every link already shared
+- [x] Bring in blearning's wiki pages as summaries, with an alias for every link already shared (`tools/import-wiki.mjs`, re-runnable; 121 pages, KaTeX, `<bl-*>` animations, `404.html` for old paths)
+- [ ] Bring in `openu-cs` (generated from the openu repo) once the openu generator can write here
+- [ ] Code highlighting for the DevOps guide's code blocks
 - [ ] Move the merged site into the blearning repo and serve it at the blearning URL
 
 ## POC polish
@@ -74,7 +76,7 @@ Goal: adding a scene type, a generator, an exercise kind or a course means addin
 
 ## Math courses — say "next" to build the next one
 
-One course per line, in order. **"next" (one chunk, about 10 minutes of work) = the first unchecked 4–5 units course and the first unchecked `hs3-*` course in the high-school section, built in parallel** (current focus since 2026-11-27, starting with grade 10 at 4–5 units; grades 1–9 only on request): build it as a container under `content/tree/high/` (`grade-10/` for 4–5 units, `math-3/` for 3 units), through the team pipeline in [docs/team/](docs/team/README.md): manager → teacher → product → developer, each writing its file in `plan/`:
+One course per line, in order. **"next" (one chunk, about 10 minutes of work) = the first unchecked 4–5 units course and the first unchecked `hs3-*` course in the high-school section, built in parallel** (current focus since 2026-11-27, starting with grade 10 at 4–5 units; grades 1–9 only on request): build it as a container under `content/tree/04-high/01-math/` (`01-grade-10/` for 4–5 units, `02-math-3/` for 3 units), through the team pipeline in [docs/team/](docs/team/README.md): manager → teacher → product → developer, each writing its file in `plan/`:
 - 2–4 short lessons: hook, scene, worked example, summary plus "where this leads"
 - at least one `> 📜 סיפור` (facts checked) and one `> 🛒 בחיים` box per course
 - quizplay-format questions: easy first, one ⭐ stretch, distractors from real misconceptions
