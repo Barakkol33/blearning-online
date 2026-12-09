@@ -94,7 +94,7 @@ Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `c
 `node tools/import-wiki.mjs` brings in blearning's `content/` (the Astro site, `../blearning`), with settings in `tools/wiki-import.json`:
 
 - Each blearning folder becomes a container, its `_index.md` text becomes `_intro.md`, and each page becomes a summary. `_files/` are copied, and links between pages become `[[id|text]]`.
-- **Old links:** every page's old URL (`high-school/math/5-units/581/algebra`) and every entry of blearning's `site/src/redirects.json` is an alias. `404.html` turns an old path (`/blearning/high-school/...`) into `#/high-school/...`, so once this site is served at the blearning URL, links already shared land on the right page.
+- **Old links:** every page's old URL (`high-school/math/5-units/581/algebra`) and every entry of blearning's `site/src/redirects.json` is an alias. The build writes a small page at each old path that forwards to the page in the simple view, keeping `#anchors` (heading ids are the same). Anything else goes through `404.html` to the app, which also knows the aliases.
 - **Where things go:** `map` places blearning's areas in the tree. Where a hand-made container is already there (elementary, middle and high school, and math in each), the pages are added into it, numbered from 50, after its own courses.
 - **Ids** are the page's slug, with parent slugs in front when the slug is used twice (`581-calculus`, `582-calculus`) or is a route (`math`). `ids` in the settings can fix one by hand.
 - **Re-runnable:** everything the import writes carries `source: blearning/<path>` and is rebuilt on each run, so blearning can stay the place these pages are edited until the sites merge. Files without the mark are never touched. Don't edit imported files here: the next run overwrites them.
@@ -112,11 +112,19 @@ Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `c
 - Not imported: `sample-he` (a demo of the game types).
 - **Old links:** quizplay's addresses become aliases `qp/...` (`content/tree/_aliases.quizplay.json`). On the day quizplay is replaced, `tools/quizplay-redirect.html` becomes its `index.html`, and sends `/quizplay/#/p/devops/s/docker` to `#/qp/p/devops/s/docker`.
 
+## The simple view
+
+`simple/` is an Astro Starlight site made from the same tree (see the README for running it).
+
+- `scripts/gen.mjs` writes one page per container and summary (`src/content/docs/<id>.md`, at `<base>/<id>/`) and the sidebar (`src/sidebar.json`). Containers list what's inside as cards; lessons and games are cards that open the app (`<base>/app/#/<id>`). `[[id]]` links, `$…$` math and attachments are converted; `` ```scene `` blocks are drawn by the app's own scene code (`app/js/scene.js`, with `app/scene.css` cut from `styles.css`), `` ```game `` blocks become a card, and `<bl-*>` animations load from `app/js/bl/`.
+- `src/styles/theme.css` gives Starlight the app's look; `SiteTitle.astro` adds the brand and the switch to the app. In the app, `simpleLink()` (js/app.js) shows the switch back, only when served under `/app/`.
+- `scripts/build.mjs`: index, pages, `astro build` (with Pagefind search), the app copied to `app/`, forwarding pages for every alias, and `404.html`. `SITE_BASE` sets the base path (`/blearning-online` now, `/blearning` after the cutover; the workflow uses the repo name).
+
 ## Next steps
 
 1. **Cutover** (needs the owner's go-ahead: it changes what shared links show):
    - re-run both imports from fresh sources, then the checks;
-   - move this site into the blearning repo, served at the blearning URL, with `404.html` (old paths) in place;
+   - move this repo's content into the blearning repo (the workflow builds it at `/blearning/`); old blearning paths are forwarding pages;
    - put `tools/quizplay-redirect.html` in quizplay as `index.html` and `404.html`;
    - from then on, edit pages here: blearning's `content/` and quizplay's projects stop being sources, and the `source` marks are dropped.
-2. What the merged site doesn't have yet: full-text search (blearning had Pagefind), per-page HTML for search engines (pages are `#/` routes now), heading anchors in old links (`…/algebra/#section` lands on the page, not the section), quizplay's 👍/👎 ratings and export, several players per device, loading a project from a link or zip.
+2. Not carried over: quizplay's 👍/👎 ratings and export, several players per device, loading a project from a link or zip.

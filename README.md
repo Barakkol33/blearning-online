@@ -10,9 +10,22 @@ Planning docs: [the team](docs/team/README.md) (manager, teacher, product, devel
 
 Dev: `dev/scenes.html` renders every scene of every live course as still frames, to catch broken scenes.
 
-## Run locally
+## Two views, one content tree
 
-No build step, and no server code: the site is plain HTML, CSS and JavaScript. Locally, serve the folder with any static file server, for example:
+- **Simple view** (`simple/`, the site's front): every container and summary as a plain HTML page, built with Astro Starlight, with a sidebar, full-text search, "on this page" and blearning's old addresses. Lessons and games show as cards that open in the app.
+- **App** (the repo root, served at `/app/`): lessons, games, progress.
+
+Both share the look, and each page has a switch to the same page in the other view. `simple/scripts/build.mjs` builds the whole site into `simple/dist` (the simple view, the app under `app/`, forwarding pages for old addresses, `404.html`); GitHub Actions runs it on every push (`.github/workflows/deploy.yml`).
+
+```sh
+cd simple && npm ci
+node scripts/build.mjs    # everything → simple/dist
+node scripts/serve.mjs    # http://localhost:4321/blearning-online/
+```
+
+## Run the app alone
+
+No build step, and no server code: the app is plain HTML, CSS and JavaScript. Locally, serve the folder with any static file server, for example:
 
 ```sh
 npx serve .                  # Node

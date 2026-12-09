@@ -563,6 +563,14 @@ h1, h2, h3 { font-weight: 700; }
   background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 4px 14px -4px var(--accent); }
 .tag { font-size: .85em; }
 .chip-game { border-radius: 999px; margin-inline-start: auto; }
+/* the switch to the simple view (shown only on the built site, see simpleLink() in js/app.js) */
+.simple-link { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  font-size: .85em; font-weight: 600; text-decoration: none; color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); transition: border-color .15s, box-shadow .15s; }
+.simple-link:hover { border-color: var(--accent); box-shadow: 0 6px 18px -10px var(--accent); }
+.simple-link[hidden] { display: none; }
+.simple-link:not([hidden]) + .chip-game { margin-inline-start: 0; }
+@media (max-width: 560px) { .simple-link span, .tag { display: none; } }
 
 /* buttons */
 .btn { border-radius: 10px; font-weight: 600; padding: 9px 16px; transition: transform .12s, box-shadow .15s, background .15s; }

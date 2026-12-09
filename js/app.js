@@ -312,6 +312,19 @@ function renderQuiz(sec, c, L, qs) {
 // ---------- router ----------
 // Fonts the page uses: on the first visit, wait for them too (no jump when they swap in).
 const fonts = document.fonts?.ready ?? Promise.resolve();
+// The same page in the simple view (the built site serves the app at <base>/app/ and the
+// simple view at <base>/<id>/). Lessons and games have no simple page: their container does.
+function simpleLink(hash) {
+  const a = document.getElementById('simple-link');
+  if (!a) return;
+  const inSite = /\/app\/(index\.html)?$/.test(location.pathname);
+  a.hidden = !inSite;
+  if (!inSite) return;
+  let n = node(hash.match(/^#\/([\w-]+)/)?.[1]);
+  while (n && n.kind !== 'container' && n.kind !== 'summary') n = node(n.parent);
+  a.href = n && n.parent ? `../${n.id}/` : '../';
+}
+
 let routeNo = 0;
 async function route() {
   const mine = ++routeNo; // a newer navigation takes over the reveal
@@ -367,6 +380,7 @@ async function route() {
     console.error(err);
     app.innerHTML = `<div class="notice">משהו השתבש: ${esc(err.message)}<br><a href="#/">לדף הבית</a></div>`;
   }
+  simpleLink(hash);
   // Show the page in one go: after what it loads (math, animations, games) and the fonts.
   await Promise.race([Promise.all([settled(), fonts]), new Promise((r) => setTimeout(r, 2500))]);
   if (mine !== routeNo) return;

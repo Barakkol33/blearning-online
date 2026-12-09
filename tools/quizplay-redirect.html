@@ -2,8 +2,8 @@
 <!--
   On the day quizplay is replaced: this file becomes quizplay's index.html (and 404.html).
   It sends every old quizplay link to the same place on the merged site:
-    /quizplay/#/p/devops/s/docker        →  <site>/#/qp/p/devops/s/docker  (alias → the Docker chapter)
-    /quizplay/#/play/java-basics/print-output  →  <site>/#/qp/play/java-basics/print-output
+    /quizplay/#/p/devops/s/docker        →  <site>/app/#/qp/p/devops/s/docker  (alias → the Docker chapter)
+    /quizplay/#/play/java-basics/print-output  →  <site>/app/#/qp/play/java-basics/print-output
   Set SITE to the merged site's address before copying it.
 -->
 <html lang="he" dir="rtl">
@@ -13,7 +13,7 @@
 <script>
   var SITE = 'https://barakkol33.github.io/blearning/';
   var route = location.hash.replace(/^#\/?/, '');
-  location.replace(SITE + (route ? '#/qp/' + route : ''));
+  location.replace(SITE + 'app/' + (route ? '#/qp/' + route : ''));
 </script>
 </head>
 <body><p>quizplay עבר לאתר אחד עם blearning. <a href="https://barakkol33.github.io/blearning/">לאתר החדש</a></p></body>
