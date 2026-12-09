@@ -94,7 +94,7 @@ Both end with an **exit code**: 0 for success, anything else for failure. That i
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Go for tooling**: static binaries, the language of Kubernetes, Docker and Terraform
 - **Python for automation**: virtual environments, uv and pip, packaging scripts as tools

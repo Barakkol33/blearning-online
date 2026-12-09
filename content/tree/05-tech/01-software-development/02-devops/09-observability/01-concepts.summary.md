@@ -103,7 +103,7 @@ Three things make it a good alert:
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **OpenTelemetry**: the SDKs, the Collector, OTLP, semantic conventions
 - **Distributed tracing**: spans, context propagation (W3C Trace Context), sampling

@@ -572,7 +572,7 @@ The image is 174 MB, runs as `node`, and its modules load.
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **OCI image and runtime specs**: the open standards behind images and containers
 - **containerd and runc**: the layers under Docker that actually run containers

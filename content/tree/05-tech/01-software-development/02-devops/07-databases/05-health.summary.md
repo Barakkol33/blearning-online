@@ -53,7 +53,7 @@ The [[lab|lab]] runs PostgreSQL, Redis, Kafka and Elasticsearch with exporters a
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **The four golden signals for a database**: latency, traffic, errors, saturation
 - **Exporters**: postgres_exporter, redis_exporter, mongodb_exporter, kafka-exporter

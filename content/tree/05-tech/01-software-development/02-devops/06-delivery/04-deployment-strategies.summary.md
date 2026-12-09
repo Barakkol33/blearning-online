@@ -88,7 +88,7 @@ Each step is its own deployment, and each can be rolled back.
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Rolling updates in depth**: `maxSurge`, `maxUnavailable`, readiness gates
 - **Blue-green deployments**: two environments and a switch, the cost of double capacity

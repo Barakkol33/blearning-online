@@ -74,7 +74,7 @@ A service is also at most as reliable as what it depends on. Calling three servi
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **SLIs, SLOs and SLAs**: choosing indicators, setting objectives
 - **Error budgets and policies**: what happens when the budget runs out

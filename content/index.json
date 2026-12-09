@@ -12,14 +12,14 @@
    "path": "content/tree/04-high/01-math/50-5-units/01-581/",
    "children": [
     "algebra",
-    "probability",
+    "581-probability",
     "geometry-and-trigonometry",
     "581-calculus"
    ],
    "intro": "content/tree/04-high/01-math/50-5-units/01-581/_intro.md",
    "links": [
     "algebra",
-    "probability",
+    "581-probability",
     "geometry-and-trigonometry",
     "581-calculus"
    ],
@@ -75,6 +75,7 @@
     "tech",
     "claude-guide",
     "fun",
+    "openu-cs",
     "misc"
    ]
   },
@@ -3450,8 +3451,8 @@
     "exponents-and-logarithms"
    ]
   },
-  "probability": {
-   "id": "probability",
+  "581-probability": {
+   "id": "581-probability",
    "title": "הסתברות",
    "source": "blearning/high-school/math/5-units/581/02-probability.md",
    "kind": "summary",
@@ -4326,10 +4327,10 @@
     "infrastructure-as-code",
     "code",
     "delivery",
-    "databases",
+    "devops-databases",
     "services",
     "observability",
-    "security",
+    "devops-security",
     "reliability",
     "exercise",
     "lab",
@@ -4338,7 +4339,7 @@
     "devops-101",
     "prerequisites",
     "roadmap",
-    "topics",
+    "devops-topics",
     "cheatsheet",
     "cheatsheet-windows"
    ],
@@ -4347,7 +4348,7 @@
     "talk",
     "hitech-devops-101",
     "devops-101",
-    "topics",
+    "devops-topics",
     "roadmap",
     "exercise",
     "lab",
@@ -4356,7 +4357,7 @@
     "cheatsheet-windows",
     "intro",
     "linux",
-    "networking",
+    "get-started-networking",
     "linux-internals",
     "docker",
     "kubernetes",
@@ -4424,7 +4425,7 @@
    "children": [
     "intro",
     "linux",
-    "networking",
+    "get-started-networking",
     "linux-internals",
     "devops-linux-terms",
     "devops-linux-commands",
@@ -4455,10 +4456,10 @@
     "terraform",
     "git",
     "ci-cd",
-    "databases",
+    "devops-databases",
     "services",
     "observability-concepts",
-    "security",
+    "devops-security",
     "sre",
     "finops",
     "lab",
@@ -4468,7 +4469,7 @@
     "kafka",
     "kubernetes-production",
     "experiments",
-    "topics",
+    "devops-topics",
     "talk",
     "roadmap",
     "linux"
@@ -4481,7 +4482,7 @@
     "talk",
     "devops-101",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "linux": {
@@ -4495,23 +4496,23 @@
    "embeds": [],
    "links": [
     "linux-internals",
-    "topics",
+    "devops-topics",
     "lab",
-    "networking",
+    "get-started-networking",
     "cheatsheet",
     "cheatsheet-windows"
    ],
    "backlinks": [
     "devops",
     "intro",
-    "networking",
+    "get-started-networking",
     "linux-internals",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
-  "networking": {
-   "id": "networking",
+  "get-started-networking": {
+   "id": "get-started-networking",
    "title": "Networking",
    "lang": "en",
    "source": "blearning/tech/software-development/devops/01-get-started/networking.md",
@@ -4520,13 +4521,13 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/01-get-started/03-networking.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "lab",
     "lab-cloud",
     "proxies",
     "cloud-concepts",
     "linux",
-    "security"
+    "devops-security"
    ],
    "backlinks": [
     "devops",
@@ -4535,7 +4536,7 @@
     "proxies",
     "authentication",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "linux-internals": {
@@ -4549,7 +4550,7 @@
    "embeds": [],
    "links": [
     "linux",
-    "topics",
+    "devops-topics",
     "lab",
     "docker",
     "runtimes"
@@ -4560,7 +4561,7 @@
     "docker",
     "runtimes",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "devops-linux-terms": {
@@ -4682,7 +4683,7 @@
    "links": [
     "kubernetes",
     "lab",
-    "topics",
+    "devops-topics",
     "experiments",
     "linux-internals",
     "artifacts",
@@ -4695,7 +4696,7 @@
     "artifacts",
     "talk",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "kubernetes": {
@@ -4708,7 +4709,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/02-containers/02-kubernetes.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "lab",
     "pulumi",
     "experiments"
@@ -4722,7 +4723,7 @@
     "gitops",
     "talk",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "kubernetes-production": {
@@ -4739,7 +4740,7 @@
     "service-mesh",
     "gitops",
     "observability-concepts",
-    "topics",
+    "devops-topics",
     "experiments",
     "deployment-strategies",
     "runtimes"
@@ -4755,7 +4756,7 @@
     "experiments",
     "lab-cloud",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "devops-docker-lesson": {
@@ -4903,13 +4904,13 @@
     "aws",
     "azure",
     "gcp",
-    "topics",
+    "devops-topics",
     "serverless"
    ],
    "backlinks": [
     "devops",
     "intro",
-    "networking",
+    "get-started-networking",
     "aws",
     "azure",
     "gcp",
@@ -4919,7 +4920,7 @@
     "finops",
     "lab-cloud",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "aws": {
@@ -4932,7 +4933,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/03-cloud/02-aws.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "cloud-concepts",
     "azure",
     "gcp",
@@ -4947,7 +4948,7 @@
     "object-storage",
     "lab-cloud",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "azure": {
@@ -4960,7 +4961,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/03-cloud/03-azure.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "cloud-concepts",
     "aws",
     "gcp"
@@ -4973,7 +4974,7 @@
     "serverless",
     "lab-cloud",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "gcp": {
@@ -4986,7 +4987,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/03-cloud/04-gcp.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "cloud-concepts",
     "aws",
     "azure"
@@ -4999,7 +5000,7 @@
     "serverless",
     "lab-cloud",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "serverless": {
@@ -5013,7 +5014,7 @@
    "embeds": [],
    "links": [
     "observability-concepts",
-    "topics",
+    "devops-topics",
     "cloud-concepts",
     "aws",
     "azure",
@@ -5025,7 +5026,7 @@
     "devops",
     "cloud-concepts",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "infrastructure-as-code": {
@@ -5082,7 +5083,7 @@
    "embeds": [],
    "links": [
     "terraform",
-    "topics",
+    "devops-topics",
     "gitops",
     "kubernetes"
    ],
@@ -5091,7 +5092,7 @@
     "terraform",
     "pulumi",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "code": {
@@ -5128,12 +5129,12 @@
     "terraform",
     "internals",
     "runtimes",
-    "topics"
+    "devops-topics"
    ],
    "backlinks": [
     "devops",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "runtimes": {
@@ -5147,7 +5148,7 @@
    "embeds": [],
    "links": [
     "linux-internals",
-    "topics",
+    "devops-topics",
     "frameworks",
     "kubernetes-production"
    ],
@@ -5158,7 +5159,7 @@
     "languages",
     "frameworks",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "frameworks": {
@@ -5171,7 +5172,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/05-code/03-frameworks.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "apis",
     "runtimes",
     "observability-concepts"
@@ -5180,7 +5181,7 @@
     "devops",
     "runtimes",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "apis": {
@@ -5195,8 +5196,8 @@
    "links": [
     "authentication",
     "proxies",
-    "topics",
-    "networking",
+    "devops-topics",
+    "get-started-networking",
     "messaging"
    ],
    "backlinks": [
@@ -5206,7 +5207,7 @@
     "proxies",
     "authentication",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "delivery": {
@@ -5247,7 +5248,7 @@
    "links": [
     "artifacts",
     "ci-cd",
-    "topics",
+    "devops-topics",
     "lab",
     "gitops"
    ],
@@ -5257,7 +5258,7 @@
     "ci-cd",
     "talk",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "ci-cd": {
@@ -5272,7 +5273,7 @@
    "links": [
     "gitops",
     "devsecops",
-    "topics",
+    "devops-topics",
     "lab",
     "git",
     "artifacts",
@@ -5288,7 +5289,7 @@
     "gitops",
     "devsecops",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "artifacts": {
@@ -5301,7 +5302,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/06-delivery/03-artifacts.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "lab",
     "lab-cloud",
     "ci-cd",
@@ -5315,7 +5316,7 @@
     "git",
     "ci-cd",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "deployment-strategies": {
@@ -5328,7 +5329,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/06-delivery/04-deployment-strategies.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "experiments",
     "ci-cd",
     "gitops"
@@ -5342,7 +5343,7 @@
     "operations",
     "service-mesh",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "gitops": {
@@ -5356,7 +5357,7 @@
    "embeds": [],
    "links": [
     "ci-cd",
-    "topics",
+    "devops-topics",
     "kubernetes",
     "deployment-strategies"
    ],
@@ -5368,7 +5369,7 @@
     "ci-cd",
     "deployment-strategies",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "devops-delivery-quiz": {
@@ -5415,8 +5416,8 @@
    ],
    "count": 6
   },
-  "databases": {
-   "id": "databases",
+  "devops-databases": {
+   "id": "devops-databases",
    "title": "Databases",
    "emoji": "📑",
    "lang": "en",
@@ -5460,12 +5461,12 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/internals.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/01-internals.summary.md",
    "embeds": [],
    "links": [
     "replication",
-    "topics",
+    "devops-topics",
     "experiments",
     "postgres",
     "operations"
@@ -5473,14 +5474,14 @@
    "backlinks": [
     "devops",
     "languages",
-    "databases",
+    "devops-databases",
     "postgres",
     "replication",
     "operations",
     "health",
     "clickhouse",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "postgres": {
@@ -5489,27 +5490,27 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/postgres.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/02-postgres.summary.md",
    "embeds": [],
    "links": [
     "internals",
     "health",
     "lab",
-    "topics",
+    "devops-topics",
     "experiments",
     "replication",
     "operations"
    ],
    "backlinks": [
     "devops",
-    "databases",
+    "devops-databases",
     "internals",
     "operations",
     "health",
     "experiments",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "replication": {
@@ -5518,20 +5519,20 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/replication.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/03-replication.summary.md",
    "embeds": [],
    "links": [
     "caching",
     "operations",
-    "topics",
+    "devops-topics",
     "internals",
     "sre"
    ],
    "backlinks": [
     "devops",
     "intro",
-    "databases",
+    "devops-databases",
     "internals",
     "postgres",
     "operations",
@@ -5540,7 +5541,7 @@
     "mongodb",
     "caching",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "operations": {
@@ -5549,20 +5550,20 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/operations.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/04-operations.summary.md",
    "embeds": [],
    "links": [
     "deployment-strategies",
     "internals",
-    "topics",
+    "devops-topics",
     "postgres",
     "replication",
     "sre"
    ],
    "backlinks": [
     "devops",
-    "databases",
+    "devops-databases",
     "internals",
     "postgres",
     "replication",
@@ -5570,7 +5571,7 @@
     "object-storage",
     "sre",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "health": {
@@ -5579,7 +5580,7 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/health.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/05-health.summary.md",
    "embeds": [],
    "links": [
@@ -5593,13 +5594,13 @@
     "operations",
     "lab",
     "experiments",
-    "topics",
+    "devops-topics",
     "clickhouse",
     "observability-concepts"
    ],
    "backlinks": [
     "devops",
-    "databases",
+    "devops-databases",
     "postgres",
     "elasticsearch",
     "redis",
@@ -5609,7 +5610,7 @@
     "experiments",
     "lab-cloud",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "elasticsearch": {
@@ -5618,25 +5619,25 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/elasticsearch.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/06-elasticsearch.summary.md",
    "embeds": [],
    "links": [
     "search",
     "health",
     "lab",
-    "topics",
+    "devops-topics",
     "experiments",
     "replication",
     "loki"
    ],
    "backlinks": [
     "devops",
-    "databases",
+    "devops-databases",
     "health",
     "search",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "redis": {
@@ -5645,24 +5646,24 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/redis.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/07-redis.summary.md",
    "embeds": [],
    "links": [
     "caching",
     "health",
     "lab",
-    "topics",
+    "devops-topics",
     "experiments"
    ],
    "backlinks": [
     "devops",
-    "databases",
+    "devops-databases",
     "health",
     "caching",
     "experiments",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "mongodb": {
@@ -5671,20 +5672,20 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/mongodb.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/08-mongodb.summary.md",
    "embeds": [],
    "links": [
     "health",
-    "topics",
+    "devops-topics",
     "replication"
    ],
    "backlinks": [
     "devops",
-    "databases",
+    "devops-databases",
     "health",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "clickhouse": {
@@ -5693,20 +5694,20 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/07-databases/clickhouse.md",
    "kind": "summary",
-   "parent": "databases",
+   "parent": "devops-databases",
    "path": "content/tree/05-tech/01-software-development/02-devops/07-databases/09-clickhouse.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "internals",
     "health"
    ],
    "backlinks": [
     "devops",
-    "databases",
+    "devops-databases",
     "health",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "services": {
@@ -5746,7 +5747,7 @@
    "embeds": [],
    "links": [
     "kafka",
-    "topics",
+    "devops-topics",
     "experiments",
     "apis"
    ],
@@ -5756,7 +5757,7 @@
     "apis",
     "kafka",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "kafka": {
@@ -5771,20 +5772,20 @@
    "links": [
     "health",
     "lab",
-    "topics",
+    "devops-topics",
     "experiments",
     "messaging"
    ],
    "backlinks": [
     "devops",
     "intro",
-    "databases",
+    "devops-databases",
     "health",
     "messaging",
     "experiments",
     "talk",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "caching": {
@@ -5797,7 +5798,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/08-services/03-caching.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "experiments",
     "redis",
     "replication",
@@ -5809,7 +5810,7 @@
     "redis",
     "authentication",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "search": {
@@ -5822,7 +5823,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/08-services/04-search.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "experiments",
     "elasticsearch",
     "observability-concepts",
@@ -5833,7 +5834,7 @@
     "elasticsearch",
     "observability-concepts",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "object-storage": {
@@ -5847,7 +5848,7 @@
    "embeds": [],
    "links": [
     "finops",
-    "topics",
+    "devops-topics",
     "aws",
     "operations"
    ],
@@ -5856,7 +5857,7 @@
     "aws",
     "finops",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "proxies": {
@@ -5869,9 +5870,9 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/08-services/06-proxies.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "experiments",
-    "networking",
+    "get-started-networking",
     "apis",
     "kubernetes-production",
     "service-mesh"
@@ -5879,13 +5880,13 @@
    "backlinks": [
     "devops",
     "intro",
-    "networking",
+    "get-started-networking",
     "apis",
     "caching",
     "service-mesh",
     "authentication",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "service-mesh": {
@@ -5899,10 +5900,10 @@
    "embeds": [],
    "links": [
     "deployment-strategies",
-    "topics",
+    "devops-topics",
     "proxies",
     "kubernetes-production",
-    "security"
+    "devops-security"
    ],
    "backlinks": [
     "devops",
@@ -5910,7 +5911,7 @@
     "proxies",
     "authentication",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "observability": {
@@ -5945,7 +5946,7 @@
    "embeds": [],
    "links": [
     "sre",
-    "topics",
+    "devops-topics",
     "lab",
     "experiments",
     "metrics",
@@ -5964,7 +5965,7 @@
     "sre",
     "experiments",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "metrics": {
@@ -5977,7 +5978,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/09-observability/02-metrics.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "lab",
     "experiments"
    ],
@@ -5985,7 +5986,7 @@
     "devops",
     "observability-concepts",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "monitoring": {
@@ -5998,13 +5999,13 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/09-observability/03-monitoring.summary.md",
    "embeds": [],
    "links": [
-    "topics"
+    "devops-topics"
    ],
    "backlinks": [
     "devops",
     "observability-concepts",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "loki": {
@@ -6017,7 +6018,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/09-observability/04-loki.summary.md",
    "embeds": [],
    "links": [
-    "topics"
+    "devops-topics"
    ],
    "backlinks": [
     "devops",
@@ -6025,11 +6026,11 @@
     "search",
     "observability-concepts",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
-  "security": {
-   "id": "security",
+  "devops-security": {
+   "id": "devops-security",
    "title": "Security",
    "emoji": "📑",
    "description": "Security as part of everyday DevOps work: access, secrets, the supply chain, and how users and services prove who they are.",
@@ -6049,7 +6050,7 @@
    ],
    "backlinks": [
     "intro",
-    "networking",
+    "get-started-networking",
     "service-mesh",
     "roadmap"
    ]
@@ -6061,12 +6062,12 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/10-security/devsecops.md",
    "kind": "summary",
-   "parent": "security",
+   "parent": "devops-security",
    "path": "content/tree/05-tech/01-software-development/02-devops/10-security/01-devsecops.summary.md",
    "embeds": [],
    "links": [
     "authentication",
-    "topics",
+    "devops-topics",
     "cloud-concepts",
     "ci-cd",
     "kubernetes-production"
@@ -6076,10 +6077,10 @@
     "docker",
     "ci-cd",
     "artifacts",
-    "security",
+    "devops-security",
     "authentication",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "authentication": {
@@ -6089,7 +6090,7 @@
    "lang": "en",
    "source": "blearning/tech/software-development/devops/10-security/authentication.md",
    "kind": "summary",
-   "parent": "security",
+   "parent": "devops-security",
    "path": "content/tree/05-tech/01-software-development/02-devops/10-security/02-authentication.summary.md",
    "embeds": [],
    "links": [
@@ -6099,18 +6100,18 @@
     "devsecops",
     "instructions",
     "lab",
-    "topics",
+    "devops-topics",
     "apis",
-    "networking",
+    "get-started-networking",
     "service-mesh"
    ],
    "backlinks": [
     "devops",
     "apis",
-    "security",
+    "devops-security",
     "devsecops",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "reliability": {
@@ -6142,7 +6143,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/11-reliability/01-sre.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "experiments",
     "observability-concepts",
     "operations",
@@ -6155,7 +6156,7 @@
     "operations",
     "observability-concepts",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "finops": {
@@ -6168,7 +6169,7 @@
    "path": "content/tree/05-tech/01-software-development/02-devops/11-reliability/02-finops.summary.md",
    "embeds": [],
    "links": [
-    "topics",
+    "devops-topics",
     "cloud-concepts",
     "object-storage"
    ],
@@ -6179,7 +6180,7 @@
     "object-storage",
     "lab-cloud",
     "roadmap",
-    "topics"
+    "devops-topics"
    ]
   },
   "exercise": {
@@ -6261,7 +6262,7 @@
     "infrastructure-as-code",
     "code",
     "delivery",
-    "databases",
+    "devops-databases",
     "services",
     "observability",
     "reliability",
@@ -6273,7 +6274,7 @@
     "devops",
     "intro",
     "linux",
-    "networking",
+    "get-started-networking",
     "linux-internals",
     "docker",
     "kubernetes",
@@ -6385,7 +6386,7 @@
    ],
    "backlinks": [
     "devops",
-    "networking",
+    "get-started-networking",
     "artifacts",
     "lab",
     "pulumi",
@@ -6488,7 +6489,7 @@
     "docker",
     "proxies",
     "caching",
-    "networking",
+    "get-started-networking",
     "apis",
     "cloud-concepts",
     "aws",
@@ -6531,18 +6532,18 @@
     "authentication",
     "finops",
     "experiments",
-    "databases",
+    "devops-databases",
     "services",
-    "security"
+    "devops-security"
    ],
    "backlinks": [
     "devops",
     "intro",
-    "topics"
+    "devops-topics"
    ]
   },
-  "topics": {
-   "id": "topics",
+  "devops-topics": {
+   "id": "devops-topics",
    "title": "Topics to know",
    "lang": "en",
    "source": "blearning/tech/software-development/devops/topics.md",
@@ -6555,7 +6556,7 @@
     "intro",
     "linux",
     "linux-internals",
-    "networking",
+    "get-started-networking",
     "docker",
     "kubernetes",
     "kubernetes-production",
@@ -6603,7 +6604,7 @@
     "devops",
     "intro",
     "linux",
-    "networking",
+    "get-started-networking",
     "linux-internals",
     "docker",
     "kubernetes",
@@ -7134,6 +7135,3095 @@
    "embeds": [],
    "links": []
   },
+  "openu-cs": {
+   "id": "openu-cs",
+   "title": "האוניברסיטה הפתוחה - מדעי המחשב",
+   "emoji": "🏛️",
+   "source": "blearning/openu-cs",
+   "kind": "container",
+   "parent": "home",
+   "path": "content/tree/08-openu/",
+   "children": [
+    "data-science-workshop",
+    "defensive-programming",
+    "advanced-java",
+    "programming-languages",
+    "software-tests",
+    "linear-1",
+    "linear-2",
+    "algorithms",
+    "openu-cs-probability",
+    "infi-1",
+    "infi-2",
+    "logic",
+    "artificial-intelligence",
+    "data-structures-algorithms",
+    "computational-models",
+    "openu-cs-databases",
+    "operating-systems",
+    "discrete"
+   ],
+   "intro": "content/tree/08-openu/_intro.md",
+   "links": []
+  },
+  "data-science-workshop": {
+   "id": "data-science-workshop",
+   "title": "Data Science in Python — Hands-on Notes",
+   "emoji": "📘",
+   "lang": "en",
+   "source": "blearning/openu-cs/data-science-workshop",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/01-data-science-workshop/",
+   "children": [
+    "introduction-the-ideas-and-the",
+    "the-notebooks",
+    "environment"
+   ],
+   "intro": "content/tree/08-openu/01-data-science-workshop/_intro.md",
+   "links": []
+  },
+  "introduction-the-ideas-and-the": {
+   "id": "introduction-the-ideas-and-the",
+   "title": "Introduction — the ideas and the vocabulary",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/data-science-workshop/01-introduction-the-ideas-and-the",
+   "kind": "container",
+   "parent": "data-science-workshop",
+   "path": "content/tree/08-openu/01-data-science-workshop/01-introduction-the-ideas-and-the/",
+   "children": [],
+   "intro": "content/tree/08-openu/01-data-science-workshop/01-introduction-the-ideas-and-the/_intro.md",
+   "links": []
+  },
+  "the-notebooks": {
+   "id": "the-notebooks",
+   "title": "The notebooks",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/data-science-workshop/02-the-notebooks",
+   "kind": "container",
+   "parent": "data-science-workshop",
+   "path": "content/tree/08-openu/01-data-science-workshop/02-the-notebooks/",
+   "children": [],
+   "intro": "content/tree/08-openu/01-data-science-workshop/02-the-notebooks/_intro.md",
+   "links": []
+  },
+  "environment": {
+   "id": "environment",
+   "title": "Environment",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/data-science-workshop/03-environment",
+   "kind": "container",
+   "parent": "data-science-workshop",
+   "path": "content/tree/08-openu/01-data-science-workshop/03-environment/",
+   "children": [],
+   "intro": "content/tree/08-openu/01-data-science-workshop/03-environment/_intro.md",
+   "links": []
+  },
+  "defensive-programming": {
+   "id": "defensive-programming",
+   "title": "Defensive Programming",
+   "emoji": "📘",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/02-defensive-programming/",
+   "children": [
+    "system-design",
+    "object-oriented-programming-oop",
+    "c-cpp",
+    "python",
+    "defensive-programming-networking",
+    "sql",
+    "cloud-computing",
+    "defensive-programming-security",
+    "mitigations",
+    "encryption",
+    "tls-ssl-more-information",
+    "surprising"
+   ],
+   "intro": "content/tree/08-openu/02-defensive-programming/_intro.md",
+   "links": []
+  },
+  "system-design": {
+   "id": "system-design",
+   "title": "System Design",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/01-system-design",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/01-system-design/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/01-system-design/_intro.md",
+   "links": []
+  },
+  "object-oriented-programming-oop": {
+   "id": "object-oriented-programming-oop",
+   "title": "Object-Oriented Programming (OOP)",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/02-object-oriented-programming-oop",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/02-object-oriented-programming-oop/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/02-object-oriented-programming-oop/_intro.md",
+   "links": []
+  },
+  "c-cpp": {
+   "id": "c-cpp",
+   "title": "C++ (Cpp)",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/03-c-cpp",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/03-c-cpp/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/03-c-cpp/_intro.md",
+   "links": []
+  },
+  "python": {
+   "id": "python",
+   "title": "Python",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/04-python",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/04-python/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/04-python/_intro.md",
+   "links": []
+  },
+  "defensive-programming-networking": {
+   "id": "defensive-programming-networking",
+   "title": "Networking",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/05-networking",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/05-networking/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/05-networking/_intro.md",
+   "links": []
+  },
+  "sql": {
+   "id": "sql",
+   "title": "SQL",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/06-sql",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/06-sql/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/06-sql/_intro.md",
+   "links": []
+  },
+  "cloud-computing": {
+   "id": "cloud-computing",
+   "title": "Cloud Computing",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/07-cloud-computing",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/07-cloud-computing/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/07-cloud-computing/_intro.md",
+   "links": []
+  },
+  "defensive-programming-security": {
+   "id": "defensive-programming-security",
+   "title": "Security",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/08-security",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/08-security/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/08-security/_intro.md",
+   "links": []
+  },
+  "mitigations": {
+   "id": "mitigations",
+   "title": "Mitigations",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/09-mitigations",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/09-mitigations/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/09-mitigations/_intro.md",
+   "links": []
+  },
+  "encryption": {
+   "id": "encryption",
+   "title": "Encryption",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/10-encryption",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/10-encryption/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/10-encryption/_intro.md",
+   "links": []
+  },
+  "tls-ssl-more-information": {
+   "id": "tls-ssl-more-information",
+   "title": "TLS / SSL More Information",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/11-tls-ssl-more-information",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/11-tls-ssl-more-information/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/11-tls-ssl-more-information/_intro.md",
+   "links": []
+  },
+  "surprising": {
+   "id": "surprising",
+   "title": "Surprising",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/defensive-programming/12-surprising",
+   "kind": "container",
+   "parent": "defensive-programming",
+   "path": "content/tree/08-openu/02-defensive-programming/12-surprising/",
+   "children": [],
+   "intro": "content/tree/08-openu/02-defensive-programming/12-surprising/_intro.md",
+   "links": []
+  },
+  "advanced-java": {
+   "id": "advanced-java",
+   "title": "Java 8 Cheatsheet",
+   "emoji": "📘",
+   "lang": "en",
+   "source": "blearning/openu-cs/advanced-java",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/03-advanced-java/",
+   "children": [
+    "general",
+    "gui",
+    "generic",
+    "concurrency",
+    "network"
+   ]
+  },
+  "general": {
+   "id": "general",
+   "title": "General",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/advanced-java/01-general",
+   "kind": "container",
+   "parent": "advanced-java",
+   "path": "content/tree/08-openu/03-advanced-java/01-general/",
+   "children": [],
+   "intro": "content/tree/08-openu/03-advanced-java/01-general/_intro.md",
+   "links": []
+  },
+  "gui": {
+   "id": "gui",
+   "title": "GUI",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/advanced-java/02-gui",
+   "kind": "container",
+   "parent": "advanced-java",
+   "path": "content/tree/08-openu/03-advanced-java/02-gui/",
+   "children": [],
+   "intro": "content/tree/08-openu/03-advanced-java/02-gui/_intro.md",
+   "links": []
+  },
+  "generic": {
+   "id": "generic",
+   "title": "Generic",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/advanced-java/03-generic",
+   "kind": "container",
+   "parent": "advanced-java",
+   "path": "content/tree/08-openu/03-advanced-java/03-generic/",
+   "children": [],
+   "intro": "content/tree/08-openu/03-advanced-java/03-generic/_intro.md",
+   "links": []
+  },
+  "concurrency": {
+   "id": "concurrency",
+   "title": "Concurrency",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/advanced-java/04-concurrency",
+   "kind": "container",
+   "parent": "advanced-java",
+   "path": "content/tree/08-openu/03-advanced-java/04-concurrency/",
+   "children": [],
+   "intro": "content/tree/08-openu/03-advanced-java/04-concurrency/_intro.md",
+   "links": []
+  },
+  "network": {
+   "id": "network",
+   "title": "Network",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/advanced-java/05-network",
+   "kind": "container",
+   "parent": "advanced-java",
+   "path": "content/tree/08-openu/03-advanced-java/05-network/",
+   "children": [],
+   "intro": "content/tree/08-openu/03-advanced-java/05-network/_intro.md",
+   "links": []
+  },
+  "programming-languages": {
+   "id": "programming-languages",
+   "title": "Programming Languages",
+   "emoji": "📘",
+   "lang": "en",
+   "source": "blearning/openu-cs/programming-languages",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/04-programming-languages/",
+   "children": [
+    "learning-the-course",
+    "preparing-for-the-exam",
+    "appendix-variants-optimizations",
+    "features"
+   ],
+   "intro": "content/tree/08-openu/04-programming-languages/_intro.md",
+   "links": [
+    "features"
+   ]
+  },
+  "learning-the-course": {
+   "id": "learning-the-course",
+   "title": "Learning the course",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/programming-languages/01-learning-the-course",
+   "kind": "container",
+   "parent": "programming-languages",
+   "path": "content/tree/08-openu/04-programming-languages/01-learning-the-course/",
+   "children": [],
+   "intro": "content/tree/08-openu/04-programming-languages/01-learning-the-course/_intro.md",
+   "links": []
+  },
+  "preparing-for-the-exam": {
+   "id": "preparing-for-the-exam",
+   "title": "Preparing for the exam",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/programming-languages/02-preparing-for-the-exam",
+   "kind": "container",
+   "parent": "programming-languages",
+   "path": "content/tree/08-openu/04-programming-languages/02-preparing-for-the-exam/",
+   "children": [],
+   "intro": "content/tree/08-openu/04-programming-languages/02-preparing-for-the-exam/_intro.md",
+   "links": [
+    "features"
+   ]
+  },
+  "appendix-variants-optimizations": {
+   "id": "appendix-variants-optimizations",
+   "title": "Appendix — variants & optimizations",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/programming-languages/03-appendix-variants-optimizations",
+   "kind": "container",
+   "parent": "programming-languages",
+   "path": "content/tree/08-openu/04-programming-languages/03-appendix-variants-optimizations/",
+   "children": [],
+   "intro": "content/tree/08-openu/04-programming-languages/03-appendix-variants-optimizations/_intro.md",
+   "links": []
+  },
+  "features": {
+   "id": "features",
+   "title": "Feature catalogue",
+   "lang": "en",
+   "source": "blearning/openu-cs/programming-languages/features.md",
+   "kind": "summary",
+   "parent": "programming-languages",
+   "path": "content/tree/08-openu/04-programming-languages/04-features.summary.md",
+   "embeds": [],
+   "links": [],
+   "backlinks": [
+    "programming-languages",
+    "preparing-for-the-exam"
+   ]
+  },
+  "software-tests": {
+   "id": "software-tests",
+   "title": "Software Tests",
+   "emoji": "📘",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/05-software-tests/",
+   "children": [
+    "software-tests-topics",
+    "1-mutation-testing",
+    "2-control-flow-coverage-criteria",
+    "3-data-flow-testing",
+    "4-subsumption-master-cheat-sheet",
+    "5-combinatorial-pairwise-testing-aetg",
+    "6-symbolic-execution",
+    "7-concolic-testing-dart-cute",
+    "8-fsm-based-testing-uio-ds-w-set",
+    "9-black-box-techniques-ecp-bva-decision",
+    "10-junit-tooling-reference-pitest-jacoco"
+   ],
+   "intro": "content/tree/08-openu/05-software-tests/_intro.md",
+   "links": []
+  },
+  "software-tests-topics": {
+   "id": "software-tests-topics",
+   "title": "Topics",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/01-topics",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/01-topics/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/01-topics/_intro.md",
+   "links": []
+  },
+  "1-mutation-testing": {
+   "id": "1-mutation-testing",
+   "title": "1. Mutation Testing",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/02-1-mutation-testing",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/02-1-mutation-testing/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/02-1-mutation-testing/_intro.md",
+   "links": []
+  },
+  "2-control-flow-coverage-criteria": {
+   "id": "2-control-flow-coverage-criteria",
+   "title": "2. Control Flow & Coverage Criteria",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/03-2-control-flow-coverage-criteria",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/03-2-control-flow-coverage-criteria/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/03-2-control-flow-coverage-criteria/_intro.md",
+   "links": []
+  },
+  "3-data-flow-testing": {
+   "id": "3-data-flow-testing",
+   "title": "3. Data Flow Testing",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/04-3-data-flow-testing",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/04-3-data-flow-testing/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/04-3-data-flow-testing/_intro.md",
+   "links": []
+  },
+  "4-subsumption-master-cheat-sheet": {
+   "id": "4-subsumption-master-cheat-sheet",
+   "title": "4. Subsumption — Master Cheat Sheet",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/05-4-subsumption-master-cheat-sheet",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/05-4-subsumption-master-cheat-sheet/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/05-4-subsumption-master-cheat-sheet/_intro.md",
+   "links": []
+  },
+  "5-combinatorial-pairwise-testing-aetg": {
+   "id": "5-combinatorial-pairwise-testing-aetg",
+   "title": "5. Combinatorial / Pairwise Testing (AETG & IPO/IPOG)",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/06-5-combinatorial-pairwise-testing-aetg",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/06-5-combinatorial-pairwise-testing-aetg/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/06-5-combinatorial-pairwise-testing-aetg/_intro.md",
+   "links": []
+  },
+  "6-symbolic-execution": {
+   "id": "6-symbolic-execution",
+   "title": "6. Symbolic Execution",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/07-6-symbolic-execution",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/07-6-symbolic-execution/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/07-6-symbolic-execution/_intro.md",
+   "links": []
+  },
+  "7-concolic-testing-dart-cute": {
+   "id": "7-concolic-testing-dart-cute",
+   "title": "7. Concolic Testing (DART & CUTE)",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/08-7-concolic-testing-dart-cute",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/08-7-concolic-testing-dart-cute/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/08-7-concolic-testing-dart-cute/_intro.md",
+   "links": []
+  },
+  "8-fsm-based-testing-uio-ds-w-set": {
+   "id": "8-fsm-based-testing-uio-ds-w-set",
+   "title": "8. FSM-based Testing (UIO, DS, W-set)",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/09-8-fsm-based-testing-uio-ds-w-set",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/09-8-fsm-based-testing-uio-ds-w-set/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/09-8-fsm-based-testing-uio-ds-w-set/_intro.md",
+   "links": []
+  },
+  "9-black-box-techniques-ecp-bva-decision": {
+   "id": "9-black-box-techniques-ecp-bva-decision",
+   "title": "9. Black-box Techniques (ECP, BVA, Decision Tables, Domain)",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/10-9-black-box-techniques-ecp-bva-decision",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/10-9-black-box-techniques-ecp-bva-decision/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/10-9-black-box-techniques-ecp-bva-decision/_intro.md",
+   "links": []
+  },
+  "10-junit-tooling-reference-pitest-jacoco": {
+   "id": "10-junit-tooling-reference-pitest-jacoco",
+   "title": "10. JUnit & Tooling Reference (Pitest, JaCoCo)",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/software-tests/11-10-junit-tooling-reference-pitest-jacoco",
+   "kind": "container",
+   "parent": "software-tests",
+   "path": "content/tree/08-openu/05-software-tests/11-10-junit-tooling-reference-pitest-jacoco/",
+   "children": [],
+   "intro": "content/tree/08-openu/05-software-tests/11-10-junit-tooling-reference-pitest-jacoco/_intro.md",
+   "links": []
+  },
+  "linear-1": {
+   "id": "linear-1",
+   "title": "אלגברה לינארית 1",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/linear-1",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/06-linear-1/",
+   "children": [
+    "linear-1-chapter-01",
+    "linear-1-chapter-02",
+    "linear-1-chapter-03",
+    "linear-1-chapter-04",
+    "linear-1-chapter-05",
+    "linear-1-chapter-06",
+    "linear-1-chapter-07",
+    "linear-1-chapter-08",
+    "linear-1-chapter-09",
+    "linear-1-chapter-10",
+    "linear-1-chapter-11",
+    "linear-1-chapter-12",
+    "linear-1-chapter-13",
+    "linear-1-chapter-14",
+    "linear-1-chapter-15",
+    "linear-1-chapter-16",
+    "linear-1-chapter-17",
+    "linear-1-chapter-18"
+   ],
+   "intro": "content/tree/08-openu/06-linear-1/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-01": {
+   "id": "linear-1-chapter-01",
+   "title": "פרקי הכנה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/01-chapter-01",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-02": {
+   "id": "linear-1-chapter-02",
+   "title": "כרך א'",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/02-chapter-02",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/02-chapter-02/",
+   "children": []
+  },
+  "linear-1-chapter-03": {
+   "id": "linear-1-chapter-03",
+   "title": "פרק 1 - מערכות משוואות לינאריות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/03-chapter-03",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-04": {
+   "id": "linear-1-chapter-04",
+   "title": "פרק 2 - המרחב $F^{n}$",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/04-chapter-04",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-05": {
+   "id": "linear-1-chapter-05",
+   "title": "פרק 3 - מטריצות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/05-chapter-05",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-06": {
+   "id": "linear-1-chapter-06",
+   "title": "פרק 4 - דטרמיננטות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/06-chapter-06",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-07": {
+   "id": "linear-1-chapter-07",
+   "title": "כרך ב'",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/07-chapter-07",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/07-chapter-07/",
+   "children": []
+  },
+  "linear-1-chapter-08": {
+   "id": "linear-1-chapter-08",
+   "title": "פרק 5 - שדות סופיים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/08-chapter-08",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-09": {
+   "id": "linear-1-chapter-09",
+   "title": "פרק 6 - מרוכבים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/09-chapter-09",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-10": {
+   "id": "linear-1-chapter-10",
+   "title": "פרק 7 - מרחבים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/10-chapter-10",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/10-chapter-10/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-11": {
+   "id": "linear-1-chapter-11",
+   "title": "טענות עזר",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/11-chapter-11",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/11-chapter-11/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/11-chapter-11/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-12": {
+   "id": "linear-1-chapter-12",
+   "title": "פרק 8 - בסיסים ותורת הממד",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/12-chapter-12",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/12-chapter-12/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/12-chapter-12/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-13": {
+   "id": "linear-1-chapter-13",
+   "title": "כרך ג'",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/13-chapter-13",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/13-chapter-13/",
+   "children": []
+  },
+  "linear-1-chapter-14": {
+   "id": "linear-1-chapter-14",
+   "title": "פרק 9 - העתקות לינאריות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/14-chapter-14",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/14-chapter-14/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/14-chapter-14/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-15": {
+   "id": "linear-1-chapter-15",
+   "title": "פרק 10 - ייצוג העתקות באמצעות מטריצות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/15-chapter-15",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/15-chapter-15/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/15-chapter-15/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-16": {
+   "id": "linear-1-chapter-16",
+   "title": "פרק 11 - מרחבים עצמיים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/16-chapter-16",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/16-chapter-16/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/16-chapter-16/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-17": {
+   "id": "linear-1-chapter-17",
+   "title": "פרק 12 - המכפלה הסקלארית",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/17-chapter-17",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/17-chapter-17/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/17-chapter-17/_intro.md",
+   "links": []
+  },
+  "linear-1-chapter-18": {
+   "id": "linear-1-chapter-18",
+   "title": "שונות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-1/18-chapter-18",
+   "kind": "container",
+   "parent": "linear-1",
+   "path": "content/tree/08-openu/06-linear-1/18-chapter-18/",
+   "children": [],
+   "intro": "content/tree/08-openu/06-linear-1/18-chapter-18/_intro.md",
+   "links": []
+  },
+  "linear-2": {
+   "id": "linear-2",
+   "title": "אלגברה לינארית 2",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/linear-2",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/07-linear-2/",
+   "children": [
+    "linear-2-chapter-01",
+    "linear-2-chapter-02",
+    "linear-2-chapter-03",
+    "linear-2-chapter-04",
+    "linear-2-chapter-05",
+    "linear-2-chapter-06",
+    "linear-2-chapter-07",
+    "linear-2-chapter-08",
+    "linear-2-chapter-09",
+    "linear-2-chapter-10",
+    "linear-2-chapter-11",
+    "linear-2-chapter-12"
+   ],
+   "intro": "content/tree/08-openu/07-linear-2/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-01": {
+   "id": "linear-2-chapter-01",
+   "title": "הערות מלינארית 1",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/01-chapter-01",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-02": {
+   "id": "linear-2-chapter-02",
+   "title": "פרק 1 - מכפלה פנימית",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/02-chapter-02",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-03": {
+   "id": "linear-2-chapter-03",
+   "title": "פרק 2 - העתקות במרחבי מכפלה פנימית",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/03-chapter-03",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-04": {
+   "id": "linear-2-chapter-04",
+   "title": "פרק 3 - לכסון אוניטרי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/04-chapter-04",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-05": {
+   "id": "linear-2-chapter-05",
+   "title": "פרק 4 - תבניות ריבועיות ובילינאריות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/05-chapter-05",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-06": {
+   "id": "linear-2-chapter-06",
+   "title": "5 - תבניות בהצגה אלכסונית",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/06-chapter-06",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-07": {
+   "id": "linear-2-chapter-07",
+   "title": "פרק 6 - תבניות ריבועיות ממשיות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/07-chapter-07",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-08": {
+   "id": "linear-2-chapter-08",
+   "title": "פרק 7 - עוד על פולינומים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/08-chapter-08",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-09": {
+   "id": "linear-2-chapter-09",
+   "title": "פרק 8 - שילוש מטריצות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/09-chapter-09",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-10": {
+   "id": "linear-2-chapter-10",
+   "title": "פרק 9 - משפט קיילי המילטון והפולינום המינימי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/10-chapter-10",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/10-chapter-10/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-11": {
+   "id": "linear-2-chapter-11",
+   "title": "פרק 10 - הפירוק הפרימרי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/11-chapter-11",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/11-chapter-11/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/11-chapter-11/_intro.md",
+   "links": []
+  },
+  "linear-2-chapter-12": {
+   "id": "linear-2-chapter-12",
+   "title": "11 - צורת ז'ורדן",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/linear-2/12-chapter-12",
+   "kind": "container",
+   "parent": "linear-2",
+   "path": "content/tree/08-openu/07-linear-2/12-chapter-12/",
+   "children": [],
+   "intro": "content/tree/08-openu/07-linear-2/12-chapter-12/_intro.md",
+   "links": []
+  },
+  "algorithms": {
+   "id": "algorithms",
+   "title": "אלגוריתמים",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/algorithms",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/08-algorithms/",
+   "children": [
+    "algorithms-chapter-01",
+    "algorithms-chapter-02",
+    "algorithms-chapter-03",
+    "algorithms-chapter-04",
+    "algorithms-chapter-05",
+    "algorithms-chapter-06",
+    "algorithms-chapter-07"
+   ],
+   "intro": "content/tree/08-openu/08-algorithms/_intro.md",
+   "links": []
+  },
+  "algorithms-chapter-01": {
+   "id": "algorithms-chapter-01",
+   "title": "פרק 1 - מבוא",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/algorithms/01-chapter-01",
+   "kind": "container",
+   "parent": "algorithms",
+   "path": "content/tree/08-openu/08-algorithms/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/08-algorithms/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "algorithms-chapter-02": {
+   "id": "algorithms-chapter-02",
+   "title": "פרק 2 - אלגוריתמים בסיסיים בגרפים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/algorithms/02-chapter-02",
+   "kind": "container",
+   "parent": "algorithms",
+   "path": "content/tree/08-openu/08-algorithms/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/08-algorithms/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "algorithms-chapter-03": {
+   "id": "algorithms-chapter-03",
+   "title": "פרק 3 - אלגוריתמים חמדניים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/algorithms/03-chapter-03",
+   "kind": "container",
+   "parent": "algorithms",
+   "path": "content/tree/08-openu/08-algorithms/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/08-algorithms/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "algorithms-chapter-04": {
+   "id": "algorithms-chapter-04",
+   "title": "פרק 4 - תכנון דינמי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/algorithms/04-chapter-04",
+   "kind": "container",
+   "parent": "algorithms",
+   "path": "content/tree/08-openu/08-algorithms/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/08-algorithms/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "algorithms-chapter-05": {
+   "id": "algorithms-chapter-05",
+   "title": "פרק 5 - הפרד ומשול",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/algorithms/05-chapter-05",
+   "kind": "container",
+   "parent": "algorithms",
+   "path": "content/tree/08-openu/08-algorithms/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/08-algorithms/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "algorithms-chapter-06": {
+   "id": "algorithms-chapter-06",
+   "title": "פרק 6 - רשתות זרימה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/algorithms/06-chapter-06",
+   "kind": "container",
+   "parent": "algorithms",
+   "path": "content/tree/08-openu/08-algorithms/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/08-algorithms/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "algorithms-chapter-07": {
+   "id": "algorithms-chapter-07",
+   "title": "הכנה למבחן",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/algorithms/07-chapter-07",
+   "kind": "container",
+   "parent": "algorithms",
+   "path": "content/tree/08-openu/08-algorithms/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/08-algorithms/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "openu-cs-probability": {
+   "id": "openu-cs-probability",
+   "title": "הסתברות",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/probability",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/09-probability/",
+   "children": [
+    "probability-chapter-01",
+    "probability-chapter-02",
+    "probability-chapter-03",
+    "probability-chapter-04",
+    "probability-chapter-05",
+    "probability-chapter-06",
+    "probability-chapter-07",
+    "probability-chapter-08",
+    "probability-chapter-09"
+   ],
+   "intro": "content/tree/08-openu/09-probability/_intro.md",
+   "links": []
+  },
+  "probability-chapter-01": {
+   "id": "probability-chapter-01",
+   "title": "פרק 1 - אנליזה קומבינטורית",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/01-chapter-01",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "probability-chapter-02": {
+   "id": "probability-chapter-02",
+   "title": "פרק 2 - אקסיומות ההסתברות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/02-chapter-02",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "probability-chapter-03": {
+   "id": "probability-chapter-03",
+   "title": "פרק 3 - הסתברות מותנית ואי-תלות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/03-chapter-03",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "probability-chapter-04": {
+   "id": "probability-chapter-04",
+   "title": "פרק 4 - משתנים מקריים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/04-chapter-04",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "probability-chapter-05": {
+   "id": "probability-chapter-05",
+   "title": "פרק 5 - משתנים מקריים רציפים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/05-chapter-05",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "probability-chapter-06": {
+   "id": "probability-chapter-06",
+   "title": "פרק 6 - משתנים מקריים מתואמים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/06-chapter-06",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "probability-chapter-07": {
+   "id": "probability-chapter-07",
+   "title": "פרק 7 - תכונות התוחלת",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/07-chapter-07",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "probability-chapter-08": {
+   "id": "probability-chapter-08",
+   "title": "פרק 8 - משפטי גבול",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/08-chapter-08",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "probability-chapter-09": {
+   "id": "probability-chapter-09",
+   "title": "למידה למבחן",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/probability/09-chapter-09",
+   "kind": "container",
+   "parent": "openu-cs-probability",
+   "path": "content/tree/08-openu/09-probability/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/09-probability/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "infi-1": {
+   "id": "infi-1",
+   "title": "חשבון אינפיניטסימלי 1",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/infi-1",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/10-infi-1/",
+   "children": [
+    "infi-1-chapter-01",
+    "infi-1-chapter-02",
+    "infi-1-chapter-03",
+    "infi-1-chapter-04",
+    "infi-1-chapter-05",
+    "infi-1-chapter-06",
+    "infi-1-chapter-07",
+    "infi-1-chapter-08"
+   ],
+   "intro": "content/tree/08-openu/10-infi-1/_intro.md",
+   "links": []
+  },
+  "infi-1-chapter-01": {
+   "id": "infi-1-chapter-01",
+   "title": "פרק 1 - המספרים הממשיים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-1/01-chapter-01",
+   "kind": "container",
+   "parent": "infi-1",
+   "path": "content/tree/08-openu/10-infi-1/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/10-infi-1/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "infi-1-chapter-02": {
+   "id": "infi-1-chapter-02",
+   "title": "פרק 2 - סדרות וגבולות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-1/02-chapter-02",
+   "kind": "container",
+   "parent": "infi-1",
+   "path": "content/tree/08-openu/10-infi-1/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/10-infi-1/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "infi-1-chapter-03": {
+   "id": "infi-1-chapter-03",
+   "title": "פרק 3 - קבוצות וסדרות חסומות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-1/03-chapter-03",
+   "kind": "container",
+   "parent": "infi-1",
+   "path": "content/tree/08-openu/10-infi-1/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/10-infi-1/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "infi-1-chapter-04": {
+   "id": "infi-1-chapter-04",
+   "title": "פרק 4 - פונקציות ממשיות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-1/04-chapter-04",
+   "kind": "container",
+   "parent": "infi-1",
+   "path": "content/tree/08-openu/10-infi-1/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/10-infi-1/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "infi-1-chapter-05": {
+   "id": "infi-1-chapter-05",
+   "title": "פרק 5 - רציפות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-1/05-chapter-05",
+   "kind": "container",
+   "parent": "infi-1",
+   "path": "content/tree/08-openu/10-infi-1/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/10-infi-1/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "infi-1-chapter-06": {
+   "id": "infi-1-chapter-06",
+   "title": "פרק 6 - פונקציות מעריכיות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-1/06-chapter-06",
+   "kind": "container",
+   "parent": "infi-1",
+   "path": "content/tree/08-openu/10-infi-1/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/10-infi-1/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "infi-1-chapter-07": {
+   "id": "infi-1-chapter-07",
+   "title": "פרק 7 - הנגזרת",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-1/07-chapter-07",
+   "kind": "container",
+   "parent": "infi-1",
+   "path": "content/tree/08-openu/10-infi-1/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/10-infi-1/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "infi-1-chapter-08": {
+   "id": "infi-1-chapter-08",
+   "title": "פרק 8 - תכונות של פונקציות גזירות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-1/08-chapter-08",
+   "kind": "container",
+   "parent": "infi-1",
+   "path": "content/tree/08-openu/10-infi-1/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/10-infi-1/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "infi-2": {
+   "id": "infi-2",
+   "title": "חשבון אינפיניטסימלי 2",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/infi-2",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/11-infi-2/",
+   "children": [
+    "infi-2-chapter-01",
+    "infi-2-chapter-02",
+    "infi-2-chapter-03",
+    "infi-2-chapter-04",
+    "infi-2-chapter-05",
+    "infi-2-chapter-06",
+    "infi-2-chapter-07",
+    "infi-2-chapter-08"
+   ],
+   "intro": "content/tree/08-openu/11-infi-2/_intro.md",
+   "links": []
+  },
+  "infi-2-chapter-01": {
+   "id": "infi-2-chapter-01",
+   "title": "חזרה למבחן",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-2/01-chapter-01",
+   "kind": "container",
+   "parent": "infi-2",
+   "path": "content/tree/08-openu/11-infi-2/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/11-infi-2/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "infi-2-chapter-02": {
+   "id": "infi-2-chapter-02",
+   "title": "אינפי 1 - כללים חשובים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-2/02-chapter-02",
+   "kind": "container",
+   "parent": "infi-2",
+   "path": "content/tree/08-openu/11-infi-2/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/11-infi-2/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "infi-2-chapter-03": {
+   "id": "infi-2-chapter-03",
+   "title": "פרק 1 - האינטגרל המסוים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-2/03-chapter-03",
+   "kind": "container",
+   "parent": "infi-2",
+   "path": "content/tree/08-openu/11-infi-2/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/11-infi-2/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "infi-2-chapter-04": {
+   "id": "infi-2-chapter-04",
+   "title": "פרק 2 - שיטות אינטגרציה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-2/04-chapter-04",
+   "kind": "container",
+   "parent": "infi-2",
+   "path": "content/tree/08-openu/11-infi-2/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/11-infi-2/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "infi-2-chapter-05": {
+   "id": "infi-2-chapter-05",
+   "title": "פרק 3",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-2/05-chapter-05",
+   "kind": "container",
+   "parent": "infi-2",
+   "path": "content/tree/08-openu/11-infi-2/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/11-infi-2/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "infi-2-chapter-06": {
+   "id": "infi-2-chapter-06",
+   "title": "פרק 4",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-2/06-chapter-06",
+   "kind": "container",
+   "parent": "infi-2",
+   "path": "content/tree/08-openu/11-infi-2/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/11-infi-2/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "infi-2-chapter-07": {
+   "id": "infi-2-chapter-07",
+   "title": "פרק 5",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-2/07-chapter-07",
+   "kind": "container",
+   "parent": "infi-2",
+   "path": "content/tree/08-openu/11-infi-2/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/11-infi-2/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "infi-2-chapter-08": {
+   "id": "infi-2-chapter-08",
+   "title": "פרק 6",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/infi-2/08-chapter-08",
+   "kind": "container",
+   "parent": "infi-2",
+   "path": "content/tree/08-openu/11-infi-2/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/11-infi-2/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "logic": {
+   "id": "logic",
+   "title": "לוגיקה",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/logic",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/12-logic/",
+   "children": [
+    "logic-chapter-01",
+    "logic-chapter-02",
+    "logic-chapter-03",
+    "logic-chapter-04",
+    "logic-chapter-05",
+    "logic-chapter-06",
+    "logic-chapter-07",
+    "logic-chapter-08",
+    "logic-chapter-09",
+    "logic-chapter-10",
+    "logic-chapter-11",
+    "logic-chapter-12"
+   ],
+   "intro": "content/tree/08-openu/12-logic/_intro.md",
+   "links": []
+  },
+  "logic-chapter-01": {
+   "id": "logic-chapter-01",
+   "title": "תכנית הקורס",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/01-chapter-01",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "logic-chapter-02": {
+   "id": "logic-chapter-02",
+   "title": "פרק 1 - לוגיקה ושפה פורמלית",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/02-chapter-02",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "logic-chapter-03": {
+   "id": "logic-chapter-03",
+   "title": "פרק 2 - לוגיקה פסוקית - התחביר",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/03-chapter-03",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "logic-chapter-04": {
+   "id": "logic-chapter-04",
+   "title": "הערות שלי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/04-chapter-04",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "logic-chapter-05": {
+   "id": "logic-chapter-05",
+   "title": "פרק 3 - לוגיקה פסוקית - הפירוש",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/05-chapter-05",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "logic-chapter-06": {
+   "id": "logic-chapter-06",
+   "title": "פרק 4 - לוגיקה פסוקית - תורת ההוכחה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/06-chapter-06",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "logic-chapter-07": {
+   "id": "logic-chapter-07",
+   "title": "פרק 5 - שפת היחסים – תחביר ופירוש",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/07-chapter-07",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "logic-chapter-08": {
+   "id": "logic-chapter-08",
+   "title": "פרק 6 - תחשיב, משפט שלמות ומבוא לתורת המודלים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/08-chapter-08",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "logic-chapter-09": {
+   "id": "logic-chapter-09",
+   "title": "פרק 7 - המספרים הטבעיים ולוגיקת היחסים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/09-chapter-09",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "logic-chapter-10": {
+   "id": "logic-chapter-10",
+   "title": "פרק 8 - מבנים שתחומם שמות בשפה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/10-chapter-10",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/10-chapter-10/_intro.md",
+   "links": []
+  },
+  "logic-chapter-11": {
+   "id": "logic-chapter-11",
+   "title": "פרק 9 - לוגיקות אחרות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/11-chapter-11",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/11-chapter-11/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/11-chapter-11/_intro.md",
+   "links": []
+  },
+  "logic-chapter-12": {
+   "id": "logic-chapter-12",
+   "title": "טעויות / מסקנות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/logic/12-chapter-12",
+   "kind": "container",
+   "parent": "logic",
+   "path": "content/tree/08-openu/12-logic/12-chapter-12/",
+   "children": [],
+   "intro": "content/tree/08-openu/12-logic/12-chapter-12/_intro.md",
+   "links": []
+  },
+  "artificial-intelligence": {
+   "id": "artificial-intelligence",
+   "title": "מבוא לבינה מלאכותית",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/artificial-intelligence",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/13-artificial-intelligence/",
+   "children": [
+    "artificial-intelligence-chapter-01",
+    "artificial-intelligence-chapter-02",
+    "artificial-intelligence-chapter-03",
+    "artificial-intelligence-chapter-04",
+    "artificial-intelligence-chapter-05",
+    "artificial-intelligence-chapter-06",
+    "artificial-intelligence-chapter-07",
+    "artificial-intelligence-chapter-08",
+    "artificial-intelligence-chapter-09",
+    "artificial-intelligence-chapter-10",
+    "artificial-intelligence-chapter-11",
+    "artificial-intelligence-chapter-12",
+    "exams"
+   ],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-01": {
+   "id": "artificial-intelligence-chapter-01",
+   "title": "נושאים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/01-chapter-01",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "artificial-intelligence-chapter-02": {
+   "id": "artificial-intelligence-chapter-02",
+   "title": "1. ניסוח בעיות חיפוש",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/02-chapter-02",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/02-chapter-02/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-03": {
+   "id": "artificial-intelligence-chapter-03",
+   "title": "2. חיפוש חסר ידע",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/03-chapter-03",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/03-chapter-03/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-04": {
+   "id": "artificial-intelligence-chapter-04",
+   "title": "3. חיפוש עם ידע ויוריסטיקות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/04-chapter-04",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/04-chapter-04/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-05": {
+   "id": "artificial-intelligence-chapter-05",
+   "title": "4. חיפוש מקומי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/05-chapter-05",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/05-chapter-05/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-06": {
+   "id": "artificial-intelligence-chapter-06",
+   "title": "5. משחקים: מינימקס וגיזום אלפא-בטא",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/06-chapter-06",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/06-chapter-06/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-07": {
+   "id": "artificial-intelligence-chapter-07",
+   "title": "6. בעיות סיפוק אילוצים (CSP)",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/07-chapter-07",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/07-chapter-07/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-08": {
+   "id": "artificial-intelligence-chapter-08",
+   "title": "7. הנמקה הסתברותית ורשתות בייסיאניות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/08-chapter-08",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/08-chapter-08/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-09": {
+   "id": "artificial-intelligence-chapter-09",
+   "title": "8. תהליכי החלטה מרקוביים (MDP)",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/09-chapter-09",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/09-chapter-09/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-10": {
+   "id": "artificial-intelligence-chapter-10",
+   "title": "9. למידה: עצי החלטה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/10-chapter-10",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/10-chapter-10/_intro.md",
+   "links": [
+    "exams"
+   ]
+  },
+  "artificial-intelligence-chapter-11": {
+   "id": "artificial-intelligence-chapter-11",
+   "title": "10. סוכנים, לוגיקה ותכנון",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/11-chapter-11",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/11-chapter-11/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/11-chapter-11/_intro.md",
+   "links": []
+  },
+  "artificial-intelligence-chapter-12": {
+   "id": "artificial-intelligence-chapter-12",
+   "title": "דף נוסחאות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/artificial-intelligence/12-chapter-12",
+   "kind": "container",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/12-chapter-12/",
+   "children": [],
+   "intro": "content/tree/08-openu/13-artificial-intelligence/12-chapter-12/_intro.md",
+   "links": []
+  },
+  "exams": {
+   "id": "exams",
+   "title": "מבוא לבינה מלאכותית - פתרונות מבחנים",
+   "source": "blearning/openu-cs/artificial-intelligence/exams.md",
+   "kind": "summary",
+   "parent": "artificial-intelligence",
+   "path": "content/tree/08-openu/13-artificial-intelligence/13-exams.summary.md",
+   "embeds": [],
+   "links": [],
+   "backlinks": [
+    "artificial-intelligence",
+    "artificial-intelligence-chapter-02",
+    "artificial-intelligence-chapter-03",
+    "artificial-intelligence-chapter-04",
+    "artificial-intelligence-chapter-05",
+    "artificial-intelligence-chapter-06",
+    "artificial-intelligence-chapter-07",
+    "artificial-intelligence-chapter-08",
+    "artificial-intelligence-chapter-09",
+    "artificial-intelligence-chapter-10"
+   ]
+  },
+  "data-structures-algorithms": {
+   "id": "data-structures-algorithms",
+   "title": "מבני נתונים ומבוא לאלגוריתמים",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/data-structures-algorithms",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/",
+   "children": [
+    "data-structures-algorithms-chapter-01",
+    "data-structures-algorithms-chapter-02",
+    "data-structures-algorithms-chapter-03",
+    "data-structures-algorithms-chapter-04",
+    "data-structures-algorithms-chapter-05",
+    "data-structures-algorithms-chapter-06",
+    "data-structures-algorithms-chapter-07",
+    "data-structures-algorithms-chapter-08",
+    "data-structures-algorithms-chapter-09",
+    "data-structures-algorithms-chapter-10",
+    "data-structures-algorithms-chapter-11",
+    "data-structures-algorithms-chapter-12",
+    "data-structures-algorithms-chapter-13",
+    "data-structures-algorithms-chapter-14",
+    "data-structures-algorithms-chapter-15",
+    "data-structures-algorithms-chapter-16",
+    "data-structures-algorithms-chapter-17"
+   ],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-01": {
+   "id": "data-structures-algorithms-chapter-01",
+   "title": "פרק 1,2 - מבוא",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/01-chapter-01",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-02": {
+   "id": "data-structures-algorithms-chapter-02",
+   "title": "פרק 3 - גידול של פונקציות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/02-chapter-02",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-03": {
+   "id": "data-structures-algorithms-chapter-03",
+   "title": "פרק  4  - נוסחאות נסיגה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/03-chapter-03",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-04": {
+   "id": "data-structures-algorithms-chapter-04",
+   "title": "פרק 5 - ניתוח הסתברותי ואלגוריתמים אקראיים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/04-chapter-04",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-05": {
+   "id": "data-structures-algorithms-chapter-05",
+   "title": "פרק 6 - מיון ערימה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/05-chapter-05",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-06": {
+   "id": "data-structures-algorithms-chapter-06",
+   "title": "פרק 7 - מיון מהיר",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/06-chapter-06",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-07": {
+   "id": "data-structures-algorithms-chapter-07",
+   "title": "פרק  8 - מיון בזמן לינארי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/07-chapter-07",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-08": {
+   "id": "data-structures-algorithms-chapter-08",
+   "title": "פרק 9 - חציונים וערכי מיקום",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/08-chapter-08",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-09": {
+   "id": "data-structures-algorithms-chapter-09",
+   "title": "פרק 10 - מבני נתונים בסיסיים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/09-chapter-09",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-10": {
+   "id": "data-structures-algorithms-chapter-10",
+   "title": "פרק 11 - טבלאות גיבוב",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/10-chapter-10",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/10-chapter-10/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-11": {
+   "id": "data-structures-algorithms-chapter-11",
+   "title": "פרק 12 - עצי חיפוש בינאריים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/11-chapter-11",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/11-chapter-11/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/11-chapter-11/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-12": {
+   "id": "data-structures-algorithms-chapter-12",
+   "title": "פרק 13 - עצים אדומים-שחורים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/12-chapter-12",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/12-chapter-12/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/12-chapter-12/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-13": {
+   "id": "data-structures-algorithms-chapter-13",
+   "title": "פרק 14 - הרחבה של מבני נתונים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/13-chapter-13",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/13-chapter-13/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/13-chapter-13/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-14": {
+   "id": "data-structures-algorithms-chapter-14",
+   "title": "רקע מתמטי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/14-chapter-14",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/14-chapter-14/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/14-chapter-14/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-15": {
+   "id": "data-structures-algorithms-chapter-15",
+   "title": "גידול של פונקציות - הוכחות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/15-chapter-15",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/15-chapter-15/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/15-chapter-15/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-16": {
+   "id": "data-structures-algorithms-chapter-16",
+   "title": "נוסחאות נסיגה - דוגמאות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/16-chapter-16",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/16-chapter-16/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/16-chapter-16/_intro.md",
+   "links": []
+  },
+  "data-structures-algorithms-chapter-17": {
+   "id": "data-structures-algorithms-chapter-17",
+   "title": "תרגול למבחן",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/data-structures-algorithms/17-chapter-17",
+   "kind": "container",
+   "parent": "data-structures-algorithms",
+   "path": "content/tree/08-openu/14-data-structures-algorithms/17-chapter-17/",
+   "children": [],
+   "intro": "content/tree/08-openu/14-data-structures-algorithms/17-chapter-17/_intro.md",
+   "links": []
+  },
+  "computational-models": {
+   "id": "computational-models",
+   "title": "מודלים חישוביים",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/computational-models",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/15-computational-models/",
+   "children": [
+    "computational-models-chapter-01",
+    "computational-models-chapter-02",
+    "computational-models-chapter-03",
+    "computational-models-chapter-04",
+    "computational-models-chapter-05",
+    "computational-models-chapter-06",
+    "computational-models-chapter-07",
+    "computational-models-chapter-08",
+    "computational-models-chapter-09",
+    "computational-models-chapter-10",
+    "computational-models-chapter-11",
+    "computational-models-chapter-12",
+    "computational-models-chapter-13",
+    "computational-models-chapter-14",
+    "computational-models-chapter-15",
+    "computational-models-chapter-16",
+    "computational-models-chapter-17",
+    "computational-models-chapter-18",
+    "chapter-19",
+    "chapter-20",
+    "chapter-21",
+    "chapter-22",
+    "chapter-23",
+    "chapter-24",
+    "chapter-25",
+    "chapter-26",
+    "chapter-27",
+    "chapter-28",
+    "formula-sheet",
+    "summary"
+   ],
+   "intro": "content/tree/08-openu/15-computational-models/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-01": {
+   "id": "computational-models-chapter-01",
+   "title": "שפות רגולריות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/01-chapter-01",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-02": {
+   "id": "computational-models-chapter-02",
+   "title": "שפות חסרות הקשר",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/02-chapter-02",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-03": {
+   "id": "computational-models-chapter-03",
+   "title": "דוגמאות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/03-chapter-03",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-04": {
+   "id": "computational-models-chapter-04",
+   "title": "מכונות טיורינג",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/04-chapter-04",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-05": {
+   "id": "computational-models-chapter-05",
+   "title": "כריעות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/05-chapter-05",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-06": {
+   "id": "computational-models-chapter-06",
+   "title": "רדוקציה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/06-chapter-06",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-07": {
+   "id": "computational-models-chapter-07",
+   "title": "סיבוכיות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/07-chapter-07",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-08": {
+   "id": "computational-models-chapter-08",
+   "title": "סגירות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/08-chapter-08",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-09": {
+   "id": "computational-models-chapter-09",
+   "title": "רדוקציה בזמן פולינומיאלי",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/09-chapter-09",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-10": {
+   "id": "computational-models-chapter-10",
+   "title": "איך מוכיחים ששפה B היא NP-שלמה?",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/10-chapter-10",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/10-chapter-10/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-11": {
+   "id": "computational-models-chapter-11",
+   "title": "כיסוי בקודקודים (VERTEX-COVER) - NP-שלמה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/11-chapter-11",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/11-chapter-11/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/11-chapter-11/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-12": {
+   "id": "computational-models-chapter-12",
+   "title": "קבוצה בלתי תלויה (INDEPENDENT-SET) - NP-שלמה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/12-chapter-12",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/12-chapter-12/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/12-chapter-12/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-13": {
+   "id": "computational-models-chapter-13",
+   "title": "כיסוי בקבוצות (SET-COVER) - NP-שלמה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/13-chapter-13",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/13-chapter-13/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/13-chapter-13/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-14": {
+   "id": "computational-models-chapter-14",
+   "title": "מסלול המילטוני בגרף מכוון (HAMPATH) - NP-שלמה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/14-chapter-14",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/14-chapter-14/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/14-chapter-14/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-15": {
+   "id": "computational-models-chapter-15",
+   "title": "סכום תת קבוצה (SUBSET-SUM) - NP-שלמה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/15-chapter-15",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/15-chapter-15/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/15-chapter-15/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-16": {
+   "id": "computational-models-chapter-16",
+   "title": "‏k-צביעה של גרף (k-COLORING) - NP-שלמה עבור k\\>=3",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/16-chapter-16",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/16-chapter-16/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/16-chapter-16/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-17": {
+   "id": "computational-models-chapter-17",
+   "title": "אריזה של קבוצות בגודל k (k-SET-PACKING) - NP-שלמה עבור k\\>=3",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/17-chapter-17",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/17-chapter-17/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/17-chapter-17/_intro.md",
+   "links": []
+  },
+  "computational-models-chapter-18": {
+   "id": "computational-models-chapter-18",
+   "title": "חצי קליקה (HALF-CLIQUE) - NP-שלמה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/18-chapter-18",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/18-chapter-18/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/18-chapter-18/_intro.md",
+   "links": []
+  },
+  "chapter-19": {
+   "id": "chapter-19",
+   "title": "פיצול קבוצות (SET-SPLITTING) - NP-שלמה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/19-chapter-19",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/19-chapter-19/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/19-chapter-19/_intro.md",
+   "links": []
+  },
+  "chapter-20": {
+   "id": "chapter-20",
+   "title": "חלוקה לקבוצות זרות (SET-PARTITION) - NP-שלמה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/20-chapter-20",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/20-chapter-20/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/20-chapter-20/_intro.md",
+   "links": []
+  },
+  "chapter-21": {
+   "id": "chapter-21",
+   "title": "3-צביעה כמעט תקינה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/21-chapter-21",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/21-chapter-21/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/21-chapter-21/_intro.md",
+   "links": []
+  },
+  "chapter-22": {
+   "id": "chapter-22",
+   "title": "סיכום בעיות ב-NP - שרשראות הרדוקציות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/22-chapter-22",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/22-chapter-22/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/22-chapter-22/_intro.md",
+   "links": []
+  },
+  "chapter-23": {
+   "id": "chapter-23",
+   "title": "סיכום",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/23-chapter-23",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/23-chapter-23/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/23-chapter-23/_intro.md",
+   "links": []
+  },
+  "chapter-24": {
+   "id": "chapter-24",
+   "title": "מבחן לדוגמה 1",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/24-chapter-24",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/24-chapter-24/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/24-chapter-24/_intro.md",
+   "links": []
+  },
+  "chapter-25": {
+   "id": "chapter-25",
+   "title": "מבחן לדוגמה 2",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/25-chapter-25",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/25-chapter-25/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/25-chapter-25/_intro.md",
+   "links": []
+  },
+  "chapter-26": {
+   "id": "chapter-26",
+   "title": "2025ב 66",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/26-chapter-26",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/26-chapter-26/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/26-chapter-26/_intro.md",
+   "links": []
+  },
+  "chapter-27": {
+   "id": "chapter-27",
+   "title": "2025 א1",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/27-chapter-27",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/27-chapter-27/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/27-chapter-27/_intro.md",
+   "links": []
+  },
+  "chapter-28": {
+   "id": "chapter-28",
+   "title": "2025 ב1",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/computational-models/28-chapter-28",
+   "kind": "container",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/28-chapter-28/",
+   "children": [],
+   "intro": "content/tree/08-openu/15-computational-models/28-chapter-28/_intro.md",
+   "links": []
+  },
+  "formula-sheet": {
+   "id": "formula-sheet",
+   "title": "מודלים חישוביים (20604) — דף נוסחאות",
+   "source": "blearning/openu-cs/computational-models/formula-sheet.md",
+   "kind": "summary",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/29-formula-sheet.summary.md",
+   "embeds": [],
+   "links": []
+  },
+  "summary": {
+   "id": "summary",
+   "title": "מודלים חישוביים (20604) — סיכום למבחן",
+   "source": "blearning/openu-cs/computational-models/summary.md",
+   "kind": "summary",
+   "parent": "computational-models",
+   "path": "content/tree/08-openu/15-computational-models/30-summary.summary.md",
+   "embeds": [],
+   "links": []
+  },
+  "openu-cs-databases": {
+   "id": "openu-cs-databases",
+   "title": "מערכות בסיסי נתונים",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/databases",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/16-databases/",
+   "children": [
+    "databases-chapter-01",
+    "databases-chapter-02",
+    "databases-chapter-03",
+    "databases-chapter-04",
+    "databases-chapter-05",
+    "databases-chapter-06",
+    "databases-chapter-07",
+    "databases-chapter-08",
+    "databases-chapter-09",
+    "databases-chapter-10",
+    "sql-examples",
+    "databases-chapter-12",
+    "databases-chapter-13"
+   ],
+   "intro": "content/tree/08-openu/16-databases/_intro.md",
+   "links": []
+  },
+  "databases-chapter-01": {
+   "id": "databases-chapter-01",
+   "title": "פרק 1 - מבוא",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/01-chapter-01",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "databases-chapter-02": {
+   "id": "databases-chapter-02",
+   "title": "פרק 2 - מודל היחסים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/02-chapter-02",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "databases-chapter-03": {
+   "id": "databases-chapter-03",
+   "title": "פרקים 3-5 - שפת SQL",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/03-chapter-03",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "databases-chapter-04": {
+   "id": "databases-chapter-04",
+   "title": "כלים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/04-chapter-04",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "databases-chapter-05": {
+   "id": "databases-chapter-05",
+   "title": "פרק 6 - דיאגרמת ישויות קשרים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/05-chapter-05",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "databases-chapter-06": {
+   "id": "databases-chapter-06",
+   "title": "פרק 7 - תיכון במודל היחסים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/06-chapter-06",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "databases-chapter-07": {
+   "id": "databases-chapter-07",
+   "title": "פרק 8 - טיפוסי נתונים מורכבים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/07-chapter-07",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "databases-chapter-08": {
+   "id": "databases-chapter-08",
+   "title": "פרק 9 - אחסון ומבני קבצים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/08-chapter-08",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "databases-chapter-09": {
+   "id": "databases-chapter-09",
+   "title": "פרק 10 - אינדקסים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/09-chapter-09",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "databases-chapter-10": {
+   "id": "databases-chapter-10",
+   "title": "פרק 11 - עיבוד שאילתות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/10-chapter-10",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/10-chapter-10/_intro.md",
+   "links": []
+  },
+  "sql-examples": {
+   "id": "sql-examples",
+   "title": "SQL Examples",
+   "emoji": "📑",
+   "lang": "en",
+   "source": "blearning/openu-cs/databases/11-sql-examples",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/11-sql-examples/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/11-sql-examples/_intro.md",
+   "links": []
+  },
+  "databases-chapter-12": {
+   "id": "databases-chapter-12",
+   "title": "תרגול",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/12-chapter-12",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/12-chapter-12/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/12-chapter-12/_intro.md",
+   "links": []
+  },
+  "databases-chapter-13": {
+   "id": "databases-chapter-13",
+   "title": "לכתוב בחוברת",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/databases/13-chapter-13",
+   "kind": "container",
+   "parent": "openu-cs-databases",
+   "path": "content/tree/08-openu/16-databases/13-chapter-13/",
+   "children": [],
+   "intro": "content/tree/08-openu/16-databases/13-chapter-13/_intro.md",
+   "links": []
+  },
+  "operating-systems": {
+   "id": "operating-systems",
+   "title": "מערכות הפעלה",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/operating-systems",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/17-operating-systems/",
+   "children": [
+    "operating-systems-chapter-01",
+    "operating-systems-chapter-02",
+    "operating-systems-chapter-03",
+    "operating-systems-chapter-04",
+    "operating-systems-chapter-05",
+    "operating-systems-chapter-06",
+    "operating-systems-chapter-07",
+    "operating-systems-chapter-08",
+    "operating-systems-chapter-09",
+    "operating-systems-chapter-10",
+    "xv6",
+    "operating-systems-chapter-12",
+    "operating-systems-chapter-13",
+    "operating-systems-chapter-14"
+   ],
+   "intro": "content/tree/08-openu/17-operating-systems/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-01": {
+   "id": "operating-systems-chapter-01",
+   "title": "מבוא",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/01-chapter-01",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-02": {
+   "id": "operating-systems-chapter-02",
+   "title": "תהליכים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/02-chapter-02",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/02-chapter-02/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/02-chapter-02/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-03": {
+   "id": "operating-systems-chapter-03",
+   "title": "זיכרון",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/03-chapter-03",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-04": {
+   "id": "operating-systems-chapter-04",
+   "title": "קבצים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/04-chapter-04",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-05": {
+   "id": "operating-systems-chapter-05",
+   "title": "קלט/פלט",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/05-chapter-05",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-06": {
+   "id": "operating-systems-chapter-06",
+   "title": "קיפאון",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/06-chapter-06",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/06-chapter-06/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/06-chapter-06/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-07": {
+   "id": "operating-systems-chapter-07",
+   "title": "וירטואליזציה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/07-chapter-07",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-08": {
+   "id": "operating-systems-chapter-08",
+   "title": "נושאים נוספים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/08-chapter-08",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/08-chapter-08/",
+   "children": []
+  },
+  "operating-systems-chapter-09": {
+   "id": "operating-systems-chapter-09",
+   "title": "מערכות מרובות מעבדים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/09-chapter-09",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-10": {
+   "id": "operating-systems-chapter-10",
+   "title": "בטיחות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/10-chapter-10",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/10-chapter-10/_intro.md",
+   "links": []
+  },
+  "xv6": {
+   "id": "xv6",
+   "title": "XV6",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/11-xv6",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/11-xv6/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/11-xv6/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-12": {
+   "id": "operating-systems-chapter-12",
+   "title": "תרגול",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/12-chapter-12",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/12-chapter-12/",
+   "children": []
+  },
+  "operating-systems-chapter-13": {
+   "id": "operating-systems-chapter-13",
+   "title": "סוגי שאלות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/13-chapter-13",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/13-chapter-13/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/13-chapter-13/_intro.md",
+   "links": []
+  },
+  "operating-systems-chapter-14": {
+   "id": "operating-systems-chapter-14",
+   "title": "מבחנים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/operating-systems/14-chapter-14",
+   "kind": "container",
+   "parent": "operating-systems",
+   "path": "content/tree/08-openu/17-operating-systems/14-chapter-14/",
+   "children": [],
+   "intro": "content/tree/08-openu/17-operating-systems/14-chapter-14/_intro.md",
+   "links": []
+  },
+  "discrete": {
+   "id": "discrete",
+   "title": "מתמטיקה בדידה",
+   "emoji": "📘",
+   "source": "blearning/openu-cs/discrete",
+   "kind": "container",
+   "parent": "openu-cs",
+   "path": "content/tree/08-openu/18-discrete/",
+   "children": [
+    "discrete-chapter-01",
+    "discrete-chapter-02",
+    "discrete-chapter-03",
+    "discrete-chapter-04",
+    "discrete-chapter-05",
+    "discrete-chapter-06",
+    "discrete-chapter-07",
+    "discrete-chapter-08",
+    "discrete-chapter-09",
+    "discrete-chapter-10",
+    "discrete-chapter-11",
+    "discrete-chapter-12",
+    "discrete-chapter-13",
+    "discrete-chapter-14",
+    "discrete-chapter-15",
+    "discrete-chapter-16",
+    "discrete-chapter-17"
+   ],
+   "intro": "content/tree/08-openu/18-discrete/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-01": {
+   "id": "discrete-chapter-01",
+   "title": "מבוא ללוגיקה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/01-chapter-01",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/01-chapter-01/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/01-chapter-01/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-02": {
+   "id": "discrete-chapter-02",
+   "title": "תורת הקבוצות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/02-chapter-02",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/02-chapter-02/",
+   "children": []
+  },
+  "discrete-chapter-03": {
+   "id": "discrete-chapter-03",
+   "title": "פרק 2 - יחסים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/03-chapter-03",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/03-chapter-03/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/03-chapter-03/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-04": {
+   "id": "discrete-chapter-04",
+   "title": "פרק 3 - פונקציות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/04-chapter-04",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/04-chapter-04/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/04-chapter-04/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-05": {
+   "id": "discrete-chapter-05",
+   "title": "פרק 4 - עוצמות של קבוצות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/05-chapter-05",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/05-chapter-05/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/05-chapter-05/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-06": {
+   "id": "discrete-chapter-06",
+   "title": "קומבינטוריקה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/06-chapter-06",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/06-chapter-06/",
+   "children": []
+  },
+  "discrete-chapter-07": {
+   "id": "discrete-chapter-07",
+   "title": "פרק 1 - עקרון החיבור ועקרון הכפל",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/07-chapter-07",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/07-chapter-07/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/07-chapter-07/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-08": {
+   "id": "discrete-chapter-08",
+   "title": "פרק 2 - חליפות, תמורות וצירופים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/08-chapter-08",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/08-chapter-08/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/08-chapter-08/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-09": {
+   "id": "discrete-chapter-09",
+   "title": "פרק 5 - עקרון שובך היונים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/09-chapter-09",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/09-chapter-09/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/09-chapter-09/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-10": {
+   "id": "discrete-chapter-10",
+   "title": "פרק 6 - רקורסיה",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/10-chapter-10",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/10-chapter-10/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/10-chapter-10/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-11": {
+   "id": "discrete-chapter-11",
+   "title": "פרק 7 - פונקציות יוצרות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/11-chapter-11",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/11-chapter-11/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/11-chapter-11/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-12": {
+   "id": "discrete-chapter-12",
+   "title": "תורת הגרפים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/12-chapter-12",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/12-chapter-12/",
+   "children": []
+  },
+  "discrete-chapter-13": {
+   "id": "discrete-chapter-13",
+   "title": "פרק 1 - מושגים בסיסיים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/13-chapter-13",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/13-chapter-13/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/13-chapter-13/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-14": {
+   "id": "discrete-chapter-14",
+   "title": "פרק 2 - עצים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/14-chapter-14",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/14-chapter-14/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/14-chapter-14/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-15": {
+   "id": "discrete-chapter-15",
+   "title": "פרק 4 - זיווגים, כיסויים, קליקים וקבוצות בלתי תלויות",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/15-chapter-15",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/15-chapter-15/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/15-chapter-15/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-16": {
+   "id": "discrete-chapter-16",
+   "title": "פרק 5 - גרפים מישוריים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/16-chapter-16",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/16-chapter-16/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/16-chapter-16/_intro.md",
+   "links": []
+  },
+  "discrete-chapter-17": {
+   "id": "discrete-chapter-17",
+   "title": "פרק 6 - צביעת גרפים",
+   "emoji": "📑",
+   "source": "blearning/openu-cs/discrete/17-chapter-17",
+   "kind": "container",
+   "parent": "discrete",
+   "path": "content/tree/08-openu/18-discrete/17-chapter-17/",
+   "children": [],
+   "intro": "content/tree/08-openu/18-discrete/17-chapter-17/_intro.md",
+   "links": []
+  },
   "misc": {
    "id": "misc",
    "title": "שונות",
@@ -7141,9 +10231,9 @@
    "description": "כלים ודפים שלא שייכים למקצוע אחד.",
    "kind": "container",
    "parent": "home",
-   "path": "content/tree/08-misc/",
+   "path": "content/tree/99-misc/",
    "children": [],
-   "intro": "content/tree/08-misc/_intro.md",
+   "intro": "content/tree/99-misc/_intro.md",
    "links": []
   }
  },
@@ -7276,8 +10366,8 @@
   "high-school/math/5-units/581/animations": "581",
   "high-school/math/5-units/581/algebra": "algebra",
   "high-school/math/5-units/581/summaries/algebra": "algebra",
-  "high-school/math/5-units/581/probability": "probability",
-  "high-school/math/5-units/581/summaries/probability": "probability",
+  "high-school/math/5-units/581/probability": "581-probability",
+  "high-school/math/5-units/581/summaries/probability": "581-probability",
   "high-school/math/5-units/581/geometry-and-trigonometry": "geometry-and-trigonometry",
   "high-school/math/5-units/581/summaries/geometry-and-trigonometry": "geometry-and-trigonometry",
   "high-school/math/5-units/581/calculus": "581-calculus",
@@ -7528,8 +10618,8 @@
   "tech/software-development/devops/get-started/intro": "intro",
   "tech/software-development/devops/get-started/overview": "intro",
   "tech/software-development/devops/get-started/linux": "linux",
-  "tech/software-development/devops/get-started/networking": "networking",
-  "tech/software-development/devops-advanced/foundations/networking": "networking",
+  "tech/software-development/devops/get-started/networking": "get-started-networking",
+  "tech/software-development/devops-advanced/foundations/networking": "get-started-networking",
   "tech/software-development/devops/get-started/linux-internals": "linux-internals",
   "tech/software-development/devops-advanced/foundations/linux-internals": "linux-internals",
   "tech/software-development/devops/containers": "containers",
@@ -7576,12 +10666,12 @@
   "tech/software-development/devops-advanced/delivery/deployment-strategies": "deployment-strategies",
   "tech/software-development/devops/delivery/gitops": "gitops",
   "tech/software-development/devops-advanced/delivery/gitops": "gitops",
-  "tech/software-development/devops/databases": "databases",
-  "tech/software-development/devops/data-sources": "databases",
-  "tech/software-development/devops/data-sources/databases": "databases",
-  "tech/software-development/devops-advanced/databases": "databases",
-  "tech/software-development/devops/databases/databases": "databases",
-  "tech/software-development/devops/databases/beyond-relational": "databases",
+  "tech/software-development/devops/databases": "devops-databases",
+  "tech/software-development/devops/data-sources": "devops-databases",
+  "tech/software-development/devops/data-sources/databases": "devops-databases",
+  "tech/software-development/devops-advanced/databases": "devops-databases",
+  "tech/software-development/devops/databases/databases": "devops-databases",
+  "tech/software-development/devops/databases/beyond-relational": "devops-databases",
   "tech/software-development/devops/databases/internals": "internals",
   "tech/software-development/devops-advanced/databases/internals": "internals",
   "tech/software-development/devops/databases/postgres": "postgres",
@@ -7618,10 +10708,10 @@
   "tech/software-development/devops/observability/metrics": "metrics",
   "tech/software-development/devops/observability/monitoring": "monitoring",
   "tech/software-development/devops/observability/loki": "loki",
-  "tech/software-development/devops/security": "security",
-  "tech/software-development/devops-advanced/security": "security",
-  "tech/software-development/devops-advanced/security/security": "security",
-  "tech/software-development/devops/security/security": "security",
+  "tech/software-development/devops/security": "devops-security",
+  "tech/software-development/devops-advanced/security": "devops-security",
+  "tech/software-development/devops-advanced/security/security": "devops-security",
+  "tech/software-development/devops/security/security": "devops-security",
   "tech/software-development/devops/security/devsecops": "devsecops",
   "tech/software-development/devops/security/authentication": "authentication",
   "tech/software-development/devops/reliability": "reliability",
@@ -7643,7 +10733,7 @@
   "tech/software-development/devops/devops-101": "devops-101",
   "tech/software-development/devops/prerequisites": "prerequisites",
   "tech/software-development/devops/roadmap": "roadmap",
-  "tech/software-development/devops/topics": "topics",
+  "tech/software-development/devops/topics": "devops-topics",
   "tech/software-development/devops/cheatsheet": "cheatsheet",
   "tech/software-development/devops/cheatsheet-windows": "cheatsheet-windows",
   "tech/software-development/java": "java",
@@ -7659,6 +10749,305 @@
   "tech/claude-guide/advanced/advanced": "advanced",
   "claude-guide/advanced/advanced": "advanced",
   "fun/dad-jokes": "dad-jokes",
-  "fun/quotes": "quotes"
+  "fun/quotes": "quotes",
+  "openu-cs/data-science-workshop": "data-science-workshop",
+  "openu-cs/data-science-workshop/introduction-the-ideas-and-the": "introduction-the-ideas-and-the",
+  "openu-cs/data-science-workshop/the-notebooks": "the-notebooks",
+  "openu-cs/data-science-workshop/environment": "environment",
+  "openu-cs/defensive-programming": "defensive-programming",
+  "openu-cs/defensive-programming/system-design": "system-design",
+  "openu-cs/defensive-programming/object-oriented-programming-oop": "object-oriented-programming-oop",
+  "openu-cs/defensive-programming/c-cpp": "c-cpp",
+  "openu-cs/defensive-programming/python": "python",
+  "openu-cs/defensive-programming/networking": "defensive-programming-networking",
+  "openu-cs/defensive-programming/sql": "sql",
+  "openu-cs/defensive-programming/cloud-computing": "cloud-computing",
+  "openu-cs/defensive-programming/security": "defensive-programming-security",
+  "openu-cs/defensive-programming/mitigations": "mitigations",
+  "openu-cs/defensive-programming/encryption": "encryption",
+  "openu-cs/defensive-programming/tls-ssl-more-information": "tls-ssl-more-information",
+  "openu-cs/defensive-programming/surprising": "surprising",
+  "openu-cs/advanced-java": "advanced-java",
+  "openu-cs/advanced-java/general": "general",
+  "openu-cs/advanced-java/gui": "gui",
+  "openu-cs/advanced-java/generic": "generic",
+  "openu-cs/advanced-java/concurrency": "concurrency",
+  "openu-cs/advanced-java/network": "network",
+  "openu-cs/programming-languages": "programming-languages",
+  "openu-cs/programming-languages/learning-the-course": "learning-the-course",
+  "openu-cs/programming-languages/preparing-for-the-exam": "preparing-for-the-exam",
+  "openu-cs/programming-languages/appendix-variants-optimizations": "appendix-variants-optimizations",
+  "openu-cs/programming-languages/features": "features",
+  "openu-cs/software-tests": "software-tests",
+  "openu-cs/software-tests/topics": "software-tests-topics",
+  "openu-cs/software-tests/1-mutation-testing": "1-mutation-testing",
+  "openu-cs/software-tests/2-control-flow-coverage-criteria": "2-control-flow-coverage-criteria",
+  "openu-cs/software-tests/3-data-flow-testing": "3-data-flow-testing",
+  "openu-cs/software-tests/4-subsumption-master-cheat-sheet": "4-subsumption-master-cheat-sheet",
+  "openu-cs/software-tests/5-combinatorial-pairwise-testing-aetg": "5-combinatorial-pairwise-testing-aetg",
+  "openu-cs/software-tests/6-symbolic-execution": "6-symbolic-execution",
+  "openu-cs/software-tests/7-concolic-testing-dart-cute": "7-concolic-testing-dart-cute",
+  "openu-cs/software-tests/8-fsm-based-testing-uio-ds-w-set": "8-fsm-based-testing-uio-ds-w-set",
+  "openu-cs/software-tests/9-black-box-techniques-ecp-bva-decision": "9-black-box-techniques-ecp-bva-decision",
+  "openu-cs/software-tests/10-junit-tooling-reference-pitest-jacoco": "10-junit-tooling-reference-pitest-jacoco",
+  "openu-cs/linear-1": "linear-1",
+  "openu-cs/linear-1/chapter-01": "linear-1-chapter-01",
+  "openu-cs/linear-1/chapter-02": "linear-1-chapter-02",
+  "openu-cs/linear-1/chapter-03": "linear-1-chapter-03",
+  "openu-cs/linear-1/chapter-04": "linear-1-chapter-04",
+  "openu-cs/linear-1/chapter-05": "linear-1-chapter-05",
+  "openu-cs/linear-1/chapter-06": "linear-1-chapter-06",
+  "openu-cs/linear-1/chapter-07": "linear-1-chapter-07",
+  "openu-cs/linear-1/chapter-08": "linear-1-chapter-08",
+  "openu-cs/linear-1/chapter-09": "linear-1-chapter-09",
+  "openu-cs/linear-1/chapter-10": "linear-1-chapter-10",
+  "openu-cs/linear-1/chapter-11": "linear-1-chapter-11",
+  "openu-cs/linear-1/chapter-12": "linear-1-chapter-12",
+  "openu-cs/linear-1/chapter-13": "linear-1-chapter-13",
+  "openu-cs/linear-1/chapter-14": "linear-1-chapter-14",
+  "openu-cs/linear-1/chapter-15": "linear-1-chapter-15",
+  "openu-cs/linear-1/chapter-16": "linear-1-chapter-16",
+  "openu-cs/linear-1/chapter-17": "linear-1-chapter-17",
+  "openu-cs/linear-1/chapter-18": "linear-1-chapter-18",
+  "openu-cs/linear-2": "linear-2",
+  "openu-cs/linear-2/chapter-01": "linear-2-chapter-01",
+  "openu-cs/linear-2/chapter-02": "linear-2-chapter-02",
+  "openu-cs/linear-2/chapter-03": "linear-2-chapter-03",
+  "openu-cs/linear-2/chapter-04": "linear-2-chapter-04",
+  "openu-cs/linear-2/chapter-05": "linear-2-chapter-05",
+  "openu-cs/linear-2/chapter-06": "linear-2-chapter-06",
+  "openu-cs/linear-2/chapter-07": "linear-2-chapter-07",
+  "openu-cs/linear-2/chapter-08": "linear-2-chapter-08",
+  "openu-cs/linear-2/chapter-09": "linear-2-chapter-09",
+  "openu-cs/linear-2/chapter-10": "linear-2-chapter-10",
+  "openu-cs/linear-2/chapter-11": "linear-2-chapter-11",
+  "openu-cs/linear-2/chapter-12": "linear-2-chapter-12",
+  "openu-cs/algorithms": "algorithms",
+  "openu-cs/algorithms/chapter-01": "algorithms-chapter-01",
+  "openu-cs/algorithms/chapter-02": "algorithms-chapter-02",
+  "openu-cs/algorithms/chapter-03": "algorithms-chapter-03",
+  "openu-cs/algorithms/chapter-04": "algorithms-chapter-04",
+  "openu-cs/algorithms/chapter-05": "algorithms-chapter-05",
+  "openu-cs/algorithms/chapter-06": "algorithms-chapter-06",
+  "openu-cs/algorithms/chapter-07": "algorithms-chapter-07",
+  "openu-cs/probability": "openu-cs-probability",
+  "openu-cs/probability/chapter-01": "probability-chapter-01",
+  "openu-cs/probability/chapter-02": "probability-chapter-02",
+  "openu-cs/probability/chapter-03": "probability-chapter-03",
+  "openu-cs/probability/chapter-04": "probability-chapter-04",
+  "openu-cs/probability/chapter-05": "probability-chapter-05",
+  "openu-cs/probability/chapter-06": "probability-chapter-06",
+  "openu-cs/probability/chapter-07": "probability-chapter-07",
+  "openu-cs/probability/chapter-08": "probability-chapter-08",
+  "openu-cs/probability/chapter-09": "probability-chapter-09",
+  "openu-cs/infi-1": "infi-1",
+  "openu-cs/infi-1/chapter-01": "infi-1-chapter-01",
+  "openu-cs/infi-1/chapter-02": "infi-1-chapter-02",
+  "openu-cs/infi-1/chapter-03": "infi-1-chapter-03",
+  "openu-cs/infi-1/chapter-04": "infi-1-chapter-04",
+  "openu-cs/infi-1/chapter-05": "infi-1-chapter-05",
+  "openu-cs/infi-1/chapter-06": "infi-1-chapter-06",
+  "openu-cs/infi-1/chapter-07": "infi-1-chapter-07",
+  "openu-cs/infi-1/chapter-08": "infi-1-chapter-08",
+  "openu-cs/infi-2": "infi-2",
+  "openu-cs/infi-2/chapter-01": "infi-2-chapter-01",
+  "openu-cs/infi-2/chapter-02": "infi-2-chapter-02",
+  "openu-cs/infi-2/chapter-03": "infi-2-chapter-03",
+  "openu-cs/infi-2/chapter-04": "infi-2-chapter-04",
+  "openu-cs/infi-2/chapter-05": "infi-2-chapter-05",
+  "openu-cs/infi-2/chapter-06": "infi-2-chapter-06",
+  "openu-cs/infi-2/chapter-07": "infi-2-chapter-07",
+  "openu-cs/infi-2/chapter-08": "infi-2-chapter-08",
+  "openu-cs/logic": "logic",
+  "openu-cs/logic/chapter-01": "logic-chapter-01",
+  "openu-cs/logic/chapter-02": "logic-chapter-02",
+  "openu-cs/logic/chapter-03": "logic-chapter-03",
+  "openu-cs/logic/chapter-04": "logic-chapter-04",
+  "openu-cs/logic/chapter-05": "logic-chapter-05",
+  "openu-cs/logic/chapter-06": "logic-chapter-06",
+  "openu-cs/logic/chapter-07": "logic-chapter-07",
+  "openu-cs/logic/chapter-08": "logic-chapter-08",
+  "openu-cs/logic/chapter-09": "logic-chapter-09",
+  "openu-cs/logic/chapter-10": "logic-chapter-10",
+  "openu-cs/logic/chapter-11": "logic-chapter-11",
+  "openu-cs/logic/chapter-12": "logic-chapter-12",
+  "openu-cs/artificial-intelligence": "artificial-intelligence",
+  "openu-cs/artificial-intelligence/chapter-01": "artificial-intelligence-chapter-01",
+  "openu-cs/artificial-intelligence/chapter-02": "artificial-intelligence-chapter-02",
+  "openu-cs/artificial-intelligence/chapter-03": "artificial-intelligence-chapter-03",
+  "openu-cs/artificial-intelligence/chapter-04": "artificial-intelligence-chapter-04",
+  "openu-cs/artificial-intelligence/chapter-05": "artificial-intelligence-chapter-05",
+  "openu-cs/artificial-intelligence/chapter-06": "artificial-intelligence-chapter-06",
+  "openu-cs/artificial-intelligence/chapter-07": "artificial-intelligence-chapter-07",
+  "openu-cs/artificial-intelligence/chapter-08": "artificial-intelligence-chapter-08",
+  "openu-cs/artificial-intelligence/chapter-09": "artificial-intelligence-chapter-09",
+  "openu-cs/artificial-intelligence/chapter-10": "artificial-intelligence-chapter-10",
+  "openu-cs/artificial-intelligence/chapter-11": "artificial-intelligence-chapter-11",
+  "openu-cs/artificial-intelligence/chapter-12": "artificial-intelligence-chapter-12",
+  "openu-cs/artificial-intelligence/exams": "exams",
+  "openu-cs/data-structures-algorithms": "data-structures-algorithms",
+  "openu-cs/data-structures-algorithms/chapter-01": "data-structures-algorithms-chapter-01",
+  "openu-cs/data-structures-algorithms/chapter-02": "data-structures-algorithms-chapter-02",
+  "openu-cs/data-structures-algorithms/chapter-03": "data-structures-algorithms-chapter-03",
+  "openu-cs/data-structures-algorithms/chapter-04": "data-structures-algorithms-chapter-04",
+  "openu-cs/data-structures-algorithms/chapter-05": "data-structures-algorithms-chapter-05",
+  "openu-cs/data-structures-algorithms/chapter-06": "data-structures-algorithms-chapter-06",
+  "openu-cs/data-structures-algorithms/chapter-07": "data-structures-algorithms-chapter-07",
+  "openu-cs/data-structures-algorithms/chapter-08": "data-structures-algorithms-chapter-08",
+  "openu-cs/data-structures-algorithms/chapter-09": "data-structures-algorithms-chapter-09",
+  "openu-cs/data-structures-algorithms/chapter-10": "data-structures-algorithms-chapter-10",
+  "openu-cs/data-structures-algorithms/chapter-11": "data-structures-algorithms-chapter-11",
+  "openu-cs/data-structures-algorithms/chapter-12": "data-structures-algorithms-chapter-12",
+  "openu-cs/data-structures-algorithms/chapter-13": "data-structures-algorithms-chapter-13",
+  "openu-cs/data-structures-algorithms/chapter-14": "data-structures-algorithms-chapter-14",
+  "openu-cs/data-structures-algorithms/chapter-15": "data-structures-algorithms-chapter-15",
+  "openu-cs/data-structures-algorithms/chapter-16": "data-structures-algorithms-chapter-16",
+  "openu-cs/data-structures-algorithms/chapter-17": "data-structures-algorithms-chapter-17",
+  "openu-cs/computational-models": "computational-models",
+  "openu-cs/computational-models/chapter-01": "computational-models-chapter-01",
+  "openu-cs/computational-models/chapter-02": "computational-models-chapter-02",
+  "openu-cs/computational-models/chapter-03": "computational-models-chapter-03",
+  "openu-cs/computational-models/chapter-04": "computational-models-chapter-04",
+  "openu-cs/computational-models/chapter-05": "computational-models-chapter-05",
+  "openu-cs/computational-models/chapter-06": "computational-models-chapter-06",
+  "openu-cs/computational-models/chapter-07": "computational-models-chapter-07",
+  "openu-cs/computational-models/chapter-08": "computational-models-chapter-08",
+  "openu-cs/computational-models/chapter-09": "computational-models-chapter-09",
+  "openu-cs/computational-models/chapter-10": "computational-models-chapter-10",
+  "openu-cs/computational-models/chapter-11": "computational-models-chapter-11",
+  "openu-cs/computational-models/chapter-12": "computational-models-chapter-12",
+  "openu-cs/computational-models/chapter-13": "computational-models-chapter-13",
+  "openu-cs/computational-models/chapter-14": "computational-models-chapter-14",
+  "openu-cs/computational-models/chapter-15": "computational-models-chapter-15",
+  "openu-cs/computational-models/chapter-16": "computational-models-chapter-16",
+  "openu-cs/computational-models/chapter-17": "computational-models-chapter-17",
+  "openu-cs/computational-models/chapter-18": "computational-models-chapter-18",
+  "openu-cs/computational-models/chapter-19": "chapter-19",
+  "openu-cs/computational-models/chapter-20": "chapter-20",
+  "openu-cs/computational-models/chapter-21": "chapter-21",
+  "openu-cs/computational-models/chapter-22": "chapter-22",
+  "openu-cs/computational-models/chapter-23": "chapter-23",
+  "openu-cs/computational-models/chapter-24": "chapter-24",
+  "openu-cs/computational-models/chapter-25": "chapter-25",
+  "openu-cs/computational-models/chapter-26": "chapter-26",
+  "openu-cs/computational-models/chapter-27": "chapter-27",
+  "openu-cs/computational-models/chapter-28": "chapter-28",
+  "openu-cs/computational-models/formula-sheet": "formula-sheet",
+  "openu-cs/computational-models/summary": "summary",
+  "openu-cs/databases": "openu-cs-databases",
+  "openu-cs/databases/chapter-01": "databases-chapter-01",
+  "openu-cs/databases/chapter-02": "databases-chapter-02",
+  "openu-cs/databases/chapter-03": "databases-chapter-03",
+  "openu-cs/databases/chapter-04": "databases-chapter-04",
+  "openu-cs/databases/chapter-05": "databases-chapter-05",
+  "openu-cs/databases/chapter-06": "databases-chapter-06",
+  "openu-cs/databases/chapter-07": "databases-chapter-07",
+  "openu-cs/databases/chapter-08": "databases-chapter-08",
+  "openu-cs/databases/chapter-09": "databases-chapter-09",
+  "openu-cs/databases/chapter-10": "databases-chapter-10",
+  "openu-cs/databases/sql-examples": "sql-examples",
+  "openu-cs/databases/chapter-12": "databases-chapter-12",
+  "openu-cs/databases/chapter-13": "databases-chapter-13",
+  "openu-cs/operating-systems": "operating-systems",
+  "openu-cs/operating-systems/chapter-01": "operating-systems-chapter-01",
+  "openu-cs/operating-systems/chapter-02": "operating-systems-chapter-02",
+  "openu-cs/operating-systems/chapter-03": "operating-systems-chapter-03",
+  "openu-cs/operating-systems/chapter-04": "operating-systems-chapter-04",
+  "openu-cs/operating-systems/chapter-05": "operating-systems-chapter-05",
+  "openu-cs/operating-systems/chapter-06": "operating-systems-chapter-06",
+  "openu-cs/operating-systems/chapter-07": "operating-systems-chapter-07",
+  "openu-cs/operating-systems/chapter-08": "operating-systems-chapter-08",
+  "openu-cs/operating-systems/chapter-09": "operating-systems-chapter-09",
+  "openu-cs/operating-systems/chapter-10": "operating-systems-chapter-10",
+  "openu-cs/operating-systems/xv6": "xv6",
+  "openu-cs/operating-systems/chapter-12": "operating-systems-chapter-12",
+  "openu-cs/operating-systems/chapter-13": "operating-systems-chapter-13",
+  "openu-cs/operating-systems/chapter-14": "operating-systems-chapter-14",
+  "openu-cs/discrete": "discrete",
+  "openu-cs/discrete/chapter-01": "discrete-chapter-01",
+  "openu-cs/discrete/chapter-02": "discrete-chapter-02",
+  "openu-cs/discrete/chapter-03": "discrete-chapter-03",
+  "openu-cs/discrete/chapter-04": "discrete-chapter-04",
+  "openu-cs/discrete/chapter-05": "discrete-chapter-05",
+  "openu-cs/discrete/chapter-06": "discrete-chapter-06",
+  "openu-cs/discrete/chapter-07": "discrete-chapter-07",
+  "openu-cs/discrete/chapter-08": "discrete-chapter-08",
+  "openu-cs/discrete/chapter-09": "discrete-chapter-09",
+  "openu-cs/discrete/chapter-10": "discrete-chapter-10",
+  "openu-cs/discrete/chapter-11": "discrete-chapter-11",
+  "openu-cs/discrete/chapter-12": "discrete-chapter-12",
+  "openu-cs/discrete/chapter-13": "discrete-chapter-13",
+  "openu-cs/discrete/chapter-14": "discrete-chapter-14",
+  "openu-cs/discrete/chapter-15": "discrete-chapter-15",
+  "openu-cs/discrete/chapter-16": "discrete-chapter-16",
+  "openu-cs/discrete/chapter-17": "discrete-chapter-17",
+  "qp/mix/devops/linux": "get-started",
+  "qp/p/devops/s/linux": "get-started",
+  "qp/review/devops": "devops",
+  "qp/mistakes/devops": "devops",
+  "qp/mix/devops": "devops",
+  "qp/p/devops": "devops",
+  "qp/play/devops/linux-terms": "devops-linux-terms",
+  "qp/play/devops/linux-commands": "devops-linux-commands",
+  "qp/play/devops/linux-match": "devops-linux-match",
+  "qp/mix/devops/networking": "get-started",
+  "qp/p/devops/s/networking": "get-started",
+  "qp/play/devops/net-terms": "devops-net-terms",
+  "qp/play/devops/net-tf": "devops-net-tf",
+  "qp/play/devops/net-order": "devops-net-order",
+  "qp/play/devops/net-categorize": "devops-net-categorize",
+  "qp/mix/devops/docker": "containers",
+  "qp/p/devops/s/docker": "containers",
+  "qp/play/devops/docker-lesson": "devops-docker-lesson",
+  "qp/play/devops/docker-quiz": "devops-docker-quiz",
+  "qp/play/devops/docker-tf": "devops-docker-tf",
+  "qp/play/devops/docker-cards": "devops-docker-cards",
+  "qp/play/devops/docker-cloze": "devops-docker-cloze",
+  "qp/mix/devops/kubernetes": "containers",
+  "qp/p/devops/s/kubernetes": "containers",
+  "qp/play/devops/k8s-lesson": "devops-k8s-lesson",
+  "qp/play/devops/k8s-quiz": "devops-k8s-quiz",
+  "qp/play/devops/k8s-match": "devops-k8s-match",
+  "qp/play/devops/k8s-order": "devops-k8s-order",
+  "qp/play/devops/k8s-multi": "devops-k8s-multi",
+  "qp/mix/devops/delivery": "delivery",
+  "qp/p/devops/s/delivery": "delivery",
+  "qp/play/devops/delivery-quiz": "devops-delivery-quiz",
+  "qp/play/devops/delivery-match": "devops-delivery-match",
+  "qp/play/devops/delivery-speed": "devops-delivery-speed",
+  "qp/play/devops/delivery-cloze": "devops-delivery-cloze",
+  "qp/review/java-basics": "java-games",
+  "qp/mistakes/java-basics": "java-games",
+  "qp/mix/java-basics": "java-games",
+  "qp/p/java-basics": "java-games",
+  "qp/mix/java-basics/printing": "java-printing",
+  "qp/p/java-basics/s/printing": "java-printing",
+  "qp/play/java-basics/print-lesson": "java-print-lesson",
+  "qp/play/java-basics/print-output": "java-print-output",
+  "qp/play/java-basics/print-quiz": "java-print-quiz",
+  "qp/play/java-basics/print-cloze": "java-print-cloze",
+  "qp/mix/java-basics/arithmetic": "java-arithmetic",
+  "qp/p/java-basics/s/arithmetic": "java-arithmetic",
+  "qp/play/java-basics/math-lesson": "java-math-lesson",
+  "qp/play/java-basics/math-output": "java-math-output",
+  "qp/play/java-basics/math-tf": "java-math-tf",
+  "qp/play/java-basics/math-types": "java-math-types",
+  "qp/play/java-basics/math-match": "java-math-match",
+  "qp/mix/java-basics/random": "java-random",
+  "qp/p/java-basics/s/random": "java-random",
+  "qp/play/java-basics/rnd-lesson": "java-rnd-lesson",
+  "qp/play/java-basics/rnd-ranges": "java-rnd-ranges",
+  "qp/play/java-basics/rnd-multi": "java-rnd-multi",
+  "qp/play/java-basics/rnd-match": "java-rnd-match",
+  "qp/play/java-basics/rnd-cloze": "java-rnd-cloze",
+  "qp/play/java-basics/rnd-output": "java-rnd-output",
+  "qp/mix/java-basics/programs": "java-programs",
+  "qp/p/java-basics/s/programs": "java-programs",
+  "qp/play/java-basics/prog-output": "java-prog-output",
+  "qp/play/java-basics/prog-order": "java-prog-order",
+  "qp/mix/java-basics/coding": "java-coding",
+  "qp/p/java-basics/s/coding": "java-coding",
+  "qp/play/java-basics/code-exercises": "java-code-exercises",
+  "qp/play/java-basics/code-sandbox": "java-code-sandbox"
  }
 }

@@ -109,7 +109,7 @@ Keeping a replica set healthy: the signals to watch, and the incidents that repe
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Replica sets**: elections, priority, arbiters
 - **Read and write concerns**: `w: majority`, read preference, what is durable

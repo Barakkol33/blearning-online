@@ -1243,7 +1243,7 @@ kind delete cluster --name demo
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **The control plane in depth**: API server, etcd, scheduler, controller manager; the reconcile loop
 - **etcd**: backup, restore, compaction and quorum

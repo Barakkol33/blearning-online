@@ -469,7 +469,7 @@ c923283 SHOP-42 Comment
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Git internals**: objects (blobs, trees, commits), refs, the index, packfiles
 - **Branching strategies**: trunk-based development, GitHub flow, GitFlow

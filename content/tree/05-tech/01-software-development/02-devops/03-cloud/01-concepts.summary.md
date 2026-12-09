@@ -93,7 +93,7 @@ Start as high on the managed side as the workload allows, and move down only for
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **The Well-Architected Framework**: the pillars: operations, security, reliability, performance, cost, sustainability
 - **Shared responsibility model**: what the provider secures and what you do

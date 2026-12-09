@@ -106,7 +106,7 @@ docker rm -f ch
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **MergeTree engines**: ReplacingMergeTree, AggregatingMergeTree, SummingMergeTree
 - **Primary key and ORDER BY**: sparse indexes, granules, choosing the sort key

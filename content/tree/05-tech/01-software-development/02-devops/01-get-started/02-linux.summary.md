@@ -482,7 +482,7 @@ tar xzf backup.tar.gz -C /target/   # extract to specific directory
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Advanced bash**: `set -euo pipefail`, arrays, parameter expansion, `trap`, here-docs, subshells
 - **ShellCheck**: a linter that finds the common bugs in shell scripts
@@ -505,5 +505,5 @@ The topics and technologies to know at this level. Each line is a name to search
 ## See also
 
 - [[linux-internals|Linux internals]]: processes, memory and troubleshooting
-- [[networking|Networking]]
+- [[get-started-networking|Networking]]
 - [[cheatsheet|Cheatsheet]], [[cheatsheet-windows|Windows cheatsheet]]

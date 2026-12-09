@@ -14,7 +14,7 @@ source: blearning/high-school/math/5-units/581/_index.md
 ## הסיכומים
 
 1. [[algebra|אלגברה]]
-2. [[probability|הסתברות]]
+2. [[581-probability|הסתברות]]
 3. [[geometry-and-trigonometry|גיאומטריה וטריגונומטריה]]
 4. [[581-calculus|חשבון דיפרנציאלי ואינטגרלי]]
 

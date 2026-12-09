@@ -95,7 +95,7 @@ Run `send.py` with no worker: the messages wait in the queue (see them at `http:
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Queues vs streams**: a message consumed once vs a log read many times
 - **Delivery guarantees**: at most once, at least once, exactly once

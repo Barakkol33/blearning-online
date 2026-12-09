@@ -91,7 +91,7 @@ CI never touches the cluster.
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Argo CD**: applications, sync policies, sync waves and hooks, ApplicationSets
 - **Flux**: sources, Kustomizations, HelmReleases, image automation

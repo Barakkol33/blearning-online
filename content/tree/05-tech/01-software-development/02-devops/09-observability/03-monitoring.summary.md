@@ -461,7 +461,7 @@ sum(rate(({app="$app"} |~ "(WARN|ERROR)")[5m]))
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Alertmanager in depth**: routing trees, grouping, inhibition, silences
 - **Alert design**: `for` durations, severities, avoiding alert fatigue

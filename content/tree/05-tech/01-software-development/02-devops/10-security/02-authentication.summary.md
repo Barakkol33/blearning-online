@@ -446,7 +446,7 @@ kubectl delete rolebinding default-view
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **OAuth 2.0 in depth**: the grants, PKCE, token introspection and revocation, OAuth 2.1
 - **OpenID Connect**: ID tokens, discovery, `userinfo`, logout flows
@@ -472,7 +472,7 @@ The topics and technologies to know at this level. Each line is a name to search
 
 - [[devsecops|DevSecOps]]: secrets, least privilege, OIDC federation for pipelines
 - [[apis|APIs]]: status codes and reading a call
-- [[networking|Networking]]: TLS and certificates
+- [[get-started-networking|Networking]]: TLS and certificates
 - [[proxies|Proxies and load balancers]]: forwarded headers and sticky sessions
 - [[caching|Caching and Redis]]: a shared session store
 - [[service-mesh|Service mesh]]: mTLS between services

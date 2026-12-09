@@ -109,7 +109,7 @@ The HPA works in percent of the **request**, which is one reason every container
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Managed Kubernetes**: EKS, AKS, GKE: what the cloud runs and what you still run
 - **Cluster upgrades**: version skew policy, node pool rotation, deprecated APIs

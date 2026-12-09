@@ -84,7 +84,7 @@ Entra ID and RBAC, resource groups, VNets and NSGs, virtual machines, storage ac
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Microsoft Entra ID**: the identity platform, formerly Azure AD; managed identities
 - **Management groups, subscriptions and Azure Policy**: governance over many subscriptions

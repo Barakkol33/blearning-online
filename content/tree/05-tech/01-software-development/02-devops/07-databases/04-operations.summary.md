@@ -82,7 +82,7 @@ Everything written between the dump and the `DROP` is gone: with a nightly dump 
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Backup types**: logical vs physical, full, incremental, continuous archiving
 - **Point-in-time recovery (PITR)**: restoring to any second, with base backups and WAL

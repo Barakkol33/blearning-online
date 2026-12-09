@@ -9,7 +9,7 @@ What a good DevOps engineer needs to know today, from the first Linux command to
 
 ## How to use this guide
 
-- **What is there to know?** [[topics|Topics to know]] lists, on one page, the advanced topics and technologies of every page, each with a line on what it is, so you can see what belongs to the field and look up what you do not know.
+- **What is there to know?** [[devops-topics|Topics to know]] lists, on one page, the advanced topics and technologies of every page, each with a line on what it is, so you can see what belongs to the field and look up what you do not know.
 - **What should I know, and in what order?** The [[roadmap|roadmap]] follows the industry's best-known list of DevOps topics, and shows where each one is in the guide and in the lab.
 - **Learning from zero:** read chapters 1 and 2 in order, then do the [[exercise|exercise]]. After that, take the other chapters in any order.
 - **Theory and practice:** the pages are the theory. The more useful parts can also be practiced, and a page whose topic is practiced ends with a section "In the lab". The [[lab|lab]] is a complete small platform on your laptop (applications, PostgreSQL, Redis, Kafka, Elasticsearch, Prometheus and Grafana), deployed with Pulumi, with a list of things to load and break.
@@ -35,7 +35,7 @@ A link in a level column opens that section of the page. An empty cell means the
 |---|---|---|---|---|---|
 | 1 | Get started | [[intro|What is DevOps]]: the ideas, the stack and how delivery is measured | [[intro|intro]] |  | [[intro|topics]] |
 | 1 | Get started | [[linux|Linux and the command line]]: filesystem, text processing, networking, bash scripting | [[linux|intro]] | [[linux|beginner]] | [[linux|topics]] |
-| 1 | Get started | [[networking|Networking]]: DNS, TLS, HTTP, SSH, firewalls | [[networking|intro]] | [[networking|beginner]] | [[networking|topics]] |
+| 1 | Get started | [[get-started-networking|Networking]]: DNS, TLS, HTTP, SSH, firewalls | [[get-started-networking|intro]] | [[get-started-networking|beginner]] | [[get-started-networking|topics]] |
 | 1 | Get started | [[linux-internals|Linux internals]]: processes, cgroups, troubleshooting a server | [[linux-internals|intro]] | [[linux-internals|beginner]] | [[linux-internals|topics]] |
 | 2 | Containers | [[docker|Docker]]: images, containers, volumes, networking, Dockerfile, Compose, small and safe images | [[docker|intro]] | [[docker|beginner]] | [[docker|topics]] |
 | 2 | Containers | [[kubernetes|Kubernetes]]: architecture, objects, kubectl, Helm, kind |  | [[kubernetes|beginner]] | [[kubernetes|topics]] |

@@ -1,5 +1,5 @@
 ---
-id: topics
+id: devops-topics
 title: Topics to know
 lang: en
 aliases: ["tech/software-development/devops/topics"]
@@ -85,7 +85,7 @@ Chapters 12 (the exercise) and 13 (the lab) are practice, so they have no topics
 - **SELinux and AppArmor**: mandatory access control
 - **Kernel modules**: `lsmod`, `modprobe`, and what loads at boot
 
-### [[networking|Networking]]
+### [[get-started-networking|Networking]]
 
 - **The TCP handshake and states**: SYN, ACK, FIN, TIME_WAIT, retransmits, window size
 - **Subnets and CIDR**: address ranges, private ranges, planning non-overlapping networks

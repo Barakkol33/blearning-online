@@ -79,7 +79,7 @@ Indexes are not free: every one is updated on each write and takes disk and memo
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **B-trees and LSM trees**: the two families of storage engines and their trade-offs
 - **Write-ahead log (WAL)**: durability, crash recovery, `fsync`

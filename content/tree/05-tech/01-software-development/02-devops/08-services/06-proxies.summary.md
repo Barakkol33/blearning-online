@@ -109,7 +109,7 @@ In all three, the proxy is healthy and the problem is behind it.
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **nginx in depth**: `upstream`, `proxy_pass`, buffering, timeouts, `map`, rate limiting
 - **HAProxy**: L4 and L7 balancing, health checks, stick tables
@@ -132,6 +132,6 @@ The topics and technologies to know at this level. Each line is a name to search
 
 ## See also
 
-- [[networking|Networking]], [[apis|APIs]]
+- [[get-started-networking|Networking]], [[apis|APIs]]
 - [[kubernetes-production|Kubernetes in production]]
 - [[service-mesh|Service mesh]]: a proxy next to every service

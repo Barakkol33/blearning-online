@@ -52,16 +52,16 @@ function frontmatter(text) {
 // Old URL id, as blearning's site/src/structure.mjs computes it.
 const urlId = (rel) => rel.split('/').filter(Boolean).map(slugOf).join('/');
 
-function readNode(dir, rel) {
+function readNode(dir, rel, base = SRC) {
   const idx = join(dir, '_index.md');
   const { fm, body } = existsSync(idx) ? frontmatter(readFileSync(idx, 'utf8')) : { fm: {}, body: '' };
-  const node = { rel, name: basename(dir), fm, body, pages: [], children: [], hasFiles: existsSync(join(dir, '_files')) };
+  const node = { rel, base, name: basename(dir), fm, body, pages: [], children: [], hasFiles: existsSync(join(dir, '_files')) };
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (e.name.startsWith('_') || e.name.startsWith('.')) continue;
     const childRel = rel ? `${rel}/${e.name}` : e.name;
     if (e.isDirectory()) {
       if (cfg.skip.includes(childRel) || !existsSync(join(dir, e.name, '_index.md'))) continue;
-      const c = readNode(join(dir, e.name), childRel);
+      const c = readNode(join(dir, e.name), childRel, base);
       if (!c.fm.draft) node.children.push(c);
     } else if (e.name.endsWith('.md')) {
       const p = frontmatter(readFileSync(join(dir, e.name), 'utf8'));
@@ -90,6 +90,13 @@ const ordered = (n) =>
   });
 
 const root = readNode(SRC, '');
+// Extra content roots, as blearning's site shows them: openu-cs is generated from the
+// openu repo into site/.generated/openu-content (run `node scripts/openu.mjs` in blearning/site).
+for (const extra of cfg.extra || []) {
+  const dir = join(SRC, '..', extra);
+  if (!existsSync(dir)) { console.warn(`  ! ${extra} not found; its pages are skipped (generate it first)`); continue; }
+  root.children.push(...readNode(dir, '', dir).children);
+}
 
 // ---------- what is already in the tree (hand-made) ----------
 const handIds = new Set();
@@ -204,7 +211,7 @@ function writeNode(n, destDir, hand) {
   }
   const intro = convert(n.body, n.rel, `${n.rel}/_index.md`);
   if (intro.trim()) writeFileSync(join(destDir, '_intro.md'), `---\nsource: ${src}/_index.md\n---\n${intro}`);
-  if (n.hasFiles) { cpSync(join(SRC, n.rel, '_files'), join(destDir, '_files'), { recursive: true }); written.files++; }
+  if (n.hasFiles) { cpSync(join(n.base, n.rel, '_files'), join(destDir, '_files'), { recursive: true }); written.files++; }
 
   // Imported items go after the container's own (hand-made) items.
   const start = hand ? 50 : 1;

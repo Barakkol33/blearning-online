@@ -82,7 +82,7 @@ After parsing JSON, you can format the displayed log line:
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Loki architecture**: distributor, ingester, querier, compactor; object storage for chunks
 - **Labels vs log content**: few labels, and filtering the rest at query time

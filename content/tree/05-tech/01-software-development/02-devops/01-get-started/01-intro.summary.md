@@ -24,9 +24,9 @@ You wrote an application and it works on your laptop. Each next need leads to on
 | The orchestrator needs machines and a network | A **cloud**, or your own hardware | [[cloud-concepts|Cloud concepts]] |
 | The machines and the network must be reproducible and reviewable | **Infrastructure as code** | [[terraform|Terraform]] |
 | Every change must reach users quickly and safely | Version control and a **CI/CD pipeline** | [[git|Git]], [[ci-cd|CI/CD]] |
-| The application keeps data, and talks to other services | **Databases**, queues, caches | [[databases|Databases]], [[services|Services]] |
+| The application keeps data, and talks to other services | **Databases**, queues, caches | [[devops-databases|Databases]], [[services|Services]] |
 | You must know when it breaks, and why | **Observability** | [[observability-concepts|Observability]] |
-| It must not be broken into | **Security** in every step | [[security|Security]] |
+| It must not be broken into | **Security** in every step | [[devops-security|Security]] |
 | It must stay up, at a cost that makes sense | **Reliability** work | [[sre|SRE]], [[finops|Cost]] |
 
 Each layer solves a problem that the one before it created. Together they are the stack that this guide walks through, and the [[lab|lab]] runs all of them together on a laptop.
@@ -120,7 +120,7 @@ Backups belong here too: a backup that was never restored is a hope. Schedule re
 - **Before production (shift left):** tests, static analysis, scans of dependencies and images, and secret detection, all in the pipeline. A problem found here costs minutes.
 - **In production (shift right):** runtime security watches running workloads: unexpected system calls, file access or network connections inside a container (Falco is the common tool), and agents inside the application that block attacks such as SQL injection as they happen (RASP).
 
-See [[security|Security]].
+See [[devops-security|Security]].
 
 ### A small example: the whole idea in one loop
 
@@ -144,7 +144,7 @@ The [[lab|lab]] has this loop for real: [[experiments|experiment 11]] releases a
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **DORA metrics**: deployment frequency, lead time for changes, change failure rate, time to restore; how delivery is measured
 - **Accelerate and the State of DevOps reports**: the research behind the DORA metrics

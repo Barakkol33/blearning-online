@@ -98,7 +98,7 @@ The lessons: **rebuild images regularly** on updated bases, and **use small base
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Threat modeling**: STRIDE, data-flow diagrams, attack trees
 - **OWASP Top 10**: the most common web application risks

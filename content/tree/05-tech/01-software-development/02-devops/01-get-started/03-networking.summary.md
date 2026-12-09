@@ -1,5 +1,5 @@
 ---
-id: networking
+id: get-started-networking
 title: Networking
 lang: en
 aliases: ["tech/software-development/devops/get-started/networking","tech/software-development/devops-advanced/foundations/networking"]
@@ -380,7 +380,7 @@ docker rm -f web shop fw && docker network rm lab
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **The TCP handshake and states**: SYN, ACK, FIN, TIME_WAIT, retransmits, window size
 - **Subnets and CIDR**: address ranges, private ranges, planning non-overlapping networks
@@ -410,4 +410,4 @@ The topics and technologies to know at this level. Each line is a name to search
 - [[proxies|Proxies and load balancers]]
 - [[cloud-concepts|Cloud concepts]]
 - [[linux|Linux and the command line]]
-- [[security|Security]]: certificates, keys and access
+- [[devops-security|Security]]: certificates, keys and access

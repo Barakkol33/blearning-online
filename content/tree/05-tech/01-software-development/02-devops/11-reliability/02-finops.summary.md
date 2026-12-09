@@ -78,7 +78,7 @@ For production, which runs all the time, the levers are different: commitments f
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **The FinOps framework**: inform, optimize, operate; the FinOps Foundation
 - **Cost allocation**: tags and labels, showback and chargeback

@@ -1,6 +1,7 @@
 {
   "source": "../blearning/content",
-  "skip": ["openu-cs"],
+  "skip": [],
+  "extra": ["site/.generated/openu-content"],
   "map": {
     "kindergarten": "01-kindergarten",
     "elementary": "02-elementary",
@@ -11,7 +12,8 @@
     "high-school/math": "04-high/01-math",
     "tech": "05-tech",
     "claude-guide": "06-claude-guide",
-    "fun": "07-fun"
+    "fun": "07-fun",
+    "openu-cs": "08-openu"
   },
   "play": ["kindergarten"],
   "ids": {},
@@ -19,6 +21,6 @@
     "kindergarten": "🧸", "tech": "💻", "claude-guide": "🤖", "fun": "😄",
     "english": "🔤", "hebrew": "📝", "science": "🔬", "history": "🏛️", "civics": "⚖️",
     "physics": "⚛️", "tanakh": "📜", "literature": "📖", "computer-science": "💾",
-    "devops": "🚀", "software-development": "🛠️", "games": "🎲"
+    "devops": "🚀", "openu-cs": "🏛️", "software-development": "🛠️", "games": "🎲"
   }
 }

@@ -93,7 +93,7 @@ def update_user(user_id: int, data: dict) -> None:
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Caching patterns**: cache-aside, read-through, write-through, write-behind
 - **Invalidation**: TTLs, explicit deletes, versioned keys

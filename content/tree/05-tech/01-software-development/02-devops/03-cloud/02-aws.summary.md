@@ -85,7 +85,7 @@ IAM, VPC, EC2, S3, RDS, then EKS or ECS, and CloudWatch. These cover most real s
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **AWS Organizations and Control Tower**: many accounts, guardrails, service control policies (SCPs)
 - **IAM in depth**: policies, roles, trust policies, permission boundaries, IAM Identity Center

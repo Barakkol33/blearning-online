@@ -90,7 +90,7 @@ function walk(dir, parent) {
       node.links = refs(body);
       continue;
     }
-    if (name === '_container.json' || name.startsWith('.')) continue;
+    if (name === '_container.json' || name.startsWith('.') || name.startsWith('_aliases.')) continue;
     const ext = Object.keys(KINDS).find((k) => name.endsWith(k));
     if (!ext) {
       errors.push(`${rel(full)}: unknown file type (expected .lesson.md, .summary.md or .game.json)`);
@@ -138,6 +138,14 @@ function readItem(file, kind, defaultId, parent) {
 const refs = (body) => [...new Set([...body.matchAll(/\[\[([\w-]+)(?:\|[^\]]*)?\]\]/g)].map((m) => m[1]))];
 
 walk(TREE, null);
+// Extra aliases written by the importers: content/tree/_aliases.<name>.json → { aliases: { old: id } }.
+for (const f of readdirSync(TREE).filter((f) => /^_aliases\..+\.json$/.test(f))) {
+  for (const [a, id] of Object.entries(JSON.parse(readFileSync(join(TREE, f), 'utf8')).aliases || {})) {
+    if (!nodes[id]) errors.push(`content/tree/${f}: alias "${a}" points to "${id}", which doesn't exist`);
+    else if (aliases[a] && aliases[a] !== id) errors.push(`content/tree/${f}: the alias "${a}" is already used by ${aliases[a]}`);
+    else aliases[a] = id;
+  }
+}
 
 // References must point at real ids; record backlinks for the wiki view.
 for (const n of Object.values(nodes)) {

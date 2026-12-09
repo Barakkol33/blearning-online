@@ -99,7 +99,7 @@ Start from the need, not the tool:
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Sidecar vs sidecar-less**: Istio ambient mode, Cilium service mesh
 - **Istio**: istiod, VirtualService, DestinationRule, Gateway
@@ -118,4 +118,4 @@ The topics and technologies to know at this level. Each line is a name to search
 - [[proxies|Proxies and load balancers]]: the building block
 - [[kubernetes-production|Kubernetes in production]]: network policies and ingress
 - [[deployment-strategies|Deployment strategies]]: canary releases
-- [[security|Security]]
+- [[devops-security|Security]]

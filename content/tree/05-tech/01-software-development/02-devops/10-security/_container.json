@@ -1,5 +1,5 @@
 {
-  "id": "security",
+  "id": "devops-security",
   "title": "Security",
   "emoji": "📑",
   "description": "Security as part of everyday DevOps work: access, secrets, the supply chain, and how users and services prove who they are.",

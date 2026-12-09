@@ -150,7 +150,7 @@ Real pipelines add caching, artifacts, environments and protected variables.
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Pipeline as code**: GitHub Actions, GitLab CI, Jenkins pipelines, Azure Pipelines
 - **Runners**: hosted vs self-hosted, ephemeral runners on Kubernetes (Actions Runner Controller)

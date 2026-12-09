@@ -45,6 +45,10 @@ for (const d of dirs.reverse()) if (!readdirSync(d).length) rmSync(d, { recursiv
 
 // ---------- write ----------
 const count = { containers: 0, lessons: 0, games: 0 };
+// quizplay's own addresses (#/p/<project>, #/p/<project>/s/<subject>, #/play/<project>/<game>,
+// #/mix/...) as aliases "qp/...", in one file the index reads. tools/quizplay-redirect.html
+// sends the old quizplay site's links here.
+const aliases = {};
 const idFor = (prefix, id) => (id.startsWith(prefix + '-') ? id : `${prefix}-${id}`);
 
 // A lesson game: pages of { title, text } → one Markdown lesson.
@@ -74,6 +78,7 @@ function writeItems(dir, project, prefix, subject, start, lang) {
     const id = idFor(prefix, g.id);
     const src = `${MARK}${project}/${g.file}`;
     const num = pad(start + i);
+    aliases[`qp/play/${project}/${g.id}`] = id;
     if ((g.type || game.type) === 'lesson') {
       writeFileSync(join(dir, `${num}-${id}.lesson.md`), lessonMd(id, g.title || game.title, game, src, lang));
       count.lessons++;
@@ -97,10 +102,12 @@ for (const [project, opt] of Object.entries(cfg.projects)) {
   if (opt.dest) {
     const dir = join(TREE, opt.dest);
     container(dir, { id: `${opt.prefix}-games`, title: p.title, emoji: p.icon || '🎯', description: p.description, ...(lang !== 'he' && { lang }), source: src });
+    aliases[`qp/p/${project}`] = aliases[`qp/mix/${project}`] = aliases[`qp/mistakes/${project}`] = aliases[`qp/review/${project}`] = `${opt.prefix}-games`;
     if (p.notice) writeFileSync(join(dir, '_intro.md'), `---\nsource: ${src}\n---\n> ⚠️ ${p.notice}\n`);
     p.subjects.forEach((s, i) => {
       const sdir = join(dir, `${pad(i + 1)}-${s.id}`);
       container(sdir, { id: idFor(opt.prefix, s.id), title: s.title, emoji: s.icon || '🎯', ...(s.description && { description: s.description }), ...(lang !== 'he' && { lang }), source: `${src}/${s.id}` });
+      aliases[`qp/p/${project}/s/${s.id}`] = aliases[`qp/mix/${project}/${s.id}`] = idFor(opt.prefix, s.id);
       writeItems(sdir, project, opt.prefix, s, 1, lang);
     });
   } else {
@@ -112,9 +119,14 @@ for (const [project, opt] of Object.entries(cfg.projects)) {
       const dir = join(TREE, rel);
       if (!existsSync(dir)) { console.warn(`  ! ${rel} does not exist (run import-wiki.mjs first); skipped`); continue; }
       used[rel] ??= 70;
+      const chapter = (existsSync(join(dir, '_container.json')) && json(join(dir, '_container.json')).id) || null;
+      if (chapter) aliases[`qp/p/${project}/s/${s.id}`] = aliases[`qp/mix/${project}/${s.id}`] = chapter;
+      const guide = opt.project;
+      if (guide) aliases[`qp/p/${project}`] = aliases[`qp/mix/${project}`] = aliases[`qp/mistakes/${project}`] = aliases[`qp/review/${project}`] = guide;
       writeItems(dir, project, opt.prefix, s, used[rel], lang);
       used[rel] += s.games.length;
     }
   }
 }
+writeFileSync(join(TREE, '_aliases.quizplay.json'), JSON.stringify({ _note: 'Written by tools/import-quizplay.mjs.', aliases }, null, 2) + '\n');
 console.log(`✔ quizplay → tree: ${count.containers} containers, ${count.lessons} lessons, ${count.games} games`);

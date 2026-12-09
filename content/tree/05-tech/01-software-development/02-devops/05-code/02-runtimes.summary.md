@@ -73,7 +73,7 @@ The same thinking applies to CPU. A Node.js or Python process cannot use more th
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **JVM tuning**: heap sizing, G1 and ZGC, GC logs, container awareness, `MaxRAMPercentage`
 - **Thread dumps and heap dumps**: `jstack`, `jcmd`, finding deadlocks and leaks

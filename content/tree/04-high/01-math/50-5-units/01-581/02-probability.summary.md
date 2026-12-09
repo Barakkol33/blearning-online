@@ -1,5 +1,5 @@
 ---
-id: probability
+id: 581-probability
 title: הסתברות
 aliases: ["high-school/math/5-units/581/probability","high-school/math/5-units/581/summaries/probability"]
 source: blearning/high-school/math/5-units/581/02-probability.md

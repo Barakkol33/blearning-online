@@ -76,6 +76,9 @@ const mathExt = {
       name: 'mathInline', level: 'inline',
       start: (src) => src.indexOf('$'),
       tokenizer(src) {
+        // $`…`$ is GitLab's math syntax (the openu notes use it, sometimes over several lines).
+        const g = src.match(/^\$`([\s\S]+?)`\$/);
+        if (g) return { type: 'mathInline', raw: g[0], text: g[1], display: false };
         const m = src.match(/^\$\$([^$]+?)\$\$/) || src.match(/^\$(?!\s)((?:\\\$|[^$\n])+?)(?<!\s)\$(?!\d)/);
         if (m) return { type: 'mathInline', raw: m[0], text: m[1], display: m[0].startsWith('$$') };
       },

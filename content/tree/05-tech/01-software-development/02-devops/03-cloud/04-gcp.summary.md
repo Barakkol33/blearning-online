@@ -79,7 +79,7 @@ Projects and IAM, service accounts, VPC, Compute Engine, Cloud Storage, then GKE
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Resource hierarchy**: organization, folders, projects; organization policies
 - **IAM and service accounts**: roles, workload identity federation, impersonation

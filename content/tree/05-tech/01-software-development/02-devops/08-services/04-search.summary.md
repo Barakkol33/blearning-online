@@ -89,7 +89,7 @@ On this single node the index is yellow: its replica shard has no second node to
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Inverted index**: how full-text search finds documents
 - **Analyzers**: tokenizers, stemming, stop words, synonyms, languages

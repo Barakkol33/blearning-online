@@ -124,7 +124,7 @@ Prometheus rules for the signals above, as loaded by the [[lab|lab]] (`infra/mon
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Persistence: RDB and AOF**: snapshots, the append-only file, fsync policies
 - **Eviction policies**: `maxmemory`, LRU and LFU, `noeviction`

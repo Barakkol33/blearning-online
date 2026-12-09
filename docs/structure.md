@@ -99,7 +99,7 @@ Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `c
 - **Ids** are the page's slug, with parent slugs in front when the slug is used twice (`581-calculus`, `582-calculus`) or is a route (`math`). `ids` in the settings can fix one by hand.
 - **Re-runnable:** everything the import writes carries `source: blearning/<path>` and is rebuilt on each run, so blearning can stay the place these pages are edited until the sites merge. Files without the mark are never touched. Don't edit imported files here: the next run overwrites them.
 - What the pages need: `$…$` math (KaTeX, loaded only on pages that use it), the `<bl-*>` animations (copied to `js/bl/`, loaded only where used), code blocks, `#anchor` links inside a page, and `lang: en` pages laid out left to right.
-- Not imported: `openu-cs` (generated from the openu repo), and drafts.
+- `openu-cs` comes from blearning's generated folder (`site/.generated/openu-content`, made by `node scripts/openu.mjs` in blearning/site): run that first. Drafts are not imported.
 
 ## quizplay's projects
 
@@ -110,7 +110,13 @@ Types: `mcq`, `truefalse`, `multi`, `typein`, `order`, `match`, `categorize`, `c
 - **Java basics** becomes a container inside the Java guide's basics, one sub-container per subject.
 - New game types for them (`js/play/code.js`): `output` ("what does it print?") and `code` (write Java and run it in the browser: CheerpJ from its CDN, the ECJ compiler in `vendor/java/`). Any question can show code with `code`.
 - Not imported: `sample-he` (a demo of the game types).
+- **Old links:** quizplay's addresses become aliases `qp/...` (`content/tree/_aliases.quizplay.json`). On the day quizplay is replaced, `tools/quizplay-redirect.html` becomes its `index.html`, and sends `/quizplay/#/p/devops/s/docker` to `#/qp/p/devops/s/docker`.
 
 ## Next steps
 
-1. Move the site into the blearning repo and serve it at the blearning URL; then blearning's `content/` stops being the source, and the `source` marks are dropped.
+1. **Cutover** (needs the owner's go-ahead: it changes what shared links show):
+   - re-run both imports from fresh sources, then the checks;
+   - move this site into the blearning repo, served at the blearning URL, with `404.html` (old paths) in place;
+   - put `tools/quizplay-redirect.html` in quizplay as `index.html` and `404.html`;
+   - from then on, edit pages here: blearning's `content/` and quizplay's projects stop being sources, and the `source` marks are dropped.
+2. What the merged site doesn't have yet: full-text search (blearning had Pagefind), per-page HTML for search engines (pages are `#/` routes now), heading anchors in old links (`…/algebra/#section` lands on the page, not the section), quizplay's 👍/👎 ratings and export, several players per device, loading a project from a link or zip.

@@ -3,6 +3,7 @@
   "projects": {
     "devops": {
       "prefix": "devops",
+      "project": "devops",
       "subjects": {
         "linux": "05-tech/01-software-development/02-devops/01-get-started",
         "networking": "05-tech/01-software-development/02-devops/01-get-started",

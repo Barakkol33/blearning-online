@@ -83,7 +83,7 @@ What each part is for:
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **OpenAPI**: describing an HTTP API, generating clients and docs
 - **gRPC and Protocol Buffers**: fast typed calls between services, and their load-balancing quirks
@@ -101,6 +101,6 @@ The topics and technologies to know at this level. Each line is a name to search
 
 ## See also
 
-- [[networking|Networking]]
+- [[get-started-networking|Networking]]
 - [[authentication|Authentication]]: cookies, tokens, JWT, OAuth and OIDC
 - [[messaging|Messaging and queues]]: when not to call directly

@@ -99,7 +99,7 @@ In a real account the same file is deployed with a tool (AWS SAM, the Serverless
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Cold starts**: what makes them slow, provisioned concurrency, SnapStart
 - **Concurrency limits and throttling**: account and function limits, reserved concurrency

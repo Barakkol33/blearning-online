@@ -23,7 +23,7 @@ Use it in two ways: as a study order, from top to bottom, and as a check of what
 | 4 | Version control and hosting | Git, GitHub, GitLab, Bitbucket | [[git|Git and code hosting]] (rebase, conflicts, `reflog`, hooks, protected branches, force push with a lease) | beginner | The lab's workflow: path filters, the jobs a protected branch would require |
 | 5 | Containers | Docker, LXC | [[docker|Docker]] (images, Compose, [[docker|small and safe images]]: build cache, multi-stage, non-root, scanning with Trivy, pinning, run-time limits) | beginner | One image, three roles. Its Dockerfile [[docker|checked]] and npm removed from it |
 | 6 | Setting up servers | Reverse and forward proxy, load balancer, caching server, firewall, nginx, Apache, Caddy | [[proxies|Proxies and load balancers]], [[caching|Caching]] | intro | Traefik as the door, Redis as the cache |
-| 7 | Networking and protocols | OSI model, DNS, HTTP, HTTPS, TLS, SSH, FTP, email protocols | [[networking|Networking]] (DNS, TLS and a CA, HTTP timing, SSH through a bastion, a firewall), [[apis|APIs]] | beginner | Routing by host name, cluster DNS |
+| 7 | Networking and protocols | OSI model, DNS, HTTP, HTTPS, TLS, SSH, FTP, email protocols | [[get-started-networking|Networking]] (DNS, TLS and a CA, HTTP timing, SSH through a bastion, a firewall), [[apis|APIs]] | beginner | Routing by host name, cluster DNS |
 | 8 | Cloud providers | AWS, Azure, GCP and smaller providers | [[cloud-concepts|Cloud concepts]], [[aws|AWS]], [[azure|Azure]], [[gcp|GCP]] | intro | [[lab-cloud|The lab in a cloud]], as a plan |
 | 9 | Serverless | Lambda, Azure Functions, Cloud Run functions, Cloudflare, Vercel, Netlify | [[serverless|Serverless]] | intro | |
 | 10 | Provisioning | Terraform, Pulumi, CloudFormation, CDK | [[terraform|Terraform]], [[pulumi|Pulumi in the lab]] | beginner | The whole lab is one Pulumi program |
@@ -76,11 +76,11 @@ Roadmap topics that the guide does not have, by choice or not yet:
 
 For someone starting from zero, the order of the roadmap is a good one, and it matches the chapters:
 
-1. [[linux|Linux]] and the terminal, then [[networking|Networking]].
+1. [[linux|Linux]] and the terminal, then [[get-started-networking|Networking]].
 2. [[git|Git]].
 3. [[docker|Docker]], then [[kubernetes|Kubernetes]] and the [[instructions|exercise]].
 4. One cloud: [[cloud-concepts|Cloud concepts]] and one provider page.
 5. [[terraform|Infrastructure as code]] and [[ci-cd|CI/CD]], with [[artifacts|Artifacts]].
 6. [[observability-concepts|Observability]].
 7. The [[lab|lab]]: everything above running together, and its [[experiments|experiments]].
-8. Then by need: [[databases|databases]], [[services|services]], [[security|security]], [[sre|reliability]].
+8. Then by need: [[devops-databases|databases]], [[services|services]], [[devops-security|security]], [[sre|reliability]].

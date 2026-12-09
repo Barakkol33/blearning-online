@@ -88,7 +88,7 @@ The first run reports `changed` for each task. The second reports `ok`: each tas
 
 ### Topics to know
 
-The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[topics|Topics to know]].
+The topics and technologies to know at this level. Each line is a name to search for, and what it is. The lists of all pages are together in [[devops-topics|Topics to know]].
 
 - **Ansible in depth**: roles, collections, Galaxy, handlers, Jinja2 templates, facts
 - **Inventories**: static and dynamic inventories from a cloud

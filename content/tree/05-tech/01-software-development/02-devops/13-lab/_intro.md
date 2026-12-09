@@ -55,7 +55,7 @@ The guide is the theory, and the lab is where part of it is practiced. A page wh
 | [[infrastructure-as-code|Infrastructure as code]] | The whole system is one [[pulumi|Pulumi program]], with Helm charts for third-party software |
 | [[code|Code]] | The app follows the rules for an operable service: config from the environment, JSON logs, health endpoints, metrics, graceful shutdown |
 | [[delivery|Delivery]] | Image tags from a content hash, rolling updates, rollback |
-| [[databases|Databases]] | PostgreSQL, Redis and Elasticsearch with exporters and alert rules. Several of the common cases on each database's page can be reproduced |
+| [[devops-databases|Databases]] | PostgreSQL, Redis and Elasticsearch with exporters and alert rules. Several of the common cases on each database's page can be reproduced |
 | [[services|Services]] | Kafka with a consumer group and lag, Redis as a cache-aside cache, Elasticsearch, a reverse proxy |
 | [[observability|Observability]] | Prometheus, a Grafana dashboard built on the RED method, four alert rules |
 | [[reliability|Reliability]] | Kill pods, drain a node, exhaust connections, and watch what users would feel |
