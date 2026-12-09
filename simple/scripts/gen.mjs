@@ -123,18 +123,20 @@ function containerPage(n) {
 // A page of topics (a container holding containers): what's inside as a list, one level deep,
 // like the app's overview() in js/tree.js. Lessons and games are counted, not listed.
 const OV_MAX = 12;
+const chips = (c, list) => list.length ? `<ul class="ov-sub">${list.slice(0, OV_MAX).map((k) => `<li><a href="${href(k.id)}">${k.kind === 'container' ? k.emoji || '📁' : isPlay(k) ? '🎯' : '📖'} ${esc(plain(k.title))}</a></li>`).join('')}${list.length > OV_MAX ? `<li><a class="ov-more" href="${href(c.id)}">ועוד ${list.length - OV_MAX}…</a></li>` : ''}</ul>` : '';
 function overview(list) {
   const row = (c) => {
     if (c.kind !== 'container') return `<li class="ov-item ov-page"><a class="ov-head" href="${href(c.id)}"><span class="ov-ic">${isPlay(c) ? '🎯' : '📖'}</span><b>${esc(plain(c.title))}</b></a>${c.description ? `<p class="ov-desc">${esc(c.description)}</p>` : ''}</li>`;
     const inner = kids(c).filter(hasPage);
-    const shown = inner.slice(0, OV_MAX);
+    // Sub-topics with topics of their own get a line each (a third level); the rest are chips.
+    const groups = inner.filter((k) => k.kind === 'container' && kids(k).some(hasPage));
+    const leaves = inner.filter((k) => !groups.includes(k));
     const count = countLine(counts(c));
-    const sub = shown.map((k) => `<li><a href="${href(k.id)}">${k.kind === 'container' ? k.emoji || '📁' : isPlay(k) ? '🎯' : '📖'} ${esc(plain(k.title))}</a></li>`).join('')
-      + (inner.length > OV_MAX ? `<li><a class="ov-more" href="${href(c.id)}">ועוד ${inner.length - OV_MAX}…</a></li>` : '');
     return `<li class="ov-item"${c.color ? ` style="--c:${esc(c.color)}"` : ''}><a class="ov-head" href="${href(c.id)}"><span class="ov-ic">${c.emoji || '📁'}</span><b>${esc(plain(c.title))}</b></a>`
       + (c.description ? `<p class="ov-desc">${esc(c.description)}</p>` : '')
       + (count ? `<p class="ov-count">${esc(count)}</p>` : '')
-      + (sub ? `<ul class="ov-sub">${sub}</ul>` : '') + '</li>';
+      + (groups.length ? `<ul class="ov-groups">${groups.map((g) => `<li><a class="ov-group" href="${href(g.id)}">${g.emoji || '📁'} ${esc(plain(g.title))}</a>${chips(g, kids(g).filter(hasPage))}</li>`).join('')}</ul>` : '')
+      + chips(c, leaves) + '</li>';
   };
   return `<ul class="ov-list">\n${list.map(row).join('\n')}\n</ul>`;
 }

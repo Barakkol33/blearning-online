@@ -658,6 +658,11 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); bor
   background: color-mix(in srgb, var(--ink) 4%, var(--panel)); border: 1px solid var(--line); transition: border-color .12s, color .12s; }
 .ov-sub a:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
 .ov-sub .ov-more { color: var(--muted); }
+.ov-groups { list-style: none; padding: 0; margin: 10px 0 0; margin-inline-start: 44px; }
+.ov-groups > li { padding: 8px 0 6px; padding-inline-start: 14px; border-inline-start: 2px solid color-mix(in srgb, var(--c) 30%, var(--line)); }
+.ov-group { font-weight: 600; color: var(--ink); text-decoration: none; }
+.ov-group:hover { color: var(--accent); }
+.ov-groups .ov-sub { margin-inline-start: 0; margin-top: 6px; }
 
 /* reading pages */
 .lesson { font-size: 1.02em; }

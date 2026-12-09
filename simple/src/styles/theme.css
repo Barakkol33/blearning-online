@@ -174,3 +174,8 @@ nav.sidebar a[aria-current='page'] {
 }
 .sl-markdown-content .ov-sub a:hover { border-color: color-mix(in srgb, var(--bl-accent) 50%, var(--bl-line)); color: var(--bl-accent); }
 .sl-markdown-content .ov-sub .ov-more { color: var(--sl-color-gray-3); }
+.sl-markdown-content .ov-groups { list-style: none; padding: 0; margin: 10px 0 0; margin-inline-start: 44px; }
+.sl-markdown-content .ov-groups > li { margin: 0; padding: 8px 0 6px; padding-inline-start: 14px; border-inline-start: 2px solid color-mix(in srgb, var(--c, var(--bl-accent)) 30%, var(--bl-line)); }
+.sl-markdown-content .ov-group { font-weight: 600; color: var(--sl-color-white); text-decoration: none; }
+.sl-markdown-content .ov-group:hover { color: var(--bl-accent); }
+.sl-markdown-content .ov-groups .ov-sub { margin-inline-start: 0; margin-top: 6px; }
