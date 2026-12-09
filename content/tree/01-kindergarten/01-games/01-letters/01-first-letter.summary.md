@@ -1,6 +1,7 @@
 ---
 id: first-letter
 title: באיזו אות מתחילה המילה?
+play: true
 aliases: ["kindergarten/games/letters/first-letter"]
 source: blearning/kindergarten/games/01-letters/first-letter.md
 ---

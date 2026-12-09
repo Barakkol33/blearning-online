@@ -30,12 +30,14 @@ const ancestors = (n) => {
 // Every item under a container, in tree order.
 const itemsUnder = (n) => kids(n).flatMap((k) => (k.kind === 'container' ? itemsUnder(k) : [k]));
 const lessonsUnder = (n) => itemsUnder(n).filter((k) => k.kind === 'lesson');
+// A summary with `play: true` is a page that is itself a game (blearning's kindergarten games).
+const isPlay = (k) => k.kind === 'game' || (k.kind === 'summary' && k.play);
 const gamesUnder = (n) => itemsUnder(n).filter((k) => k.kind === 'game');
 const isDone = (n) => !!store.item(n.id).done;
 const ICON = { lesson: '🧭', summary: '📖', game: '🎯', container: '📁' };
-const gameIcon = (g) => g.emoji || (g.types.length === 1 ? (g.types[0] === 'exercises' ? '✏️' : GAME_TYPES[g.types[0]]?.icon) : '🎲') || '🎯';
+const gameIcon = (g) => g.emoji || (g.play && '🎲') || (g.types.length === 1 ? (g.types[0] === 'exercises' ? '✏️' : GAME_TYPES[g.types[0]]?.icon) : '🎲') || '🎯';
 // Games first, then practice pages, then the checks that live inside lessons.
-const gameRank = (g) => (g.types.includes('exercises') ? 1 : g.usedIn?.some((id) => node(id).kind === 'lesson') ? 2 : 0);
+const gameRank = (g) => (g.play ? 0 : g.types.includes('exercises') ? 1 : g.usedIn?.some((id) => node(id).kind === 'lesson') ? 2 : 0);
 // Pages in another language (blearning's DevOps guide is in English) read left to right.
 const langAttr = (n) => (n.lang && n.lang !== 'he' ? ` lang="${n.lang}" dir="ltr"` : '');
 // "1 סיכומים" reads wrong: one of a kind gets its own word.
@@ -187,8 +189,8 @@ function saveGame(g, r) {
 export async function containerPage(app, n) {
   const subs = kids(n).filter((k) => k.kind === 'container');
   const lessons = kids(n).filter((k) => k.kind === 'lesson');
-  const summaries = kids(n).filter((k) => k.kind === 'summary');
-  const games = kids(n).filter((k) => k.kind === 'game').sort((a, b) => gameRank(a) - gameRank(b));
+  const summaries = kids(n).filter((k) => k.kind === 'summary' && !k.play);
+  const games = kids(n).filter(isPlay).sort((a, b) => gameRank(a) - gameRank(b));
   const allLessons = lessonsUnder(n);
   const playable = gamesUnder(n).some((g) => !g.types.includes('exercises'));
   const next = lessons.find((l) => !isDone(l)) || lessons[0];
@@ -231,9 +233,9 @@ export async function containerPage(app, n) {
 
 function subCard(c) {
   const ls = lessonsUnder(c);
-  const gs = gamesUnder(c);
+  const gs = itemsUnder(c).filter(isPlay);
   const done = ls.filter(isDone).length;
-  const ss = itemsUnder(c).filter((k) => k.kind === 'summary');
+  const ss = itemsUnder(c).filter((k) => k.kind === 'summary' && !k.play);
   const counts = [ls.length && many(ls.length, 'שיעור אחד', 'שיעורים'), ss.length && many(ss.length, 'סיכום אחד', 'סיכומים'), gs.length && many(gs.length, 'משחק אחד', 'משחקים')].filter(Boolean).join(' · ');
   return `<a class="card" href="#/${c.id}" style="--c:${c.color || 'var(--accent)'}">
     <div class="cover"><span>${c.emoji || '📁'}</span></div>
@@ -248,7 +250,7 @@ function subCard(c) {
 
 function gameTile(g) {
   const p = store.item(g.id);
-  const sub = g.types.includes('exercises') ? (p.best ? `${p.best} ✔` : 'תרגילים') : `${g.count} שאלות`;
+  const sub = g.play ? (g.description || 'משחק') : g.types.includes('exercises') ? (p.best ? `${p.best} ✔` : 'תרגילים') : `${g.count} שאלות`;
   return `<a class="game-tile" href="#/${g.id}"><span class="big">${gameIcon(g)}</span>
     <b>${esc(g.title)}</b><span class="muted small">${sub}${p.stars != null ? ` · <span class="g-light">${starsText(p.stars)}</span>` : ''}</span></a>`;
 }
@@ -327,7 +329,7 @@ export async function summaryPage(app, n) {
   app.innerHTML = `
     ${crumbs(n)}
     <div class="toolbar">
-      <span class="muted small">📖 סיכום</span>
+      <span class="muted small">${n.play ? '🎯 משחק' : '📖 סיכום'}</span>
       <button class="btn ghost small" data-act="print">🖨 הדפסה</button>
       <a class="btn ghost small" href="${n.path}" target="_blank" rel="noopener">📝 קובץ המקור</a>
     </div>

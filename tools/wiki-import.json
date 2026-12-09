@@ -13,6 +13,7 @@
     "claude-guide": "06-claude-guide",
     "fun": "07-fun"
   },
+  "play": ["kindergarten"],
   "ids": {},
   "emoji": {
     "kindergarten": "🧸", "tech": "💻", "claude-guide": "🤖", "fun": "😄",

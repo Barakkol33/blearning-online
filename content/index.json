@@ -74,7 +74,8 @@
     "high",
     "tech",
     "claude-guide",
-    "fun"
+    "fun",
+    "misc"
    ]
   },
   "kindergarten": {
@@ -119,6 +120,7 @@
   "first-letter": {
    "id": "first-letter",
    "title": "באיזו אות מתחילה המילה?",
+   "play": true,
    "source": "blearning/kindergarten/games/01-letters/first-letter.md",
    "kind": "summary",
    "parent": "letters",
@@ -141,6 +143,7 @@
   "count-the-animals": {
    "id": "count-the-animals",
    "title": "כמה חיות יש?",
+   "play": true,
    "source": "blearning/kindergarten/games/02-numbers/count-the-animals.md",
    "kind": "summary",
    "parent": "numbers",
@@ -6572,6 +6575,18 @@
    "parent": "fun",
    "path": "content/tree/07-fun/02-quotes.summary.md",
    "embeds": [],
+   "links": []
+  },
+  "misc": {
+   "id": "misc",
+   "title": "שונות",
+   "emoji": "🧰",
+   "description": "כלים ודפים שלא שייכים למקצוע אחד.",
+   "kind": "container",
+   "parent": "home",
+   "path": "content/tree/08-misc/",
+   "children": [],
+   "intro": "content/tree/08-misc/_intro.md",
    "links": []
   }
  },

@@ -46,11 +46,6 @@ async function home() {
 
   await containerPage(app, node('home'));
   app.insertAdjacentHTML('beforeend', `
-    <a class="map-banner" href="#/math">
-      <span class="big">🗺️</span>
-      <span><b>מפת המתמטיקה</b><br><span class="muted">כל הנושאים מכיתה א׳ ועד י״ב, במקום אחד</span></span>
-      <span class="go">←</span>
-    </a>
     ${groups.length ? legacyCourses(cat, groups) : ''}
     <section class="backup">
       <span>💾 ההתקדמות נשמרת בדפדפן הזה בלבד.</span>
@@ -160,7 +155,7 @@ async function mathMap() {
     .join('');
 
   app.innerHTML = `
-    <nav class="crumbs"><a href="#/">כל הקורסים</a> ›</nav>
+    <nav class="crumbs"><a href="#/">ראשי</a> › <a href="#/misc">שונות</a> ›</nav>
     <section class="hero">
       <h1>🗺️ מפת המתמטיקה</h1>
       <p>כל המתמטיקה של בית הספר, מכיתה א׳ ועד י״ב: ${all.length} נושאים. ${liveN} כבר זמינים, והשאר בדרך.</p>

@@ -1,6 +1,7 @@
 ---
 id: count-the-animals
 title: כמה חיות יש?
+play: true
 aliases: ["kindergarten/games/numbers/count-the-animals"]
 source: blearning/kindergarten/games/02-numbers/count-the-animals.md
 ---

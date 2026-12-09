@@ -9,7 +9,7 @@
 // without the mark are never touched. Settings: tools/wiki-import.json.
 //
 //   a blearning folder (_index.md)  → a container; its text becomes _intro.md
-//   a blearning page (.md)          → a summary
+//   a blearning page (.md)          → a summary ("play": a page that is a game, shown with the games)
 //   _files/                         → copied next to it, links rewritten
 //   links between pages             → [[id|text]], so backlinks work
 //   the old URL of every page       → an alias, so links already shared keep working
@@ -203,6 +203,7 @@ function writeNode(n, destDir, hand) {
     if (it.page) {
       const id = ids.get(it);
       const fm = [`id: ${id}`, `title: ${it.fm.title || slugOf(it.name)}`, it.fm.description && `description: ${it.fm.description}`, it.fm.lang && it.fm.lang !== 'he' && `lang: ${it.fm.lang}`,
+        cfg.play.some((p) => urlId(it.rel).startsWith(p + '/')) && 'play: true',
         `aliases: ${JSON.stringify(aliasesFor(it))}`, `source: blearning/${it.rel}`].filter(Boolean);
       writeFileSync(join(destDir, `${num}-${slugOf(it.name)}.summary.md`), `---\n${fm.join('\n')}\n---\n${convert(it.body, n.rel, it.rel, it.fm.title || slugOf(it.name))}`);
       written.summaries++;
